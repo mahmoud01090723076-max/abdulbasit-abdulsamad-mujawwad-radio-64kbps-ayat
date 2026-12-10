@@ -240,3 +240,11 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 | 042029.mp3 | 42:29 | 2218.559 | 2268.359 | 49.800 | 12.99 | 2075 | 2076 |
 | 042030.mp3 | 42:30 | 2268.359 | 2298.647 | 30.288 | 11.23 | 1262 | 1263 |
 | 042031.mp3 | 42:31 | 2298.647 | 2328.551 | 29.904 | 10.21 | 1246 | 1247 |
+
+## فقرة 21 — المائدة 82 -> المائدة 115 (ref 11149406, master 2339.25 s, used 19.18-2335.30)
+- Ref 11149406, 34 files, ayat 5:82-5:115. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Boundaries: 1.000 s of head before each ayah's first speech frame; the rest of the pause stays as the previous file's tail. Heads on the written files: min 1.00, median 1.01, max 1.04 s. Shortest pause at a boundary 5.65 s; no sub-second seam, 0 wasl.
+- Excluded with spans recorded: isti'adha 0.00-4.45, basmala 8.85-12.35 (first file head start 19.18), tail end 2335.30, صدق الله العظيم 2335.38-2339.25.
+- Tiling: 96,505 frames at 128 kbps, 96,539 at 64 kbps; largest gap between consecutive seams 0.0000 s.
+- Read gate: all 34 files read at beam 5, each window anchored on the file's first or last speech frame. Every opening and closing matched its own ayah. Three files (5:91, 5:95, 5:106) fell under a 0.55 similarity ratio on whisper-small and were confirmed word-level on both sides of their seam.
+- This فقرة does not complete any surah: المائدة 1-81 belongs to another lane.
