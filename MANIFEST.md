@@ -452,13 +452,13 @@ rule: every file starts 1.000 s before its ayah's first sustained speech frame (
 | 011039.mp3 | 11:39 | 2285.990 | 2308.000 | 22.010 | 0.03 |
 | 011040.mp3 | 11:40 | 2308.000 | 2358.090 | 50.090 | 0.74 |
 
-## Edges and the basmala
+### Edges and the basmala
 
 - The master opens with an استعاذة 0.00-13.90, which is not published. 010099 starts 17.500, 1.000 s before 10:99's first speech at 18.500.
 - يونس ends at 10:109 and هود begins in the same master, so the هود basmala is its own file. Its words run 519.42-524.44 (ASR word time 518.30 is drifted 1.12 s early: dB at 518.30 is -70.1, at 519.42 -30.9). 011000 spans 518.420-527.210 = 8.790 s, starting 1.000 s before the first speech frame and ending just before the الر of 11:1 at 527.28. 010109 ends at 518.420 and 011001 starts at 527.210, so the basmala sits in neither.
 - صدق الله العظيم begins at 2359.09 after a 1.70 s pause. 011040 ends 2358.090; the formula span 2359.09-2363.76 is recorded and not published.
 
-## Sub-second seams (19)
+### Sub-second seams (19)
 
 A click here is a splice in continuous speech, not an ayah pause.
 
@@ -479,14 +479,14 @@ A click here is a splice in continuous speech, not an ayah pause.
 
 count: 12 (11 wasl, 1 sub-second pause)
 
-## Checks
+### Checks
 
 - Every one of the 52 files was read whole (faster-whisper, VAD off, per file). Each file's first words are its ayah's opening and its last words are its ayah's closing; the two files whose read stopped early were re-checked against a window of the master.
 - Tiling: no gap over +0.03 s and no overlap under -0.03 s across 51 seams; every measured start within 0.012 s of its map cut; covered span 2340.589 s against 2340.590 s.
 - Duration: each mp3's decoded duration against its declared span, 52/52 within one frame, median +1 ms, total -34 ms over 2340.590 s. -t is set 13 ms short so the output is exactly (f1-f0) frames; without that every file was one frame long.
 - 64k edition re-encoded from the 128k cuts, 52/52 equal sample counts.
 
-## Seams corrected by read
+### Seams corrected by read
 
 Eight seams were placed on the pause nearest the alignment anchor and then corrected from a window of the master read on both sides:
 
