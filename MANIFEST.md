@@ -248,3 +248,13 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 - Tiling: 96,505 frames at 128 kbps, 96,539 at 64 kbps; largest gap between consecutive seams 0.0000 s.
 - Read gate: all 34 files read at beam 5, each window anchored on the file's first or last speech frame. Every opening and closing matched its own ayah. Three files (5:91, 5:95, 5:106) fell under a 0.55 similarity ratio on whisper-small and were confirmed word-level on both sides of their seam.
 - This فقرة does not complete any surah: المائدة 1-81 belongs to another lane.
+
+## فقرة 61 - النور 1-34 (both editions)
+- Files: 35. 024000 carries the بسملة alone (8.040-19.070). 024001-024034 are the ayat.
+- Master: 2100.864 s. Files span 8.040-2093.060. Excluded prelude 0.000-8.040 (استعاذة and its silence), excluded tail 2093.060-2100.864 (صدق الله العظيم and its silence). Sum of files 2085.02 s.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. No sub-second seam survives: the one candidate (a 0.47 s run at 742.29) was a mid-ayah waqf inside 24:16, and the seam moved to the real pause 721.69-737.22.
+- Seams fixed by read: 22|23 at 1086.39, 28|29 at 1391.99, 15|16 at 736.22, plus a 0.13 s nudge at 27|28 to 1331.40.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-47.0 dB). 128 kbps reads 1.00 s on all 35 files. 64 kbps reads 1.00 except 024002 at 0.98, which is the encoder ramp on the same written boundary, not missing silence. The encoder adds a few ms of ramp at every splice, so a 0.96-0.98 reading is an instrument artifact.
+- Tiling: files were cut from one decoded PCM of the master on sample boundaries, so next start equals previous end to the sample, no gap and no overlap.
+- Read gate: all 35 heads and tails read at beam 5 on speech-anchored windows. The tail read caught 024034 clipping للمتقين (the word runs 2088.34-2093.04; the span had ended at 2090.000), fixed by extending the span to 2093.060 before the push.
+- Pushed: 128 kbps commit edb1d5735359ddfc2bde4555ee1f3c10f8cb573a, 64 kbps commit 28b0ffccb4e9589221c629b7b3caeb8197e82254.
