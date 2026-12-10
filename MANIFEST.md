@@ -91,7 +91,7 @@ Tiling: total frames written 93815 = master span 93815.
 
 | file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
 |---|---|---|---|---|---|
-| 015067.mp3 | 015:067 | 19.296 | 38.520 | 19.224 |  |
+| 015067.mp3 | 015:067 | 19.248 | 38.520 | 19.272 |  |
 | 015068.mp3 | 015:068 | 38.520 | 59.520 | 21.000 |  |
 | 015069.mp3 | 015:069 | 59.520 | 74.592 | 15.072 |  |
 | 015070.mp3 | 015:070 | 74.592 | 93.624 | 19.032 |  |
@@ -123,8 +123,8 @@ Tiling: total frames written 93815 = master span 93815.
 | 015096.mp3 | 015:096 | 665.088 | 696.144 | 31.056 |  |
 | 015097.mp3 | 015:097 | 696.144 | 714.960 | 18.816 |  |
 | 015098.mp3 | 015:098 | 714.960 | 730.008 | 15.048 |  |
-| 015099.mp3 | 015:099 | 730.008 | 748.032 | 18.024 |  |
-| 016000.mp3 | 016:000 | 748.032 | 766.296 | 18.264 |  |
+| 015099.mp3 | 015:099 | 730.008 | 748.008 | 18.000 |  |
+| 016000.mp3 | 016:000 | 748.008 | 766.296 | 18.288 |  |
 | 016001.mp3 | 016:001 | 766.296 | 810.456 | 44.160 |  |
 | 016002.mp3 | 016:002 | 810.456 | 875.784 | 65.328 |  |
 | 016003.mp3 | 016:003 | 875.784 | 907.368 | 31.584 |  |
@@ -878,26 +878,53 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 - Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
 - Read gate: all 41 ayat read at beam 5 with windows anchored on each file's first and last speech frame. Every opening beats the previous ayah's ending in the comparison and every flagged closing was settled by reading the words.
 - This فقرة completes no surah: الأنعام 1-41 sits in فقرة 22 and 83 onward continues in فقرة 24.
-## فقرة 47 — النحل 36 -> النحل 80 (ref 11149403, master 2300.70 s, used 24.43-2292.48)
-- Ref 11149403, 45 files, 016036-016080. Both editions cut from the same master spans: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
-- Ayah range: the title of ref 11149403 says النحل 37-80, but this master opens at 16:36. Basmala ends 17.42, 16:36's first speech is 25.42, 16:37 begins 108.82. فقرة 46 ends at 016035, so 16:36 is in no other file and is shipped here as 016036. Nothing from the recitation is dropped.
-- No surah head inside this فقرة, so no 000 file: the master's own isti'adha (0.00-6.12) and basmala (12.00-17.42) are not shipped, because النحل's basmala already ships as 016000 built from فقرة 46.
-- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of the pause staying as the previous file's tail. 43 of 44 seams sit at exactly 1.000 s. Heads on the written files: min 0.53, median 1.00, max 1.02 s.
-- One sub-second seam, named individually as required: 16:54 -> 16:55, pause 0.53 s (830.64-831.17). Left ends on يشركون, right opens ليكفروا بما آتيناهم. Next file takes the whole pause, previous file ends at speech, cut at 830.64. It is a splice in continuous speech, not a bad cut.
-- Read-corrected seams, each moved after reading the words either side: 16:41->16:42 from 316.51 to 342.73 (16:42 is recited: الذين صبروا وعلى ربهم يتوكلون at 344.88-355.64); 16:42->16:43 360.63; 16:43->16:44 from 421.66 to 408.65 (the 8.46 s run at 414.20-422.66 is a waqf inside 16:44; بالبينات والزبر begins at 411.24); 16:64->16:65 from 1288.84 to 1287.69; 16:65->16:66 from 1315.83 to 1339.37; 16:69->16:70 from 1505.67 to 1584.08 (the earlier value duplicated 16:68->16:69, so one of the two was never a seam); 16:72->16:73 from 1795.24 to 1793.86 (0.36 s blip inside the ayah; 16:72 ends وبنعمة الله هم يكفرون at 1786.42); 16:77->16:78 from 2090.43 to 2089.33 (real run 2077.59-2090.33).
-- This recitation pauses inside ayat for 5 to 11 s, and those runs are indistinguishable from ayah breaks by pause length alone. Every one of the 44 seams was read on both sides before it was cut; three of the four sub-second candidates the pause detector produced were blips inside speech rather than ayah breaks.
-- 016044 head note: the file starts 1.000 s before a 0.49 s breath at 409.65, and the first word بالبينات begins at 411.24, so its head is 1.00 s to speech and 2.59 s to the first word. The breath counts as speech, same rule as فقرة 46. This is recorded so the 2.59 is not later read as a defect.
-- Tiling: 94,502 frames written against 94,502 declared, exact. Every seam is one number: each file's start equals the previous file's end, asserted contiguous before the cut.
-- Decoded-duration check on the written files: 128 kbps 45 of 45 equal to their declared span within one frame, 0 failing rows. 64 kbps 45 of 45 equal within 0.011 s, which is the 22050 Hz encoder padding and matches the published 64 kbps reference file (016035: declared 72.576, published 72.565).
-- Read gate: all 45 files read whole at beam 5 with the local small model, no shared transcription budget. Relative-position test on the closings: 39 at the end of their ayah, 0 short, 6 unresolved. Those six were re-read in 20 s windows anchored on each file's last speech frame and all close on their own ayah's last words: 016036 فسيروا في الأرض فانظروا كيف كان عاقبة المكذبين (last speech 97.83); 016040 كن فيكون (274.33); 016047 فإن ربكم لرءوف رحيم (541.19); 016051 فإياي فارهبون (699.75); 016066 لبن خالصا سائغا للشاربين (1407.51); 016078 لعلكم تشكرون (2124.75). Those six whole-file reads truncated their tails; the 20 s windows are their closing evidence.
-- Ident and greeting phrases transcribed inside silent tails are hallucinations, not content, and nothing was trimmed on them: 016037 مرحباً, 016040 السلام عليكم ورحمة الله وبركاته, 016045 مرحباً, 016050 مرحباً, 016051 شكرا لكم, 016075 الحمد لله. In each case the envelope shows no speech in that region (e.g. 016040's last speech frame is 274.33 and the file runs to 287.50).
-- Excluded with spans recorded: isti'adha 0.00-6.12, basmala 12.00-17.42, and the tail from صدق الله العظيم 2294.50-2299.82.
-- This فقرة completes no surah: النحل 1-35 is فقرة 46, 36-80 is here, and 81-128 continues in فقرة 48.
 
-### Column definitions for the boundary and pinned tables (all sections by mushaf-lane-85)
+### فقرة 47 span table
 
-Every `start`, `end` and `dur` in my sections is a PLANNED master-timeline value, the same number the cutter was given. The shipped file's own start differs from it by a constant, not by a mistake: the cutter snaps the start to the 24 ms frame grid and adds the encoder's start_time (0.011 s) plus a 0.012 s pre-onset offset, so a shipped start sits 0.021 to 0.033 s later than the planned start printed here.
-
-Verified on three rows per section against the files on disk: 041046 planned 219.500 shipped 219.527, 043000 planned 1052.210 shipped 1052.231, 043035 planned 2162.200 shipped 2162.231.
-
-The pinned tables record exactly one quantity per row, the planned start. They never mix a shipped start with a master onset. The master onset for each pinned seam is stated in that row's reason text where it differs.
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 016036.mp3 | 016:036 | 24.432 | 107.328 | 82.896 |  |
+| 016037.mp3 | 016:037 | 107.328 | 145.440 | 38.112 |  |
+| 016038.mp3 | 016:038 | 145.440 | 206.208 | 60.768 |  |
+| 016039.mp3 | 016:039 | 206.208 | 250.656 | 44.448 |  |
+| 016040.mp3 | 016:040 | 250.656 | 287.496 | 36.840 |  |
+| 016041.mp3 | 016:041 | 287.496 | 342.720 | 55.224 |  |
+| 016042.mp3 | 016:042 | 342.720 | 360.624 | 17.904 |  |
+| 016043.mp3 | 016:043 | 360.624 | 408.648 | 48.024 |  |
+| 016044.mp3 | 016:044 | 408.648 | 463.920 | 55.272 |  |
+| 016045.mp3 | 016:045 | 463.920 | 497.856 | 33.936 |  |
+| 016046.mp3 | 016:046 | 497.856 | 522.888 | 25.032 |  |
+| 016047.mp3 | 016:047 | 522.888 | 553.872 | 30.984 |  |
+| 016048.mp3 | 016:048 | 553.872 | 602.280 | 48.408 |  |
+| 016049.mp3 | 016:049 | 602.280 | 640.728 | 38.448 |  |
+| 016050.mp3 | 016:050 | 640.728 | 669.792 | 29.064 |  |
+| 016051.mp3 | 016:051 | 669.792 | 717.312 | 47.520 |  |
+| 016052.mp3 | 016:052 | 717.312 | 757.584 | 40.272 |  |
+| 016053.mp3 | 016:053 | 757.584 | 801.384 | 43.800 |  |
+| 016054.mp3 | 016:054 | 801.384 | 830.640 | 29.256 |  |
+| 016055.mp3 | 016:055 | 830.640 | 864.048 | 33.408 |  |
+| 016056.mp3 | 016:056 | 864.048 | 910.992 | 46.944 |  |
+| 016057.mp3 | 016:057 | 910.992 | 939.360 | 28.368 |  |
+| 016058.mp3 | 016:058 | 939.360 | 970.416 | 31.056 |  |
+| 016059.mp3 | 016:059 | 970.416 | 1031.256 | 60.840 |  |
+| 016060.mp3 | 016:060 | 1031.256 | 1070.448 | 39.192 |  |
+| 016061.mp3 | 016:061 | 1070.448 | 1141.896 | 71.448 |  |
+| 016062.mp3 | 016:062 | 1141.896 | 1197.888 | 55.992 |  |
+| 016063.mp3 | 016:063 | 1197.888 | 1250.568 | 52.680 |  |
+| 016064.mp3 | 016:064 | 1250.568 | 1287.696 | 37.128 |  |
+| 016065.mp3 | 016:065 | 1287.696 | 1339.368 | 51.672 |  |
+| 016066.mp3 | 016:066 | 1339.368 | 1419.096 | 79.728 |  |
+| 016067.mp3 | 016:067 | 1419.096 | 1474.392 | 55.296 |  |
+| 016068.mp3 | 016:068 | 1474.392 | 1505.664 | 31.272 |  |
+| 016069.mp3 | 016:069 | 1505.664 | 1584.072 | 78.408 |  |
+| 016070.mp3 | 016:070 | 1584.072 | 1653.720 | 69.648 |  |
+| 016071.mp3 | 016:071 | 1653.720 | 1728.360 | 74.640 |  |
+| 016072.mp3 | 016:072 | 1728.360 | 1793.856 | 65.496 |  |
+| 016073.mp3 | 016:073 | 1793.856 | 1827.696 | 33.840 |  |
+| 016074.mp3 | 016:074 | 1827.696 | 1864.080 | 36.384 |  |
+| 016075.mp3 | 016:075 | 1864.080 | 1939.848 | 75.768 |  |
+| 016076.mp3 | 016:076 | 1939.848 | 2024.880 | 85.032 |  |
+| 016077.mp3 | 016:077 | 2024.880 | 2089.320 | 64.440 |  |
+| 016078.mp3 | 016:078 | 2089.320 | 2136.840 | 47.520 |  |
+| 016079.mp3 | 016:079 | 2136.840 | 2193.888 | 57.048 |  |
+| 016080.mp3 | 016:080 | 2193.888 | 2292.480 | 98.592 |  |
