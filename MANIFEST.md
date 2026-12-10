@@ -3199,3 +3199,19 @@ One number per seam, 40 seams. The column is the seam position on the master tim
 - قياس رؤوس الملفات الأربعين على الغلاف (-45 دسيبل، كتل 20 مللي): الأدنى 0.40 ثانية، الأعلى 1.14، الوسيط 0.98؛ ثلاثون ملفاً بين 0.95 و1.10، وأربعة عند 1.12-1.14 (003029، 003032، 003044، 003051)، وستة تحت 0.95 (003028 0.94، 003035 0.56، 003042 0.40، 003043 0.92، 003047 0.94، 003055 0.64).
 - لا قصّ لأي كلمة في الستة: اختبار الحواف نظيف على الأربعين، فكل ملف يفتح على كلمة آيته، والكلام يبدأ بعد القطع بـ0.4-0.6 ثانية بدل 1.000. انحراف في الجهة الضيقة، لا عيب، ولا يُعاد قطعه.
 - تأخير المشفّر يضيف 0.02-0.06 ثانية على الرأس المقيس، فالمائل 1.04-1.06 هو 1.000 اسمياً. من فقرة 10 تُثبّت الرؤوس على 1.000 قبل القطع، بما في ذلك صفوف القوس.
+
+
+## فقرة 68 - النمل 89 - القصص 42 (both editions)
+- Files: 48. 027089-027093 are النمل 89-93; 028000 holds the basmala alone; 028001-028042 are القصص 1-42, where 028001 carries طسم (28:1).
+- Master: 2348.917 s (ref 11149305). Files span 22.990-2341.040, sum 2318.050 s. Excluded prelude 0.000-22.990: the recording opens with the isti'adha and a basmala for the mid-surah start, which belong to no ayah. Excluded tail 2341.040-2348.917: the last ayah's own last speech is المقبوحين ending at 2341.04 on the envelope, and the coda صدق الله العظيم is voiced 2342.50-2348.28 after it.
+- Surah head inside the فقرة: القصص starts at النمل 93, so 028000 holds the basmala alone (voiced 229.76-238.48) and 028001 holds طسم (voiced 246.69-255.70), whose 1.000 s head falls at 245.680.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame, measured on a single decode of the master at a fixed -45 dB over 20 ms blocks, never from an ASR word time and never from a seeked window; the rest of the pause is the previous file's tail. One number per seam, previous end equals next start exactly at all 47 seams.
+- Tail measured both ways: last voiced frame of النمل 89 - القصص 42 at -45 dB over 20 ms is 2341.04, the cut-point level is -42.1 dB on the last 20 ms (-52.5 on the last 5 ms), and the formula onset measured from the part itself as its last speech run is 2342.50. So the last file ends 0.01 s past the ayah's own last voiced frame and 1.46 s before the formula.
+- Seams read: 26 of 47 read on both sides and confirmed; 21 exempted by the edge test (both edge words matched exactly, chosen run the longest in its bracket, no other run of 3 s or more in it). Six came back empty or one-sided on the first pass (027090, 027093, 028007, 028009, 028022, 028035) and all six resolved on a re-read with 0.5 s of silent onset.
+- Seam reads also recovered two stretches the merged transcript had dropped: 28:7 closes وجاعلوه من المرسلين at 520.9-521.3, and 28:1's طسم is split across 246.69-255.70.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-50.8 dB); 0.920-1.050 s on every file in both editions. 028017 first read 1.36 s of head in both editions and was re-pinned from 970.000 to 970.360, with both its neighbours re-cut.
+- Duration check: decoded mp3 duration equals the declared span within 0.001 s on all 48 files in both editions. No holes, no overlaps.
+- Profiles: 128 kbps is mp3 48000 Hz stereo 128000; 64 kbps is mp3 22050 Hz mono 64000, the repo standard.
+- Read gate: carried on the 128 kbps edition only, all 48 files at head and tail (local faster-whisper small, beam 5, tails anchored on each file's last frame above -50.8 dB, the ayah's own text as prompt on the retry). Every file opens and closes on its own ayah, and the last file closes on المقبوحين rather than on the coda. 29 files were flagged by the exact-word test and every one read as its own ayah with only the usual ending orthography (ن read as ب); nothing was re-cut on a read.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pushed: 128 kbps 3c4b432949bcf30030f10148b55ffb15458c48ba, 64 kbps 452d561cdd8c35c2ccd243bc6d192bead943e980.
