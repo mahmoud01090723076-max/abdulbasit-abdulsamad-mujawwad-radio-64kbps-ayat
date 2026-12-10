@@ -63,18 +63,22 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - leading 0.00-19.85 and trailing 2243.885-2254.68 — not recitation files
 
 ## Pinned read-corrected seams
-| ayah | start | reason |
-|---|---|---|
-| 12:101 | 1543.390 | read: ayah 100 tail was on the wrong side at 1528.08 |
-| 12:85 | 859.120 | read: 842.66 was a mid-ayah waqf; real pause 852.77-860.12 |
-| 12:106 | 2190.432 | read: 1705.38 was mid-ayah-105; real pause 1709.28-1718.15 |
+`start` is the shipped file start (what the cut used). The measured master onset is recorded separately; do not mix the two columns.
 
-## Gates measured on the written files
-- head: median 1.00 s, all seams with a pause >= 1 s within 0.03 s of 1.00 (fixed master threshold -53.3 dB, 100 ms sustain)
-- seam gaps: 0.000 s
-- both editions decode to identical sample counts, 48/48 files
-- whole-file reads: 48/48 openings and 48/48 closings match their own ayah
+| ayah | start (shipped) | master onset | reason |
+|---|---|---|---|
+| 12:101 | 1542.384 | 1543.390 | read: ayah 100 tail was on the wrong side at 1528.08 |
+| 12:85 | 859.128 | 860.120 | read: 842.66 was a mid-ayah waqf; real pause 852.77-860.12 |
+| 12:106 | 1717.152 | 1718.150 | read: 1705.38 was mid-ayah-105; real pause 1709.28-1718.15 |
 
+## Gates measured on the written files (re-cut 2026-12-10 04:54, beam 5)
+- Duration fix applied: every file cut with `-t (declared - 0.024)` because a `-c copy` cut out of the master gains one encoder frame. Before the fix all 48 files measured +24 ms, a duplicated frame at every seam; after it 47 of 48 rows equal their declared span to within 1 ms.
+- Named exception: 013003.mp3, declared span 53.453 s = 2227.21 frames. Its end came from the tail cut, not the seam grid, so it cannot be a whole number of frames and measures 5 ms short. Not a defect.
+- head: first speech frame 1.00 s in all 48 files (fixed master threshold -53.3 dB, 100 ms frames); no file opens on speech.
+- seams: 0.000 s gaps, each seam stored once, prev end == next start.
+- both editions decode to identical sample counts, 48/48 files. Decoded sample count is authoritative; the 64k container duration reads ~16 ms short per file and that is metadata only.
+- edge reads: 48/48 openings and 48/48 closings read on their own ayah at beam 5, small int8, windows anchored on each file's first and last speech frame. 012080 and 013001 are below a strict similarity threshold but are legible reads of the right words ("فلما استيأسوا منه خلصوا" and "المر").
+- transcript word times are for content and ayah identity only, never a cut point. A read's word times ran 0.9 s early on another فقرة.
 ## فقرة 46 - الحجر 67 -> النحل 35 (ref 11149379, master 2276.83 s, used 19.29-2270.85)
 
 Pushed 2026-12-10 by mushaf-lane-46. 128k tip 9e84e0dd9b164aed0b5c9c939798e31d8be685c7, 64k tip 78bef0b15af9dcaf667f2161ee04cb51b91254c8. 69 files.
