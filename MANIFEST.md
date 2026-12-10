@@ -378,3 +378,25 @@ Scope: Ar-Rum is 36-60 here only (1-35 is فقرة 71) and Luqman is 1-28 here o
 64 kbps edition: these files were republished on 10 December 2026. They had been published at
 128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
 mono, 64000 bps. Boundaries and declared spans are unchanged.
+
+## فقرة 61 - النور 1-34 (both editions)
+- Files: 35. 024000 carries the بسملة alone (8.040-19.070). 024001-024034 are the ayat.
+- Master: 2100.864 s. Files span 8.040-2093.060. Excluded prelude 0.000-8.040 (استعاذة and its silence), excluded tail 2093.060-2100.864 (صدق الله العظيم and its silence). Sum of files 2085.02 s.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. No sub-second seam survives: the one candidate (a 0.47 s run at 742.29) was a mid-ayah waqf inside 24:16, and the seam moved to the real pause 721.69-737.22.
+- Seams fixed by read: 22|23 at 1086.39, 28|29 at 1391.99, 15|16 at 736.22, plus a 0.13 s nudge at 27|28 to 1331.40.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-47.0 dB). 128 kbps reads 1.00 s on all 35 files. 64 kbps reads 1.00 except 024002 at 0.98, which is the encoder ramp on the same written boundary, not missing silence. The encoder adds a few ms of ramp at every splice, so a 0.96-0.98 reading is an instrument artifact.
+- Tiling: files were cut from one decoded PCM of the master on sample boundaries, so next start equals previous end to the sample, no gap and no overlap.
+- Read gate: all 35 heads and tails read at beam 5 on speech-anchored windows. The tail read caught 024034 clipping للمتقين (the word runs 2088.34-2093.04; the span had ended at 2090.000), fixed by extending the span to 2093.060 before the push.
+- Pushed: 128 kbps commit edb1d5735359ddfc2bde4555ee1f3c10f8cb573a, 64 kbps commit 28b0ffccb4e9589221c629b7b3caeb8197e82254.
+- Renamed to .mp3 in a later commit, same blob shas, no re-encode: 128 kbps 386dd49a28f198a3293c45bde575b48937d96733, 64 kbps f2b1085f5da49e5a4324fdde01758ebf04f25635. All 35 files end .mp3 in both editions.
+
+## فقرة 62 - النور 35-64 (both editions)
+- Files: 30. 024035-024064 are the ayat. No 000 file: the فقرة opens mid-surah, so its بسملة belongs to the dropped prelude.
+- Master: 2221.453 s (ref 11149380). Files span 20.640-2212.990. Excluded prelude 0.000-20.640 (استعاذة 0.00-5.11 and بسملة 11.41-16.25, with their silence), excluded tail 2212.990-2221.453 (صدق الله العظيم). Sum of files 2192.350 s.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. Each seam is a single number: the previous file's end equals the next file's start exactly at all 29.
+- Seams read: 17 of 29 read on both sides at beam 5 and confirmed. 12 exempted by the edge test: both edge words matched exactly, the chosen run was the longest in its bracket, and the bracket held no other run of 3 s or more.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-50.15 dB). 1.00 s on all 30 files in both editions. Seam 43|44 was moved from 733.700 to 733.500 after 024044 measured 0.80 s in both editions: a real 0.2 s deficit inside the 725.20-734.70 run, not an encoder ramp.
+- Duration check: decoded mp3 duration equals the declared span within one frame (0.0261 s) on all 30 files in both editions. No holes, no overlaps.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Read gate: all 30 heads and tails read in both editions (local faster-whisper small, beam 5, tail windows anchored on the file's last speech frame). Eight empty first-pass windows each resolved on a widened re-read. The last file 024064 ends on the last speech frame of عليم at 2212.990.
+- Pushed: 128 kbps audio 028fdb670f3efe98ed668af9534fb93be6ee2657, manifest 0ebbe0646f7ba44ebfd0de2b1517561a1eadb580; 64 kbps audio 8b5012861682f20628250e576352edd5d480390a, manifest ad712f2e7e01705a6b1acb92e8ba588ba8913a2b.
