@@ -868,3 +868,13 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 | 043040.mp3 | 43:40 | 2316.340 | 2342.300 | 25.960 | 1082 | 1083 |
 | 043041.mp3 | 43:41 | 2342.300 | 2363.250 | 20.950 | 873 | 874 |
 | 043042.mp3 | 43:42 | 2363.250 | 2384.000 | 20.750 | 864 | 865 |
+
+## فقرة 23 — الأنعام 42 -> الأنعام 82 (ref 11149363, master 2178.60 s, used 20.02-2178.60)
+- Ref 11149363, 41 files, ayat 6:42-6:82. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Boundaries: 1.000 s of head before each ayah's first speech frame; the rest of the pause stays as the previous file's tail. Heads on the written files: min 1.00, median 1.01, max 1.10 s. No sub-second seam, no wasl.
+- Excluded with spans recorded: isti'adha 0.00-5.44, basmala of the فقرة 8.68-14.48 (a mid-surah opening, so no 000 file), 6:42's first speech 21.02, tail from صدق الله العظيم 2178.72.
+- Two seams were placed by reading the words on both sides rather than by a pause: 6:46 -> 204.42, where the old cut sat in continuous speech 11 s into the ayah and the real pause is 198.77-205.42; and 6:80 -> 1984.67, where the old cut used a 0.58 s waqf and the real pause is 1976.98-1985.67. Both are the same defect this recitation produces everywhere: he pauses inside ayat for 5 to 11 s.
+- Tiling: 89,941 frames in both editions against a 91,034-frame source, dropped head 834 frames and tail 259. Every seam is one number: one start per file, each file's end is the next file's start, asserted contiguous before the cut.
+- Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
+- Read gate: all 41 ayat read at beam 5 with windows anchored on each file's first and last speech frame. Every opening beats the previous ayah's ending in the comparison and every flagged closing was settled by reading the words.
+- This فقرة completes no surah: الأنعام 1-41 sits in فقرة 22 and 83 onward continues in فقرة 24.
