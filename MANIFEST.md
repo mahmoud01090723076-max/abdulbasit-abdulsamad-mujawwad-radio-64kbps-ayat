@@ -248,6 +248,7 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 - Tiling: 96,505 frames at 128 kbps, 96,539 at 64 kbps; largest gap between consecutive seams 0.0000 s.
 - Read gate: all 34 files read at beam 5, each window anchored on the file's first or last speech frame. Every opening and closing matched its own ayah. Three files (5:91, 5:95, 5:106) fell under a 0.55 similarity ratio on whisper-small and were confirmed word-level on both sides of their seam.
 - This فقرة does not complete any surah: المائدة 1-81 belongs to another lane.
+- First and last word spans on the master: the first file opens at 19.180 and its first word (لتجدنهم, 5:82) runs 20.74-22.14, fully inside. The last file ends at 2335.300 and the last word of 5:115 (العالمين) ends at 2333.48, so the tail carries 1.82 s of silence and stops 0.08 s before صدق الله العظيم begins at 2335.38. Neither end cuts a word.
 
 ## فقرة 61 - النور 1-34 (both editions)
 - Files: 35. 024000 carries the بسملة alone (8.040-19.070). 024001-024034 are the ayat.
