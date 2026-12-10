@@ -4742,3 +4742,144 @@ The last file 022055 ends at 2191.605, the midpoint of the silence between the a
 - Decoded-duration check on the written files: 128 kbps 47 of 47 equal to their declared span within one frame, 0 failing rows. 64 kbps 47 of 47 within 0.011 s, the 22050 Hz encoder padding.
 - Read gate: all 47 files read whole at beam 5, never as a combined clip. Every file's read starts on its own ayah's first word and closes on its own ayah's last word, allowing the recogniser's usual garbling; the four files rebuilt for the two re-anchors were re-read after the rebuild and now start and close correctly. The whole-file relative-position test returns END on 15 files, one token short on 18 and garble on the rest; each of those was judged on its words, not its ratio, and closes on its own ayah's last words.
 - Hallucinated filler inside silent tails, proved by the envelope and not trimmed: اشتركوا في القناة on 018015 and 018036, شكراً لكم on 018024, and a trailing vowel run on 018016. 018042's read repeats فأصبح يقلب كفيه inside ayah 42, which is the recogniser looping, not a repeated cut. Not defects in the files.
+
+## فقرة 56 — الأنبياء 1 -> الأنبياء 73 (ref 11149345, master 2480.040 s, used 9.560-2472.336)
+
+Pushed 2026-12-10 by lane 055-056. 74 files: 021000 (the بسملة) plus 021001-021073, flat at the repo root.
+This فقرة contains 21:1, so it is the owner of 021000 and the only lane that may write that path.
+
+Both editions cut from one decode of the master: 128 kbps byte-exact frame splice on the 1152-sample
+grid (384-byte CBR frames, 48 kHz stereo), 64 kbps re-encoded from the same spans to 22050 mono 64 kbps.
+
+### How the boundaries were placed
+
+The transcript gives the bracket, never the cut. Every boundary is a silence run of the single decode,
+placed by the onset test: at least 0.30 s of silence before it and three consecutive voiced blocks after
+it, on 1152-sample blocks (24 ms) at 48 kHz. A voiced block is spectral flatness under 0.10 with energy
+above -42 dB; room tone in this master sits at flatness 0.42 and speech below 0.02.
+
+The bracket for each ayah boundary came from a word-level alignment of a local ASR pass against the canon
+text of 21:1-21:73: 704 transcribed words, 745 canon words, 672 matched (90.2 %), every ayah covered.
+Twelve transcript dropouts (177-215, 216-243, 532-590, 672-697, 866-893, 910-935, 936-994, 1121-1146,
+1633-1658, 1862-1892, 1916-1956, 2213-2253 s) were re-read on their own window before the alignment was
+trusted; eleven returned the words the first pass dropped. The window at 1862-1892 returned no speech on
+its re-read, so the alignment there rests on the envelope and on its neighbours on both sides, not on a read.
+Where the bracket and the envelope disagreed the envelope decided, and every seam was labelled with the
+pair it is: the left file ends on its own ayah's last words and the right file opens on the next ayah's
+first words, checked for all 72 seams. No duplicate cut, no order violation, no ayah skipped.
+
+This recitation pauses inside ayat: 94 silence runs of 0.80 s or more exist against 72 real boundaries.
+72 seams, pause lengths 2.98-15.55 s, no wasl, no sub-second seam, so no seam needs a short label.
+
+### Excluded spans
+
+- استعاذة 0.86-5.93 — dropped
+- the بسملة at 10.56-16.01 is NOT dropped: it is 021000, built from this فقرة's own audio (9.560-21.150)
+- 21:1's first speech frame is 22.150, so 021001 starts 21.150
+- صدق الله العظيم 2473.32 to the end of the master — dropped from every file
+- leading 0.00-9.560 and trailing 2472.336-2480.040 — not recitation files
+
+### Gates measured on the written files
+
+- heads, 128 kbps, all 74 files including 021000: min 0.960 s, median 0.984 s, max 1.008 s
+- heads, 64 kbps, all 74 files: min 0.940 s, median 0.967 s, max 0.967 s
+- the same measured cutter constant as فقرة 55 (+0.032 s on the first pass) was applied and the whole set
+  re-cut; heads sit within one 24 ms frame of 1.000 s on the 128 kbps edition
+- decoded duration equals the declared span on 73 of 74 files in both editions, largest |delta| 0.002 s;
+  `021073.mp3` measures 0.016 s short because its end is the tail cut, not a frame-grid seam, and 0.016 s
+  is two thirds of a 24 ms frame. Not a defect.
+- tiling: 102615 frames of 24 ms = 2462.760 s; every next start is the previous end, one number per seam
+- sum of durations 2462.776 s equals the span 2462.776 s
+- the 128 kbps files are byte copies of the master's own frames: no re-encode, no frame added or dropped
+
+### Tail
+
+21:73's last voiced block ends at 2471.352 and صدق الله العظيم's first sustained block is at 2473.320,
+so the midpoint is 2472.336 and `021073.mp3` ends there. The two distances are 0.984 s and 0.984 s.
+The ayah is repeated inside the file ("وأوحينا إليهم فعل الخيرات" from 2425.9 and again from 2445.9);
+the repeat is kept, nothing removed.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 021000.mp3 | 21:0 | 9.560 | 21.150 | 11.590 | |
+| 021001.mp3 | 21:1 | 21.150 | 47.552 | 26.402 | 10.22 |
+| 021002.mp3 | 21:2 | 47.552 | 78.320 | 30.768 | 8.52 |
+| 021003.mp3 | 21:3 | 78.320 | 124.904 | 46.584 | 4.08 |
+| 021004.mp3 | 21:4 | 124.904 | 154.328 | 29.424 | 10.99 |
+| 021005.mp3 | 21:5 | 154.328 | 197.720 | 43.392 | 13.22 |
+| 021006.mp3 | 21:6 | 197.720 | 223.064 | 25.344 | 4.63 |
+| 021007.mp3 | 21:7 | 223.064 | 266.336 | 43.272 | 12.34 |
+| 021008.mp3 | 21:8 | 266.336 | 299.144 | 32.808 | 13.68 |
+| 021009.mp3 | 21:9 | 299.144 | 333.176 | 34.032 | 11.83 |
+| 021010.mp3 | 21:10 | 333.176 | 364.328 | 31.152 | 11.52 |
+| 021011.mp3 | 21:11 | 364.328 | 400.688 | 36.360 | 12.74 |
+| 021012.mp3 | 21:12 | 400.688 | 429.464 | 28.776 | 10.61 |
+| 021013.mp3 | 21:13 | 429.464 | 464.384 | 34.920 | 11.64 |
+| 021014.mp3 | 21:14 | 464.384 | 488.648 | 24.264 | 9.22 |
+| 021015.mp3 | 21:15 | 488.648 | 518.648 | 30.000 | 11.78 |
+| 021016.mp3 | 21:16 | 518.648 | 547.112 | 28.464 | 12.77 |
+| 021017.mp3 | 21:17 | 547.112 | 586.832 | 39.720 | 15.55 |
+| 021018.mp3 | 21:18 | 586.832 | 621.512 | 34.680 | 4.92 |
+| 021019.mp3 | 21:19 | 621.512 | 661.448 | 39.936 | 10.39 |
+| 021020.mp3 | 21:20 | 661.448 | 680.336 | 18.888 | 6.86 |
+| 021021.mp3 | 21:21 | 680.336 | 704.384 | 24.048 | 8.23 |
+| 021022.mp3 | 21:22 | 704.384 | 751.496 | 47.112 | 11.02 |
+| 021023.mp3 | 21:23 | 751.496 | 776.264 | 24.768 | 12.89 |
+| 021024.mp3 | 21:24 | 776.264 | 841.712 | 65.448 | 12.91 |
+| 021025.mp3 | 21:25 | 841.712 | 887.792 | 46.080 | 14.66 |
+| 021026.mp3 | 21:26 | 887.792 | 922.952 | 35.160 | 10.68 |
+| 021027.mp3 | 21:27 | 922.952 | 947.768 | 24.816 | 10.06 |
+| 021028.mp3 | 21:28 | 947.768 | 986.264 | 38.496 | 11.54 |
+| 021029.mp3 | 21:29 | 986.264 | 1034.912 | 48.648 | 12.96 |
+| 021030.mp3 | 21:30 | 1034.912 | 1077.704 | 42.792 | 10.15 |
+| 021031.mp3 | 21:31 | 1077.704 | 1140.272 | 62.568 | 16.99 |
+| 021032.mp3 | 21:32 | 1140.272 | 1173.128 | 32.856 | 13.25 |
+| 021033.mp3 | 21:33 | 1173.128 | 1199.696 | 26.568 | 5.33 |
+| 021034.mp3 | 21:34 | 1199.696 | 1224.656 | 24.960 | 5.78 |
+| 021035.mp3 | 21:35 | 1224.656 | 1269.224 | 44.568 | 10.37 |
+| 021036.mp3 | 21:36 | 1269.224 | 1329.224 | 60.000 | 10.66 |
+| 021037.mp3 | 21:37 | 1329.224 | 1365.824 | 36.600 | 10.87 |
+| 021038.mp3 | 21:38 | 1365.824 | 1385.600 | 19.776 | 4.80 |
+| 021039.mp3 | 21:39 | 1385.600 | 1418.192 | 32.592 | 4.08 |
+| 021040.mp3 | 21:40 | 1418.192 | 1452.320 | 34.128 | 10.87 |
+| 021041.mp3 | 21:41 | 1452.320 | 1491.392 | 39.072 | 12.91 |
+| 021042.mp3 | 21:42 | 1491.392 | 1541.888 | 50.496 | 13.34 |
+| 021043.mp3 | 21:43 | 1541.888 | 1584.944 | 43.056 | 14.40 |
+| 021044.mp3 | 21:44 | 1584.944 | 1647.512 | 62.568 | 12.10 |
+| 021045.mp3 | 21:45 | 1647.512 | 1682.408 | 34.896 | 8.74 |
+| 021046.mp3 | 21:46 | 1682.408 | 1719.248 | 36.840 | 8.90 |
+| 021047.mp3 | 21:47 | 1719.248 | 1785.464 | 66.216 | 11.47 |
+| 021048.mp3 | 21:48 | 1785.464 | 1817.816 | 32.352 | 10.66 |
+| 021049.mp3 | 21:49 | 1817.816 | 1845.632 | 27.816 | 10.32 |
+| 021050.mp3 | 21:50 | 1845.632 | 1875.632 | 30.000 | 11.23 |
+| 021051.mp3 | 21:51 | 1875.632 | 1899.992 | 24.360 | 3.89 |
+| 021052.mp3 | 21:52 | 1899.992 | 1931.216 | 31.224 | 9.34 |
+| 021053.mp3 | 21:53 | 1931.216 | 1952.696 | 21.480 | 6.65 |
+| 021054.mp3 | 21:54 | 1952.696 | 1979.984 | 27.288 | 9.89 |
+| 021055.mp3 | 21:55 | 1979.984 | 1998.368 | 18.384 | 3.82 |
+| 021056.mp3 | 21:56 | 1998.368 | 2028.320 | 29.952 | 4.39 |
+| 021057.mp3 | 21:57 | 2028.320 | 2050.016 | 21.696 | 3.77 |
+| 021058.mp3 | 21:58 | 2050.016 | 2071.376 | 21.360 | 4.27 |
+| 021059.mp3 | 21:59 | 2071.376 | 2098.376 | 27.000 | 8.30 |
+| 021060.mp3 | 21:60 | 2098.376 | 2121.056 | 22.680 | 6.89 |
+| 021061.mp3 | 21:61 | 2121.056 | 2148.752 | 27.696 | 10.46 |
+| 021062.mp3 | 21:62 | 2148.752 | 2174.024 | 25.272 | 8.50 |
+| 021063.mp3 | 21:63 | 2174.024 | 2195.576 | 21.552 | 3.12 |
+| 021064.mp3 | 21:64 | 2195.576 | 2221.880 | 26.304 | 7.01 |
+| 021065.mp3 | 21:65 | 2221.880 | 2248.424 | 26.544 | 7.06 |
+| 021066.mp3 | 21:66 | 2248.424 | 2273.960 | 25.536 | 7.68 |
+| 021067.mp3 | 21:67 | 2273.960 | 2294.192 | 20.232 | 3.48 |
+| 021068.mp3 | 21:68 | 2294.192 | 2318.792 | 24.600 | 6.98 |
+| 021069.mp3 | 21:69 | 2318.792 | 2345.456 | 26.664 | 9.55 |
+| 021070.mp3 | 21:70 | 2345.456 | 2361.488 | 16.032 | 2.98 |
+| 021071.mp3 | 21:71 | 2361.488 | 2386.640 | 25.152 | 6.72 |
+| 021072.mp3 | 21:72 | 2386.640 | 2414.768 | 28.128 | 7.08 |
+| 021073.mp3 | 21:73 | 2414.768 | 2472.336 | 57.568 |  |
+
+### Surah effect
+
+الأنبياء (021) goes from 39 to 113 files: 021000-021073 from this فقرة plus 021074-021112 from فقرة 57.
+113 of 113 (000 plus the 112 ayat), so the surah is complete with this push. 021000 is written here and
+nowhere else: this فقرة is the one that contains 21:1.
