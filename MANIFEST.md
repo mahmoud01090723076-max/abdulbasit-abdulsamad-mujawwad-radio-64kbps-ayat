@@ -4883,3 +4883,39 @@ the repeat is kept, nothing removed.
 الأنبياء (021) goes from 39 to 113 files: 021000-021073 from this فقرة plus 021074-021112 from فقرة 57.
 113 of 113 (000 plus the 112 ayat), so the surah is complete with this push. 021000 is written here and
 nowhere else: this فقرة is the one that contains 21:1.
+## فقرة 89 — الأحقاف 15 -> محمد 19 (ref 11149404, master 2435.712 s, used 18.220-2427.455)
+
+Pushed 2026-12-10 by mushaf-lane-85. 41 files.
+
+Coverage: canon 712 words, transcribed 729, matched 414 (58.1 %), VAD off. Below the 70 % tripwire, so hand-anchored: every boundary was read on both sides before it was placed.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame, measured on a single decode of the master; the rest of the pause stays at the end of the previous file. 40 resolver seams: 36 by bracket, 2 by fallback, 1 refused, plus the محمد basmala row. 8 seams are read-pinned (table below). Pauses 1.02-29.93 s; no sub-second seam in the shipped plan.
+
+### Gates measured on the written files
+
+- seam gaps: 0.000 s on 40 of 40 seams
+- frames 128: 100384 = master span 100384, exact
+- written duration vs declared span, per file: 0 rows beyond one frame
+- head measured on the written bytes: 0.96-1.02 s
+- whole-file reads: 41 of 41, small model, beam 5, local. 40 PASS plus the محمد basmala at 1.00. No suspect left open: 047016 first read as SUSPECT (its tail read stopped at ماذا قال آنفا) and the cause was the 47:16|47:17 seam, fixed below; re-read gives 24/24 words opening ومنهم من يستمع إليك and closing قلوبهم واتبعوا أهواءهم
+- repeat test: 21 files read with word timestamps, 15 of them showed a repeated 2-3 gram, 27 pairs in all. Every pair was then decoded as an isolated 5 s clip at both times, and the two spots were cross-correlated on the written bytes: max correlation 0.042, i.e. no duplicated audio anywhere. All 15 are REAL repeats in the recitation (تكرار), kept. No read loops
+- 64k vs 128k: durations 0.011 s apart at most, inside one 22050 frame; every 64k file is a real transcode. 64k profile mp3 22050 Hz mono 64000; 128k mp3 48000 Hz stereo 128000
+
+### Read-pinned placements
+
+| ayah | start | reason |
+|---|---|---|
+| 46:15 | 18.220 | فقرة head; envelope speech onset 19.24; prelude استعاذة 0.67-5.28 and بسملة 9.09-14.26 both excluded |
+| 46:32 | 1264.770 | resolver fallback had put this seam at 1380.33, which is inside 46:34, so the first plan held an inverted row (start after end) and the cut failed on a negative length. Read ومن لا يجب داعي الله 1264.8; envelope silence 1261.83-1265.79 then 2.91 s of speech |
+| 46:33 | 1315.700 | aligner lost the 46:32-46:35 run; fallback had put it at 1452.04, inside 46:35. Read اولم يروا 1316.68; envelope silence 1306.19-1316.72 |
+| 46:34 | 1380.330 | resolver REFUSED. Read ويوم يعرض 1380.84; envelope silence 1370.0-1381.33 |
+| 46:35 | 1430.060 | fallback agreed with the read (فصبر 1430.4) and the envelope (silence 1422.59-1431.06) |
+| 47:0 (بسملة) | 1499.090 | محمد basmala falls mid-فقرة; 46:35 ends 1492.42, basmala voiced 1500.11-1507.18, read بسم الله الرحمن الرحيم 1500.0-1503.5. 47:1 pinned after it at 1514.79 (envelope silence 1507.18-1515.81, read الذين كفروا 1516.7) |
+| 47:17 | 2322.370 | resolver took the 8.47 s run at 2288.62-2297.09, which is an internal وقف inside 47:16 (read أولئك الذين طبع الله 2299.3, واتبعوا أهواءهم 2312.7). The real 47:16|47:17 pause is 2316.33-2323.39, 7.06 s; read والذين اهتدوا 2323.9. Before the fix 047017 shipped 47:16's closing clause; after it 047016 reads 24/24 and 047017 6/6 |
+
+### Tail
+
+Last voiced frame of 47:19 (والله يعلم متقلبكم ومثواكم) at 2427.29. Cut at 2427.43, level -43.2 dB (the last voiced frame edge; threshold -44.4). The closing formula is صدق الله العظيم, read at 2429.0-2431.6, and it is excluded.
+
+### Wide seam reads
+
+20 wasl seams were read at roughly 8 s either side before the cut. All 20 open inside a silence run at 1.000 s before the next speech, delta 0.0 on all 20. Two needed a second read: 047009 (the read's ما لهم ذلك at 1861 belongs to 47:8's tail; 47:9 opens بأنهم at 1869.19 against a start of 1867.07) and 047017 (above).
