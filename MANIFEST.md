@@ -2304,3 +2304,16 @@ and covers these because they decode to the same spans.
 - Hallucinated filler inside silent tails, proved by the envelope and not trimmed: 016083, 016100, 016113, 016122, 016124 all transcribe اشتركوا في القناة on silence (016100 four times over 30-35 s of silence).
 - Dropped-ayah guard on the map: every ayah 81-128 has its own window in the merged 10-chunk transcript with both its first and its last word present, and the windows come out in strictly increasing order. No MISS span in this فقرة.
 - This فقرة completes النحل: 128 ayat expected, 128 present as 016001-016128, 0 missing, plus the basmala 016000, in both editions.
+
+## فقرة 27 — الأعراف 37 -> الأعراف 72 (ref 11149325, master 2236.55 s, used 0.00-2230.000)
+- Ref 11149325, 36 files, ayat 7:37-7:72. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps transcode of the same spans at mp3 22050 Hz mono 64000 bps.
+- Head kept: the استعاذة before 7:37's first speech.
+- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of each pause left as the previous file's tail. All 35 seams sit in a pause and no sub-second seam is left; five boundaries were pinned by hand.
+- The resolver could not place seven boundaries from the seam reads, and checking every one of them with a wide read paid off, because five were wrong: 7:39's cut sat 1.4 s inside "وقالت" and is now 325.35; 7:46's cut sat 13 s late, clipping "وبينهما حجاب" which runs 821.22-826.94, and is now 821.00; 7:61's cut clipped the opening of "قال" and is now 1709.65; 7:67's cut clipped "قال" and is now 1930.78; 7:72's cut sat 3.35 s inside "فأنجينا" and is now 2183.00. The three that were already right, 7:44, 7:59 and 7:64, had leads of 1.09, 0.99 and 1.15 s.
+- Tail: the closing formula runs 2230.68-2235.58. 7:72 ends at 2230.000, the midpoint of the silence between the ayah's last voiced frame (2229.25) and the formula's onset, so the file ends mid-silence rather than on a consonant. Removed span 2230.000-2236.551, 6.551 s.
+- Tiling: 92,917 frames in both editions against a 93,190-frame source, dropped head 0 and tail 273 frames (the formula and the silence after it). One start per file, each end the next start, asserted contiguous before the cut.
+- 128 kbps edition: byte-exact frame splice; total decoded duration 2230.008 s.
+- 64 kbps edition: transcode of the same spans at 22050 mono 64000. Decoded duration matches the 128 kbps file within one MP3 frame on every file; summed 2230.012 s against 2230.008 s.
+- Read gate: carried on the 128 kbps edition. All 36 files read at beam 5: 32 clean, 4 flagged, each settled by reading the words. 7:37 opens on the استعاذة; 7:48's opening is "ونادى أصحاب الأعراف" and the flag is the reader garbling ونادى; the tails of 7:52 and 7:69 fall in pauses, and wide reads show "هدى ورحمة لقوم يؤمنون" ending at 1185.22 and "لعلكم تفلحون" ending at 2064.14.
+- Transcript coverage check: every ayah's own words appear in the merged transcript, so no ayah was dropped by the chunked pass in this فقرة.
+- This فقرة completes no surah: الأعراف 73 onward continues in فقرة 28.
