@@ -4964,3 +4964,47 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame, m
 ### Tail
 
 Last voiced frame of 47:19 (والله يعلم متقلبكم ومثواكم) at 2427.29. The closing formula is صدق الله العظيم, onset 2429.0 (read 2429.0-2431.6; envelope speech from 2429.65). The tail sits at the MIDPOINT of that silence, 2428.145: 0.855 s past the ayah's last voiced frame and 0.855 s before the formula. First cut of this فقرة was placed at 2427.43, the last voiced frame, on a reading of the 06:46 instruction; it was corrected to the midpoint on 2026-12-10 at the owner's direction so the file breathes like its neighbours (فقرة 55: 0.984 s either side). Only 047019 was re-cut and re-pushed.
+## فقرة 60 — المؤمنون 36 حتى 118 (ref 11149405, master 2268.373 s)
+
+Pushed 2026-12-10. Marker: `فقرة 60 — المؤمنون 36 حتى 118`.
+
+### Files
+
+Count: 83 = 83 ayah files, no 000 file. This فقرة starts mid-surah at 23:36, so it does not contain a surah's first ayah and writes no 000; the basmala its recording opens with is excluded from the span and recorded here as excluded. 023000 was written by فقرة 59, which owns 23:1.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+96.5 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8; 336 envelope segments, 97 pauses). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة 0.000-5.820 and بسملة 7.980-13.000 in the opening (mid-surah head, so no 000 file and the basmala is excluded)
+- صدق الله العظيم 2262.070-2267.420 (end of المؤمنون, not the end of الناس, so excluded)
+
+### Seams
+
+82 boundaries.
+Boundary rule: every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, taken only from a silence-to-speech transition on a single decode of the master.
+Seam values, in file order, s:
+
+33.48, 60.72, 89.21, 105.77, 128.64, 161.45, 187.39, 207.19, 281.06, 313.49, 346.37, 369.26, 390.82, 412.03, 449.09, 486.02, 512.38, 538.13, 556.32, 579.36, 601.85, 623.45, 642.65, 663.72, 697.32, 723.19, 753.94, 786.70, 817.61, 835.82, 862.80, 882.48, 912.53, 930.91, 966.91, 1010.30, 1034.76, 1053.94, 1077.89, 1109.09, 1138.51, 1172.69, 1205.71, 1225.80, 1261.68, 1281.89, 1314.43, 1352.45, 1374.50, 1400.88, 1420.37, 1447.80, 1477.25, 1503.10, 1526.78, 1579.90, 1604.04, 1621.68, 1641.84, 1662.24, 1686.26, 1704.74, 1720.82, 1746.38, 1802.21, 1833.67, 1857.82, 1888.01, 1903.70, 1926.67, 1952.11, 1976.59, 1991.33, 2031.17, 2063.45, 2089.87, 2106.36, 2130.07, 2156.66, 2183.71, 2207.81, 2245.51
+
+Strictly increasing. Minimum file 14.74 s, maximum 73.87 s.
+
+### Tail
+
+The last file 023118 ends at 2261.472, the midpoint of the silence between the ayah's last voiced frame (2260.890) and the صدق الله onset (2262.070). The gap is 1.18 s, over 0.10 s, so the midpoint rule applies and the formula stays out of the file. The read of 023118 confirms it runs وقل رب اغفر وارحم to وأنت خير الراحمين and stops there.
+
+### Gates on the written files
+
+- Duration against boundary delta: 83 of 83 exact on the 24 ms grid.
+- Head silence measured on every written file at -45 dBFS (0.005623), first file included: min 0.95, median 1.02, max 1.87 s. Three heads came in under 0.95 and were re-cut to first frame above -45 dB minus 1.000 (023110, 023075 twice as it converged, each pulling its predecessor's end); the whole set was rebuilt and re-measured after every move. The 1.87 s head on 023073 is longer than 1.000 and stays: it is the safe direction and the extra silence belongs to the pause before its ayah.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 83 files read whole on the 128k edition, one continuous read each.
+- Transcript gaps over 18 s: one (330.1-348.2, 9.7 percent voiced). It was checked against the envelope; the seam inside it (023047 at 346.37) was confirmed by the whole-file read.
+- Repeat check: no file read at or near twice its canon word count. No loops.
+
+### Defects found by read
+
+None. Every ayah file opens on its own ayah; the four position-test flags are recogniser garbling of words inside correctly placed files, and all 83 openings were checked by hand.
