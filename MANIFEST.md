@@ -3187,3 +3187,10 @@ One number per seam, 40 seams. The column is the seam position on the master tim
 - Tiling: 100,526 frames in both editions against a 101,778-frame source, dropped head 974 and tail 278 frames, 974 + 100,526 + 278 = 101,778 exactly. One start per file, each end the next start, asserted contiguous before the cut. Total decoded duration 2412.624 s.
 - 128 kbps edition: byte-exact frame splice. 64 kbps edition: transcode of the same spans at 22050 mono 64000, decoded duration matching the 128 kbps file within one MP3 frame on every file.
 - Read gate: carried on the 128 kbps edition. All 54 files read at beam 5: 28 clean, 26 flagged. Every flag was settled by reading the master at that ayah's own close: each file was shown to hold its own ayah's closing words and not the next ayah's opening. 008000 reads "بسم الله الرحمن الرحيم" at both ends, which is the whole file. Three files were re-cut on that evidence (see above) and re-read afterwards to confirm the seam.
+## تصحيح — فقرة 9: رأس 003023 و003045 (both editions)
+
+- قياس رؤوس الملفات المنشورة على الغلاف (-45 دسيبل، كتل 20 مللي): 003020 1.06 ث، 003023 1.26 ث، 003027 0.98 ث، 003034 1.04 ث، 003045 2.10 ث. الرأس المطلوب 1.000 ثانية، وما فوق 1.010 يعاد قطعه.
+- أعيد قطع ملفين فقط: 003023 من 283.01 إلى 283.27، و003045 من 1469.32 إلى 1470.42، كل منهما = أول إطار كلام في الماستر ناقص 1.000. القياس بعد الدفع: 003023 1.00 ث و003045 1.00 ث في الطبعتين.
+- تبعاً لذلك تغيّر ذيل الملفين السابقين 003022 و003044 (بقيّة الوقفة تذهب إلى نهاية الملف السابق كما تقتضي القاعدة)، فأُرسل أربعة ملفات فقط.
+- ملاحظة قياس: تأخير المشفّر يضيف نحو 0.02-0.06 ثانية على الرأس المقيس، فالمائل 1.06 هو 1.000 اسمياً.
+- المدفوع: 128k 82067b2895e47cd652262165e2b4882581b46eed، 64k 831a6fb20a7679ad2734d79c75ca7aaa79051b09.
