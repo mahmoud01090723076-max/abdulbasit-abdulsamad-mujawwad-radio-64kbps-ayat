@@ -5020,3 +5020,13 @@ None. Every ayah file opens on its own ayah; the four position-test flags are re
 - Decoded-duration check: 128 kbps 60 of 60 equal to their declared span within one frame, 0 failing rows. 64 kbps 60 of 60 within 0.011 s, the 22050 Hz encoder padding. A minimum-duration assertion runs before the cut: no file at or below zero length and none under a quarter of the فقرة median (7.99 s); the shortest file here is 9.7 s.
 - Read gate: all 60 files read whole at beam 5, never as a combined clip, and both ends checked against the file's own ayah. 52 pass both ends outright. The other 8 were judged on their words, not their ratio, and each closes on its own ayah's last words: 018047 on أحدا, 018050 on المضلين عضدا, 018074 on لقد جئت شيئا نكرا, 018077 on لاتخذت عليه أجرا, 018088 on الحسنى, 018097 on له نقبا, 018101 on سمعا, 018102 on للكافرين نزلا. Every one of the 60 opens on its own ayah's first word.
 - Hallucinated filler inside silent tails, proved by the envelope and not trimmed: اشتركوا في القناة on 018047, 018088 and 018101, and a trailing vowel run on 018051. Not defects in the files.
+
+## تصحيح فقرة 50 — ذيل 017111 (الآية 111 من الإسراء)
+
+017111 كان مقطوعًا في وسط الآية: الملف كان ينتهي عند 2362.320، والآية 111 تنتهي في الأصل عند 2359.76 («ولي من الذل»)، ثم وقفة داخلية 2359.76-2364.00، ثم «وكبره تكبيرا» 2364.00-2377.62، ثم صدق الله العظيم 2379.00-2383.90. فكان الملف يحمل الآية إلى «من الذل» فقط، وكلمتا «وكبره تكبيرا» لم تكونا في أي ملف من الفقرة.
+
+سبب الخطأ: بداية صدق الله العظيم في هذا الأصل هي 2379.00 وليست 2364.86. الرقم 2364.86 هو بداية «وكبره»، وقد أُخذ في البناء الأول على أنه بداية الصيغة، فوضع منتصف الفراغ في الوقفة الخطأ وقطع الآية.
+
+الإصلاح: 017111 من 2331.72 إلى 2378.304 (منتصف 2377.62 و2379.00)، 1941 إطارًا، 46.584 ثانية في الطرفين، ويحمل الآن «وكبره تكبيرا». آخر كلمة مقروءة في الملف الجديد «تكبيرا» تنتهي عند 45.58 من الملف، والفراغ بعدها 1.00 ثانية، والصيغة 2379.00-2383.90 ليست في أي ملف.
+
+هذا هو الملف الوحيد الذي تغيّر في الفقرتين 128k و64k. بقية الفقرات 46-52 فُحصت على نفس القاعدة: آخر كلمة في آخر ملف، والفراغ الذي يسبق الصيغة مباشرة، وبداية الصيغة، وموضع الحد. كلها سليمة، وأرقامها في التقرير.
