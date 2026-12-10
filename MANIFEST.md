@@ -184,3 +184,197 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - both editions decode to identical sample counts, 48/48 files. Decoded sample count is authoritative; the 64k container duration reads ~16 ms short per file and that is metadata only.
 - edge reads: 48/48 openings and 48/48 closings read on their own ayah at beam 5, small int8, windows anchored on each file's first and last speech frame. 012080 and 013001 are below a strict similarity threshold but are legible reads of the right words ("فلما استيأسوا منه خلصوا" and "المر").
 - transcript word times are for content and ayah identity only, never a cut point. A read's word times ran 0.9 s early on another فقرة.
+
+Restored 10 December 2026 after MANIFEST.md was replaced wholesale: the four sections below are
+the owner's own blocks for فقرات 69-72, appended unchanged.
+
+## 028 Al-Qasas 43-88 — فقرة 69 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
+Master parts_abd/abd69.mp3, 2364.504 s, mp3 128 kbps 48 kHz. 46 files 028043-028088, flat at the
+repo root, no 000 prelude (the فقرة starts mid-surah). Cut on the 1152-sample grid: a cut is a byte
+range, ends are derived from the next file's start, so the seam walk is exact by construction.
+
+| edition | tip | parent | paths |
+|---|---|---|---|
+| 128k | cfaafb86 | 4010648f (769) | 815 |
+| 64k | 81947c57 | 20d0d2cd (769) | 815 |
+
+Placement: boundary = (end of the chosen silence run) - 1.000 s, so every file opens with 1.000 s of
+silence and the rest of the pause stays as the previous file's tail. Defining pause = the longest
+run inside the bracket between the left ayah's last word and the right ayah's first; where the ASR
+bracket collapses, the run ending within 2 s of the alignment boundary. 17 seams by the bracket, 28
+by that fallback. Pause lengths min 2.30 s, median 11.36 s, max 17.06 s. Sub-second seams: 0.
+
+Instrument fact: the cutter carries a fixed encoder/decoder delay of +0.04 s. Measured heads on the
+written files came out at a median of 1.040 (26 of 46 at exactly 1.04) on the first pass. Every
+boundary was then shifted by (measured - 1.000) and the files re-cut. Heads now min 0.980, median
+1.000, max 1.020, i.e. flat within one frame (0.024 s). The correction is applied as a measured
+constant, never by eye.
+
+Defects found by the whole-file read gate and fixed (46 of 46 files read, head 12 s from the file's
+first above-threshold frame and tail 14 s ending at its last, beam 5, per file):
+- 028046: head measured 4.14 s. The chosen run was a blip 3.1 s before the ayah's real onset (master
+  onset 182.760). Start 178.620 -> 181.760.
+- 028048: 028047 ended on "رسولا", a mid-ayah phrase the reciter repeated, and 028048 opened on
+  47's words. True boundary after "ونكون من المؤمنين", pause 318.46-322.48. Start 291.300 ->
+  321.480. 47 now ends on its own last words and 48 opens on "فلما جاءهم الحق من عندنا".
+
+Tiling: 45 seams, every next start equals the previous end, largest gap 0.000 s. Frame total 97369 =
+2336.856 s against the span 2336.860 s, delta 0.004 s (one sixth of a frame).
+
+Edges: first file starts 21.840 with a 1.00 head; its first word ولقد begins 22.840; the prelude
+(استعاذة 0.00-3.40, بسملة 9.98-13.5) is not the binding constraint. Last file ends 2358.700, after
+the final word ترجعون ends at 2357.10 and before صدق الله begins at 2358.70, so no mid-word end.
+
+Scope: القصص 43-88 only. 1-42 is فقرة 68 in another lane, so this فقرة does not complete the surah.
+
+## 029 Al-Ankabut 1-49 — فقرة 70 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
+Master parts_abd/abd70.mp3, 2419.909 s. 50 files: 029000 (the basmala alone) plus 029001-029049, flat
+at the repo root. Frame-exact cut on the 1152-sample grid; every seam is one number, the previous
+file's end being derived from the next file's start, so no seam can hold two values.
+
+| edition | tip | parent | paths |
+|---|---|---|---|
+| 128k | ac231a51 | c8cb8aed (841) | 891 |
+| 64k | 93a1b971 | 4fc9e326 (841) | 891 |
+
+Prelude and basmala, measured on this master (not borrowed): استعاذة last voiced frame 4.98
+(frame 249, -34.6 dB); بسملة first voiced 10.12 (frame 506), last voiced 14.58 (frame 729, -37.8 dB);
+الم first voiced 20.30 (frame 1015, -31.3 dB), read at beam 5 over 14.5-26.5 and confirmed as the
+letters. 029000 runs 9.160-19.340 and 029001 opens at 19.340: the 5.72 s pause between بسملة and الم
+is split as 4.72 s of tail on 029000 and 1.000 s of head on 029001.
+
+Tail: الظالمون last voiced frame 2411.96 (frame 120598, -39.6 dB); صدق first voiced 2413.66 (frame
+120683, -26.8 dB); 029049 ends at 2413.640, the frame before صدق, so no part of the formula is carried.
+
+Placement: 24 seams by the bracket, 23 by the 2 s fallback, 1 first-file, 1 read-placed (029034:
+read "إننا منزلون" and the envelope's first voiced frame 1634.08, boundary 1633.080 after the
+calibration shift). Pause lengths min 2.54 s, median 11.04 s, max 15.86 s. Sub-second seams: 0.
+Four DP onsets were refused and read: 6 190.12 -> 187.78, 16 707.38 -> 717.94 (a 10.6 s move; both
+sides read, 015's tail "…آية للعالمين" ends about 701 and 016 opens "وإبراهيم إذ قال لقومه" at
+717.94), 34 1636.22 -> 1634.08, 48 2343.74 -> 2349.20.
+
+Whole-file gate: 50 of 50 read, head 12 s from each file's first above-threshold frame and tail 14 s
+ending at its last, beam 5, per file. No defect: every file opens on its own ayah's first words and
+closes on its own last words. Because the gate reads both edges of every file, both sides of all 49
+seams are read.
+
+Calibration: first pass heads median 1.040 (the cutter's fixed +0.04 s encoder/decoder delay). Every
+boundary shifted by (measured - 1.000) and re-cut; heads now min 0.980, median 1.000, max 1.020,
+flat within one frame.
+
+Tiling: 49 seams, every next start equals the previous end exactly, no gap. Frame total 100186 =
+2404.464 s against the span 2404.480 s, delta 0.016 s (two thirds of a frame).
+
+Scope: العنكبوت 1-49 only. 50-69 is فقرة 71, so this فقرة does not complete the surah.
+
+## 029 Al-Ankabut 50-69 + 030 Ar-Rum 1-35 — فقرة 71 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
+Master parts_abd/abd71.mp3, 2259.109 s. 56 files: 029050-029069, 030000 (the basmala of Ar-Rum alone)
+and 030001-030035, flat at the repo root.
+
+| edition | tip | parent | paths | added |
+|---|---|---|---|---|
+| 128k | bd8c8bf1 | 1091 | 1147 | 56 |
+| 64k | 953f430d | 1091 | 1147 | 56 |
+
+Correction carried in this commit: فقرة 70's frame total is 100186 frames = 2404.464 s against a span
+of 2404.464 s, delta 0.000, not the 2404.480 and 0.016 stated in that section. The re-cut after the
+duration check (029048 was one frame short) fixed it.
+
+Placement: 24 seams by the bracket, 29 by the 2 s fallback, 1 first-file, 2 read-placed. Pause
+lengths min 2.44 s, median 8.4 s, max 14.2 s. Sub-second seams: 0.
+
+Surah boundary: 029069 ends 864.900 and 030000 runs 864.900-876.500. Measured on this master: the
+basmala's first voiced frame 865.90, its last voiced 872.30, الم's first voiced 877.50, so 030000 is
+1.000 s before the basmala and ends 1.000 s before الم, and 030001 opens at 876.500. The basmala is
+continuous with the words after it, which is why the bracket rule refused this seam and it was placed
+from the frames.
+
+Reads: three DP onsets refused and read at beam 5, all corrected: 29:67 735.17 -> 739.70 (the read
+gives "أولم يروا أنا جعلنا حرما آمنا"), 30:1 864.78 -> 872.00 -> settled at 877.50 from the envelope
+after the read showed the basmala running into it, 30:34 2212.89 -> 2205.68 (read "ليكفروا بما آتيناهم").
+
+Tail: 030035's last voiced frame 2250.02; صدق first voiced 2252.92; the file ends 2252.900, the frame
+before صدق, carrying none of the formula.
+
+Whole-file gate: 56 of 56 read, head 12 s from each file's first above-threshold frame and tail 14 s
+ending at its last, beam 5, local faster-whisper, per file. No defect: every file opens on its own
+ayah's first words and closes on its own last words, allowing mangled consonants (030001 reads the
+letters as "أنا فلا ميم", 030002 as "غليبا ترام").
+
+Calibration: first pass heads median 1.040, the cutter's fixed +0.04 s delay; every boundary shifted
+by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000, max 1.000. Map values are
+frame-quantised: every declared start and end is a frame boundary, so each file's decoded duration
+equals its declared span; 0 of 56 fail that check.
+
+Tiling: 55 seams, every next start equals the previous end exactly, no gap. Frame total 92914 =
+2229.936 s against the span 2229.936 s, delta 0.000.
+
+Scope: العنكبوت is 50-69 here only (1-49 is فقرة 70), and الروم is 1-35 only (36-51 is فقرة 72), so
+neither surah is complete and neither is reported as complete.
+
+## 030 Ar-Rum 36-60 + 031 Luqman 1-28 — فقرة 72 (2026-12-10)
+
+Files: 54. 030036-030060 (30:36-60), 031000 (the basmala of Luqman), 031001-031028 (31:1-28).
+
+Frames: 98742 = 2369.808 s against a declared span of 2369.808 s (first shipped start 23.264,
+last shipped end 2393.064), delta 0.000. Tiling: 53 seams, every next start equals the previous
+end exactly. Every shipped start and end is a frame boundary on the 1152-sample grid.
+
+Placement: 22 bracket (longest pause run between the left ayah's last word and the right ayah's
+first), 29 fallback (run ending within 2 s of the alignment boundary), 1 first-file, 1
+basmala-split, 0 refused, 0 sub-second spans.
+
+Surah head (031), as numbers:
+- pause before the basmala ends 1197.16; basmala voiced 1203.36-1209.60 (6.24 s); pause after it
+  1209.60-1215.18 (5.58 s); الم first voiced 1215.18.
+- 030051 shipped end 1202.36: it carries 4.58 s of the pause before the basmala.
+- 031000 shipped 1202.36-1214.18 (11.82 s): the basmala and no other speech.
+- 031001 shipped start 1214.18: strictly after the basmala's last voiced frame 1209.60, by 4.58 s.
+
+Boundaries moved by a read: 31:1 1202.20 -> 1215.18 (the read showed the ayah opening on the
+basmala); 31:4 1254.67 -> 1260.66.
+
+Calibration: first pass heads median 1.040, the cutter's fixed +0.04 s delay; every boundary
+shifted by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000, max 1.000 (one frame
+= 0.024 s). 0 of 54 files fail decoded duration == declared span.
+
+Whole-file gate: 54 of 54 read, head 12 s from each file's first above-threshold frame and tail
+14 s ending at its last, beam 5, local faster-whisper, per file. No defect: every file opens on
+its own ayah's first words and closes on its own last words, allowing mangled consonants.
+
+Fallback seams: all 29 read on the master, a 20 s window centred on the published seam. 26
+cleared directly, the left ayah's last word ending before the seam and the right ayah's first
+word beginning after it. 3 (30:43 at 354.960, 31:27 at 2307.048, 31:28 at 2364.528) returned no
+words from the window read; each sits inside a measured pause (envelope -60 dB) with speech
+resuming 1.000 s after the seam, and both own-file reads are correct.
+
+Tail: 31:28's last voiced frame is 2393.064, and that is where 031028 ends. صدق الله العظيم is
+voiced 2393.94-2397.5 and is EXCLUDED from the file, together with the room tone to the end of the
+master at 2401.48; nothing was removed from the ayah itself. The formula closes the radio segment,
+not the surah, which is why Luqman continuing at 29 in فقرة 73 is correct.
+
+Re-cut on 10 December 2026 to remove that formula. Old end 2401.416, new end 2393.064 (8.352 s
+shorter); frame total 99090 -> 98742, declared span 2378.160 -> 2369.808. The first 53 files were
+byte-identical before and after the re-cut; only 031028 changed.
+
+Scope: Ar-Rum is 36-60 here only (1-35 is فقرة 71) and Luqman is 1-28 here only (29-34 is
+فقرة 73), so neither surah is complete.
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
