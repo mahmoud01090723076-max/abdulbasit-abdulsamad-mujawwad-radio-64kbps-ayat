@@ -367,3 +367,14 @@ Scope: العنكبوت 1-49 only. 50-69 is فقرة 71, so this فقرة does n
 The cutter's last-file branch added half a frame instead of subtracting it; that branch is corrected after فقرة 85 and every later فقرة uses one formula for all files.
 
 Note on the frame counts: this cutter's written files carry the LAME delay, +1 frame uniformly (44/44 at +1, sum 96216 against a master span of 96215). Uniform and constant is not the same defect as a per-seam hole or overlap; do not "fix" the constant into a variable without re-measuring the bytes.
+
+## فقرة 22 — المائدة 116 -> الأنعام 41 (ref 11149348, master 2296.90 s, used 24.02-2296.90)
+- Ref 11149348, 47 files: 46 ayat 5:116-6:41 plus 006000, the بسملة that opens سورة الأنعام. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Boundaries: 1.000 s of head before each ayah's first speech frame; the rest of the pause stays as the previous file's tail. Heads on the written files: min 0.99, median 1.01, max 1.09 s.
+- 006000 spans 369.92-382.68 and reads بسم الله الرحمن الرحيم; 5:120 ends at 369.92 and 6:1 opens at 382.68, its head reading الحمد لله الذي خلق السماوات والأرض.
+- Six seams were placed by reading the words on both sides, because a pause is not a boundary in this recitation: he pauses inside ayat for 5 to 11 s. 5:117 -> 144.35 (the previous cut sat inside the word ربكم at 160.78-162.98); 6:2 -> 432.84; 6:6 -> 591.26 (both earlier values started the ayah at word nine); 6:26 -> 1537.06 (longest-silence pin); 6:31 -> 1742.62; 6:40 -> 2241.03 (the previous cut sliced مستقيم, which ends at 2237.56, with a 4.44 s pause after it). Each of those was a sub-second or mid-ayah waqf whose real inter-ayah pause sat 6 to 23 s away.
+- Excluded with spans recorded: head 0.00-24.02, tail from 2296.90.
+- Tiling: 94,703 frames in both editions against a 95,971-frame source, dropped head 1,001 frames and tail 267. Every seam is one number: the bounds carry one start per file and each file's end is the next file's start, asserted contiguous before the cut, so no seam is stored twice.
+- Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
+- Read gate: all 46 ayat read at beam 5 with windows anchored on the file's first and last speech frame. Every file's opening scores higher against its own ayah's first words than against the previous ayah's last, and every closing higher against its own last words than the next ayah's first. Three files (6:9, 6:11, 6:30) fall under an absolute similarity ratio and win that comparison, i.e. mangled transcripts on correct cuts.
+- This فقرة completes no surah on its own: المائدة 1-81 sits in another lane and الأنعام 42-165 continues in فقرات 23-26.
