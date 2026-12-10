@@ -2961,6 +2961,8 @@ Checks on all 48: profile correct 48/48; every duration within one 22050 frame (
 - مدة كل ملف = فرق حدوده، بفارق أقل من إطار واحد (0.0262 ث)، 197/197 في النسختين، مقيسة على العينات المفكوكة.
 - 128k: mp3 48 kHz stereo 128 kbps. 64k: mp3 22050 Hz mono 64 kbps، تحويل حقيقي من نفس المقطع.
 - الفقرة 103 تُكمل عبس والتكوير والانفطار والمطففين والانشقاق والبروج والطارق.
+- تصحيح لاحق (07:18): قياس الذيل على العتبتين. آخر كلام في الطارق 17 عند 2314.77 بعتبة -40 دسيبل، وعند عتبة -45 دسيبل يمتد إلى 2314.80، أي أن 0.03 ث (نحو إطار ونصف) من ذيل مَدّ تحت العتبة تبقى خارج الملف. هذا فرق عتبة لا بتر، والملف يُترك كما هو، والرقم مسجّل هنا.
+
 ## فقرة 49 — الإسراء 1 -> الإسراء 54 (ref 11149401, master 2335.61 s, used 8.52-2329.63)
 - Ref 11149401, 55 files, 017000-017054. Both editions cut from the same master spans: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
 - Ayah range: الإسراء 1-54. This فقرة starts at the surah head, so it carries the basmala as 017000: basmala speech 9.51-14.43, file 8.52-20.35, and 17:1's first speech frame is 21.36, so 017000 holds the basmala and nothing else. The master's isti'adha 0.73-5.57 is excluded.
