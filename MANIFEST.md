@@ -4497,3 +4497,131 @@ Every one of the 103 file starts was then checked against the canon opening of t
 - Tail of `020069.mp3`: 20:69's last voiced block ends at 2430.220 and صدق الله's first sustained block is at 2431.000, so the midpoint is 2430.610 and the file ends at the 24 ms frame point nearest it, 2430.611. The two distances are 0.391 s and 0.389 s. Cut-point level -56.9 dB. Note that 20:69 carries a 6.2 s internal pause (speech 2397.64-2407.00, then 2413.40-2430.22); the whole ayah stays in its one file, which is why `020069.mp3` is 33.985 s long.
 - 64 kbps durations equal the 128 kbps durations within 0.026 s on every file; profiles 48000/2/128000 and 22050/1/64000.
 - Sum of durations 2409.192 s equals the span 21.419-2430.611 s; no doubled and no gapped seam.
+
+## فقرة 55 — طه 70 -> طه 135 (ref 11149330, master 2330.784 s, used 19.136-2322.755)
+
+Pushed 2026-12-10 by lane 055-056. 66 files 020070-020135, flat at the repo root, no 000 file: the فقرة
+starts mid-surah, so طه's basmala belongs to فقرة 54, which owns 020000. The basmala recited at the
+head of this recording (9.00-14.96) is excluded, not written anywhere.
+
+Both editions cut from one decode of the master: 128 kbps byte-exact frame splice on the 1152-sample
+grid (384-byte CBR frames, 48 kHz stereo), 64 kbps re-encoded from the same spans to 22050 mono 64 kbps.
+
+### How the boundaries were placed
+
+The transcript gives the bracket, never the cut. Every boundary is a silence run of the single decode,
+placed by the onset test: at least 0.30 s of silence before it and three consecutive voiced blocks after
+it, on 1152-sample blocks (24 ms) at 48 kHz. A voiced block is spectral flatness under 0.10 with energy
+above -42 dB; the source separates cleanly, room tone sits at flatness 0.42 and speech below 0.02.
+
+The bracket for each ayah boundary came from a word-level alignment of a local ASR pass against the canon
+text of 20:70-20:135: 885 transcribed words, 787 canon words, 677 matched (86.0 %), every ayah covered.
+Seven transcript dropouts (198-238, 314-350, 908-956, 1257-1292, 1568-1619, 1856-1880, 2281-2313 s) were
+re-read on their own window before the alignment was trusted; each recovered the words the first pass
+dropped. Where the bracket and the envelope disagreed the envelope decided, and every seam was labelled
+with the pair it is: the left file ends on its own ayah's last words and the right file opens on the next
+ayah's first words, checked for all 65 seams. No duplicate cuts, no order violations, no ayah skipped.
+
+This recitation pauses inside ayat: 88 silence runs of 1.5 s or more exist against 65 real boundaries,
+so pause length alone cannot choose them. 65 seams, pause lengths 2.93-15.29 s, no wasl, no sub-second
+seam, so no seam needs a short label.
+
+### Excluded spans
+
+- استعاذة 0.00-5.76 and the mid-surah بسملة 9.00-14.96 — dropped, no 000 file for this فقرة
+- 20:70's first speech frame is 20.136, so the first file starts 19.136
+- صدق الله العظيم from 2324.28 to the end of the master — dropped from every file
+- leading 0.00-19.136 and trailing 2322.755-2330.784 — not recitation files
+
+### Gates measured on the written files
+
+- heads, 128 kbps, all 66 files including the first: min 0.960 s, median 0.984 s, max 1.008 s
+- heads, 64 kbps, all 66 files: min 0.940 s, median 0.967 s, max 1.045 s
+- the cutter carried a constant +0.032 s on the first pass (median head 1.032 on 128 kbps); every boundary
+  was shifted by that measured constant and the whole set re-cut, never by eye. Heads now sit within one
+  24 ms frame of 1.000 s on the 128 kbps edition.
+- decoded duration equals the declared span on all 66 files in both editions, largest |delta| 0.003 s
+- tiling: 95984 frames of 24 ms = 2303.616 s; every next start is the previous end, one number per seam
+- sum of durations 2303.619 s equals the span 2303.619 s
+- the 128 kbps files are byte copies of the master's own frames: no re-encode, no frame added or dropped
+
+### Tail
+
+20:135's last voiced block ends at 2321.230 and صدق الله العظيم's first sustained block is at 2324.280,
+so the midpoint is 2322.755 and `020135.mp3` ends there. The two distances are 1.525 s and 1.525 s.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 020070.mp3 | 20:70 | 19.136 | 47.240 | 28.104 | 9.26 |
+| 020071.mp3 | 20:71 | 47.240 | 147.512 | 100.272 | 6.98 |
+| 020072.mp3 | 20:72 | 147.512 | 217.376 | 69.864 | 14.83 |
+| 020073.mp3 | 20:73 | 217.376 | 264.944 | 47.568 | 10.80 |
+| 020074.mp3 | 20:74 | 264.944 | 301.760 | 36.816 | 13.80 |
+| 020075.mp3 | 20:75 | 301.760 | 339.224 | 37.464 | 15.02 |
+| 020076.mp3 | 20:76 | 339.224 | 383.912 | 44.688 | 12.29 |
+| 020077.mp3 | 20:77 | 383.912 | 428.600 | 44.688 | 13.10 |
+| 020078.mp3 | 20:78 | 428.600 | 449.336 | 20.736 | 3.82 |
+| 020079.mp3 | 20:79 | 449.336 | 465.848 | 16.512 | 7.94 |
+| 020080.mp3 | 20:80 | 465.848 | 508.544 | 42.696 | 7.13 |
+| 020081.mp3 | 20:81 | 508.544 | 549.056 | 40.512 | 11.47 |
+| 020082.mp3 | 20:82 | 549.056 | 579.440 | 30.384 | 10.66 |
+| 020083.mp3 | 20:83 | 579.440 | 596.144 | 16.704 | 6.62 |
+| 020084.mp3 | 20:84 | 596.144 | 623.840 | 27.696 | 10.03 |
+| 020085.mp3 | 20:85 | 623.840 | 644.480 | 20.640 | 3.36 |
+| 020086.mp3 | 20:86 | 644.480 | 703.208 | 58.728 | 3.00 |
+| 020087.mp3 | 20:87 | 703.208 | 777.152 | 73.944 | 9.48 |
+| 020088.mp3 | 20:88 | 777.152 | 810.464 | 33.312 | 10.01 |
+| 020089.mp3 | 20:89 | 810.464 | 843.272 | 32.808 | 12.48 |
+| 020090.mp3 | 20:90 | 843.272 | 893.648 | 50.376 | 15.29 |
+| 020091.mp3 | 20:91 | 893.648 | 916.712 | 23.064 | 6.89 |
+| 020092.mp3 | 20:92 | 916.712 | 933.344 | 16.632 | 5.09 |
+| 020093.mp3 | 20:93 | 933.344 | 948.584 | 15.240 | 7.08 |
+| 020094.mp3 | 20:94 | 948.584 | 997.472 | 48.888 | 12.72 |
+| 020095.mp3 | 20:95 | 997.472 | 1012.760 | 15.288 | 9.38 |
+| 020096.mp3 | 20:96 | 1012.760 | 1051.712 | 38.952 | 11.95 |
+| 020097.mp3 | 20:97 | 1051.712 | 1126.784 | 75.072 | 4.97 |
+| 020098.mp3 | 20:98 | 1126.784 | 1159.568 | 32.784 | 7.42 |
+| 020099.mp3 | 20:99 | 1159.568 | 1193.768 | 34.200 | 7.08 |
+| 020100.mp3 | 20:100 | 1193.768 | 1215.224 | 21.456 | 8.23 |
+| 020101.mp3 | 20:101 | 1215.224 | 1237.304 | 22.080 | 8.57 |
+| 020102.mp3 | 20:102 | 1237.304 | 1267.160 | 29.856 | 7.49 |
+| 020103.mp3 | 20:103 | 1267.160 | 1289.048 | 21.888 | 9.65 |
+| 020104.mp3 | 20:104 | 1289.048 | 1321.328 | 32.280 | 11.50 |
+| 020105.mp3 | 20:105 | 1321.328 | 1338.584 | 17.256 | 2.93 |
+| 020106.mp3 | 20:106 | 1338.584 | 1351.064 | 12.480 | 5.26 |
+| 020107.mp3 | 20:107 | 1351.064 | 1372.784 | 21.720 | 11.18 |
+| 020108.mp3 | 20:108 | 1372.784 | 1410.848 | 38.064 | 11.28 |
+| 020109.mp3 | 20:109 | 1410.848 | 1437.896 | 27.048 | 6.77 |
+| 020110.mp3 | 20:110 | 1437.896 | 1463.504 | 25.608 | 7.73 |
+| 020111.mp3 | 20:111 | 1463.504 | 1488.320 | 24.816 | 9.58 |
+| 020112.mp3 | 20:112 | 1488.320 | 1520.384 | 32.064 | 11.78 |
+| 020113.mp3 | 20:113 | 1520.384 | 1563.320 | 42.936 | 13.10 |
+| 020114.mp3 | 20:114 | 1563.320 | 1614.440 | 51.120 | 12.79 |
+| 020115.mp3 | 20:115 | 1614.440 | 1637.408 | 22.968 | 4.32 |
+| 020116.mp3 | 20:116 | 1637.408 | 1661.384 | 23.976 | 4.80 |
+| 020117.mp3 | 20:117 | 1661.384 | 1696.136 | 34.752 | 9.34 |
+| 020118.mp3 | 20:118 | 1696.136 | 1710.680 | 14.544 | 4.30 |
+| 020119.mp3 | 20:119 | 1710.680 | 1728.296 | 17.616 | 7.49 |
+| 020120.mp3 | 20:120 | 1728.296 | 1761.728 | 33.432 | 9.84 |
+| 020121.mp3 | 20:121 | 1761.728 | 1807.184 | 45.456 | 6.53 |
+| 020122.mp3 | 20:122 | 1807.184 | 1829.864 | 22.680 | 11.26 |
+| 020123.mp3 | 20:123 | 1829.864 | 1877.168 | 47.304 | 11.02 |
+| 020124.mp3 | 20:124 | 1877.168 | 1907.360 | 30.192 | 6.91 |
+| 020125.mp3 | 20:125 | 1907.360 | 1925.912 | 18.552 | 5.57 |
+| 020126.mp3 | 20:126 | 1925.912 | 1951.808 | 25.896 | 7.22 |
+| 020127.mp3 | 20:127 | 1951.808 | 1982.792 | 30.984 | 5.16 |
+| 020128.mp3 | 20:128 | 1982.792 | 2028.128 | 45.336 | 7.58 |
+| 020129.mp3 | 20:129 | 2028.128 | 2050.928 | 22.800 | 4.78 |
+| 020130.mp3 | 20:130 | 2050.928 | 2099.768 | 48.840 | 10.30 |
+| 020131.mp3 | 20:131 | 2099.768 | 2146.592 | 46.824 | 5.59 |
+| 020132.mp3 | 20:132 | 2146.592 | 2182.880 | 36.288 | 6.79 |
+| 020133.mp3 | 20:133 | 2182.880 | 2218.760 | 35.880 | 10.10 |
+| 020134.mp3 | 20:134 | 2218.760 | 2296.016 | 77.256 | 12.84 |
+| 020135.mp3 | 20:135 | 2296.016 | 2322.755 | 26.739 |  |
+
+### Surah effect
+
+طه (020) goes from 70 to 136 files (020000-020135) and is complete with this push: 1-69 sit in فقرات 53-54.
+
