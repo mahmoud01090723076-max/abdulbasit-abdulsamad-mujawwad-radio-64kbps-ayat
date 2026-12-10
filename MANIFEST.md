@@ -2975,3 +2975,17 @@ Checks on all 48: profile correct 48/48; every duration within one 22050 frame (
 - Hallucinated filler inside silent tails, proved by the envelope and not trimmed: 017010 مرحباً, 017041 and 017046 and 017052 اشتركوا في القناة.
 - Dropped-ayah screen: every ayah 1-54 has at least 40% of its own tokens mapped into the merged ten-chunk transcript and the mapped windows are in ayah order, so no ayah is absent and no seam is shifted by a whole ayah. No MISS span in this فقرة.
 - This فقرة completes no surah: الإسراء 55-111 continues in فقرة 50.
+
+
+## فقرة 67 - النمل 27 - 88 (both editions)
+- Files: 62. 027027-027088 are النمل 27-88, one file per ayah.
+- Master: 2329.992 s (ref 11149382). Files span 18.920-2323.300, sum 2304.180 s. Excluded prelude 0.000-18.920. Excluded tail 2323.300-2329.992: the last ayah's own last speech is بما تفعلون ending at 2323.30, and the coda صدق الله العظيم is voiced 2323.30-2329.50 after it.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. One number per seam, previous end equals next start exactly at all 61 seams.
+- One ayah was absent from the merged ASR transcript: النمل 69. Its span 1696.74-1711.78 is the longest speech run between 68's end and 70's start in the envelope; both its seams were read, and the cut file reads قل سيروا في الأرض فانظروا كيف كان عاقبة.
+- Seams read: 33 of 61 read on both sides and confirmed; 28 exempted by the edge test (both edge words matched exactly, chosen run the longest in its bracket, no other run of 3 s or more in it). Five came back empty, garbled or one-sided on the first pass (027031, 027036, 027039, 027069, 027084) and all five resolved on a re-read with a 0.5 s silent onset and a wider window.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-50.8 dB); 0.910-1.020 s on every file in both editions. Seams 27|28 and 51|52 moved 0.20 and 0.22 s earlier after measuring 0.81 and 0.80 s of head, and both neighbours of each seam were re-cut.
+- Duration check: decoded mp3 duration equals the declared span within 0.002 s on all 62 files in both editions. No holes, no overlaps.
+- Profiles: 128 kbps is mp3 48000 Hz stereo 128000; 64 kbps is mp3 22050 Hz mono 64000, the repo standard.
+- Read gate: carried on the 128 kbps edition only, all 62 files at head and tail (local faster-whisper small, beam 5, tails anchored on each file's last frame above -50.8 dB, 12 s window with the ayah's own text as prompt on the retry). Every file opens and closes on its own ayah, and the last file closes on ماتفعلون rather than on the coda. Empty or filler windows were re-read, never recorded as a verdict, and nothing was re-cut on a read.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pushed: 128 kbps dd9143caff6dc4d335ffb9fcccde65757a96fe2f, 64 kbps 455491b9d9fc60b935a99d956db9ce24048c1f84.
