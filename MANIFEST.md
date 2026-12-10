@@ -989,3 +989,214 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
 - Pipeline property: no path is both an input and an output of a step. Maps live in /tmp/f63_cutmap.json and /tmp/f63_map.json, cutmap.py writes only mp3s, heads and gate results go to separate files, so the pins are never overwritten by a cut.
 - Pushed: 128 kbps audio f7b15d1bcad0d148d888fc010b7751f2e98bea3c, 64 kbps audio 7b48e212815a0e2831798012999892abafd54e26.
+
+# MANIFEST — عبد الباسط عبد الصمد، المصحف المجود (radio), 64k
+
+Source: misrquran.gov.eg API, pioneerId 3c0fa7ff-f84f-4198-9c27-50a7677a7075, recitationId 2, فقرة 42 (ref 11149383).
+فقرة 42 = يوسف 68 -> الرعد 3. Master duration 2254.68 s.
+
+
+## Gates measured on the written files
+- head: median 1.00 s, all seams with a pause >= 1 s within 0.03 s of 1.00 (fixed master threshold -53.3 dB, 100 ms sustain)
+- seam gaps: 0.000 s
+- both editions decode to identical sample counts, 48/48 files
+- whole-file reads: 48/48 openings and 48/48 closings match their own ayah
+
+
+## فقرة 77 — عبد الباسط عبد الصمد، مجود، راديو — فاطر 27 إلى يس 40
+- Ref 11149299, master 2174.3 s, 60 files: 59 ayat plus 036000 (بسملة يس).
+- Both editions cut from the same master: 128 kbps and 64 kbps, 44.1 kHz stereo.
+- Boundaries: 1.000 s of head before each ayah first speech frame; the rest of the pause stays as the previous file tail. No sub-second seams in this فقرة.
+- Excluded with spans recorded: istiadha 0.00-6.00, basmala of the فقرة 10.00-16.32 (mid-surah opening, no 000 for it), sadaqa from 2168.32 (last file ends 2167.35).
+- Tiling: 0 gaps, 0 overlaps; summed duration 2147.241 s against a 2147.240 s plan span, 0 frames of difference in both editions. Heads on written files: min 1.00, median 1.00, max 1.02.
+- Read gate: all 60 files read, opening and closing words confirmed against their own ayah.
+- This فقرة does not complete any surah alone: the lane holding فاطر 1-26 holds the other end of فاطر, and the lane holding يس 41 onward holds the other end of يس. يس 1-40 are complete here.
+
+
+## النساء (004) — إضافة: 92 - 126 (الفقرة 16)
+35 ملفاً من 004092 إلى 004126، بنفس القاعدة: ثانية كاملة قبل أول كلام مستمر، والباقي ذيلاً للسابق.
+الوصلات: 34 وصلة، قُرئت كلها من الجانبين (abs/f16.b.ver.json) و33 منها طابق طرفاها كلمتي الآيتين.
+الوصلة 125|126 كانت موضوعة على وقفة داخل الآية (صمت 2122.14-2130.04 بعد «حنيفا»)، وقد رُفضت وأُعيدت بقراءة: 4:125 ينتهي بـ«واتخذ الله إبراهيم خليلا» 2130.04-2138.80، ثم صمت 2138.80-2142.00، ثم 4:126 يبدأ «ولله ما في السماوات» عند 2142.00، فالحد 2141.005. (توقيت الكلمة في النسخ النصي 2140.68 كان مبكراً: قياس الغلاف يضع الكلام عند 2142.00 ولا كلام قبله.)
+مقدمة الفقرة: استعاذة 0.00-5.05، بسملة 9.98-14.22، مطلع 4:92 عند 21.245 فالملف الأول يبدأ 20.245.
+صدق الله العظيم بعد 4:126 يبدأ 2167.000 ولا يُدرج.
+المقدمات على الملفات المكتوبة: 0.980-1.020، الوسيط 1.000. الإطارات: 89448 في كل نسخة ومطابقة لمدى المصدر بالضبط.
+
+### Known exception — فقرة 85 written durations (measured on the bytes, 2026-12-10)
+
+43 of 44 files equal their declared span within one frame (deviation -0.022 to +0.022 s). One exception, left in place by the owner's decision:
+
+| file | declared | written | delta | frames | where it sits |
+|---|---|---|---|---|---|
+| 042031.mp3 | 29.870 s | 29.904 s | +0.034 s | 1.4 | inside the pause between 42:31's last word (نصير ends 2325.58) and صدق الله العظيم (starts 2328.80); nothing lost, duplicated or misassigned |
+
+The cutter's last-file branch added half a frame instead of subtracting it; that branch is corrected after فقرة 85 and every later فقرة uses one formula for all files.
+
+Note on the frame counts: this cutter's written files carry the LAME delay, +1 frame uniformly (44/44 at +1, sum 96216 against a master span of 96215). Uniform and constant is not the same defect as a per-seam hole or overlap; do not "fix" the constant into a variable without re-measuring the bytes.
+
+
+## فقرة 38 — يونس 99 → هود 40 (ref 11149391)
+
+Master 2364.37 s decoded, catalogue 2364. 52 files: 010099-010109, 011000 (البسملة), 011001-011040.
+Span published 17.500-2358.090 = 2340.590 s.
+
+rule: every file starts 1.000 s before its ayah's first sustained speech frame (100 ms sustain, threshold max(ayah speech median - 12 dB, -38 dB)); the rest of the pause stays on the previous file's tail. A seam with no pause sits at the read's word boundary. 12 sub-second seams are listed individually at the end (19 before the read corrections below).
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 010099.mp3 | 10:99 | 17.500 | 58.580 | 41.080 | - |
+| 010100.mp3 | 10:100 | 58.580 | 94.790 | 36.210 | 0.03 |
+| 010101.mp3 | 10:101 | 94.790 | 133.200 | 38.410 | 7.09 |
+| 010102.mp3 | 10:102 | 133.200 | 175.100 | 41.900 | 0.09 |
+| 010103.mp3 | 10:103 | 175.100 | 210.410 | 35.310 | 7.24 |
+| 010104.mp3 | 10:104 | 210.410 | 293.150 | 82.740 | 8.26 |
+| 010105.mp3 | 10:105 | 293.150 | 319.010 | 25.860 | 7.38 |
+| 010106.mp3 | 10:106 | 319.010 | 354.960 | 35.950 | 8.82 |
+| 010107.mp3 | 10:107 | 354.960 | 419.660 | 64.700 | 0.02 |
+| 010108.mp3 | 10:108 | 419.660 | 484.990 | 65.330 | 6.49 |
+| 010109.mp3 | 10:109 | 484.990 | 518.420 | 33.430 | 6.97 |
+| 011000.mp3 | basmala | 518.420 | 527.210 | 8.790 | 7.14 |
+| 011001.mp3 | 11:1 | 527.210 | 559.680 | 32.470 | 3.07 |
+| 011002.mp3 | 11:2 | 559.680 | 589.280 | 29.600 | 6.52 |
+| 011003.mp3 | 11:3 | 589.280 | 663.380 | 74.100 | 0.01 |
+| 011004.mp3 | 11:4 | 663.380 | 688.880 | 25.500 | 6.09 |
+| 011005.mp3 | 11:5 | 688.880 | 750.740 | 61.860 | 8.16 |
+| 011006.mp3 | 11:6 | 750.740 | 792.590 | 41.850 | 0.07 |
+| 011007.mp3 | 11:7 | 792.590 | 881.080 | 88.490 | 2.50 |
+| 011008.mp3 | 11:8 | 881.080 | 932.410 | 51.330 | 0.06 |
+| 011009.mp3 | 11:9 | 932.410 | 960.000 | 27.590 | 3.44 |
+| 011010.mp3 | 11:10 | 960.000 | 1001.420 | 41.420 | 0.05 |
+| 011011.mp3 | 11:11 | 1001.420 | 1031.050 | 29.630 | 7.04 |
+| 011012.mp3 | 11:12 | 1031.050 | 1103.160 | 72.110 | 8.41 |
+| 011013.mp3 | 11:13 | 1103.160 | 1145.560 | 42.400 | 8.57 |
+| 011014.mp3 | 11:14 | 1145.560 | 1188.280 | 42.720 | 0.05 |
+| 011015.mp3 | 11:15 | 1188.280 | 1225.180 | 36.900 | 6.72 |
+| 011016.mp3 | 11:16 | 1225.180 | 1261.720 | 36.540 | 0.14 |
+| 011017.mp3 | 11:17 | 1261.720 | 1358.640 | 96.920 | 0.12 |
+| 011018.mp3 | 11:18 | 1358.640 | 1416.320 | 57.680 | 0.02 |
+| 011019.mp3 | 11:19 | 1416.320 | 1451.960 | 35.640 | 6.13 |
+| 011020.mp3 | 11:20 | 1451.960 | 1511.680 | 59.720 | 0.14 |
+| 011021.mp3 | 11:21 | 1511.680 | 1532.570 | 20.890 | 0.07 |
+| 011022.mp3 | 11:22 | 1532.570 | 1548.900 | 16.330 | 3.37 |
+| 011023.mp3 | 11:23 | 1548.900 | 1593.040 | 44.140 | 4.82 |
+| 011024.mp3 | 11:24 | 1593.040 | 1631.160 | 38.120 | 0.12 |
+| 011025.mp3 | 11:25 | 1631.160 | 1656.940 | 25.780 | 0.08 |
+| 011026.mp3 | 11:26 | 1656.940 | 1690.540 | 33.600 | 8.97 |
+| 011027.mp3 | 11:27 | 1690.540 | 1772.610 | 82.070 | 8.79 |
+| 011028.mp3 | 11:28 | 1772.610 | 1842.700 | 70.090 | 10.90 |
+| 011029.mp3 | 11:29 | 1842.700 | 1900.760 | 58.060 | 0.13 |
+| 011030.mp3 | 11:30 | 1900.760 | 1929.910 | 29.150 | 0.11 |
+| 011031.mp3 | 11:31 | 1929.910 | 2023.260 | 93.350 | 8.41 |
+| 011032.mp3 | 11:32 | 2023.260 | 2059.920 | 36.660 | 9.21 |
+| 011033.mp3 | 11:33 | 2059.920 | 2092.210 | 32.290 | 9.96 |
+| 011034.mp3 | 11:34 | 2092.210 | 2136.220 | 44.010 | 9.71 |
+| 011035.mp3 | 11:35 | 2136.220 | 2174.940 | 38.720 | 7.09 |
+| 011036.mp3 | 11:36 | 2174.940 | 2209.060 | 34.120 | 9.05 |
+| 011037.mp3 | 11:37 | 2209.060 | 2241.920 | 32.860 | 6.22 |
+| 011038.mp3 | 11:38 | 2241.920 | 2285.990 | 44.070 | 5.85 |
+| 011039.mp3 | 11:39 | 2285.990 | 2308.000 | 22.010 | 0.03 |
+| 011040.mp3 | 11:40 | 2308.000 | 2358.090 | 50.090 | 0.74 |
+
+### Edges and the basmala
+
+- The master opens with an استعاذة 0.00-13.90, which is not published. 010099 starts 17.500, 1.000 s before 10:99's first speech at 18.500.
+- يونس ends at 10:109 and هود begins in the same master, so the هود basmala is its own file. Its words run 519.42-524.44 (ASR word time 518.30 is drifted 1.12 s early: dB at 518.30 is -70.1, at 519.42 -30.9). 011000 spans 518.420-527.210 = 8.790 s, starting 1.000 s before the first speech frame and ending just before the الر of 11:1 at 527.28. 010109 ends at 518.420 and 011001 starts at 527.210, so the basmala sits in neither.
+- صدق الله العظيم begins at 2359.09 after a 1.70 s pause. 011040 ends 2358.090; the formula span 2359.09-2363.76 is recorded and not published.
+
+### Sub-second seams (19)
+
+A click here is a splice in continuous speech, not an ayah pause.
+
+| after | next | seam (s) | pause (s) | last words of left | first words of right |
+|---|---|---|---|---|---|
+| 10:99 | 10:100 | 58.580 | 0.03 | مُؤْمِنِينَ | وَمَا |
+| 10:101 | 10:102 | 133.200 | 0.09 | يُؤْمِنُونَ | فَهَلْ |
+| 11:16 | 11:17 | 1261.720 | 0.12 | يَعْمَلُونَ | أَفَمَن |
+| 11:17 | 11:18 | 1358.640 | 0.02 | يُؤْمِنُونَ | وَمَنْ |
+| 11:19 | 11:20 | 1451.960 | 0.14 | كَٰفِرُونَ | أُو۟لَٰٓئِكَ |
+| 11:20 | 11:21 | 1511.680 | 0.07 | يُبْصِرُونَ | أُو۟لَٰٓئِكَ |
+| 11:23 | 11:24 | 1593.040 | 0.12 | خَٰلِدُونَ | مَثَلُ |
+| 11:24 | 11:25 | 1631.160 | 0.08 | تَذَكَّرُونَ | وَلَقَدْ |
+| 11:28 | 11:29 | 1842.700 | 0.13 | كَٰرِهُونَ | وَيَٰقَوْمِ |
+| 11:29 | 11:30 | 1900.760 | 0.11 | تَجْهَلُونَ | وَيَٰقَوْمِ |
+| 11:38 | 11:39 | 2285.990 | 0.03 | تَسْخَرُونَ | فَسَوْفَ |
+| 11:39 | 11:40 | 2308.000 | 0.74 | مُّقِيمٌ | حَتَّىٰٓ |
+
+count: 12 (11 wasl, 1 sub-second pause)
+
+### Checks
+
+- Every one of the 52 files was read whole (faster-whisper, VAD off, per file). Each file's first words are its ayah's opening and its last words are its ayah's closing; the two files whose read stopped early were re-checked against a window of the master.
+- Tiling: no gap over +0.03 s and no overlap under -0.03 s across 51 seams; every measured start within 0.012 s of its map cut; covered span 2340.589 s against 2340.590 s.
+- Duration: each mp3's decoded duration against its declared span, 52/52 within one frame, median +1 ms, total -34 ms over 2340.590 s. -t is set 13 ms short so the output is exactly (f1-f0) frames; without that every file was one frame long.
+- 64k edition re-encoded from the 128k cuts, 52/52 equal sample counts.
+
+### Seams corrected by read
+
+Eight seams were placed on the pause nearest the alignment anchor and then corrected from a window of the master read on both sides:
+
+- after 10:106: 355.940 -> 354.960 (pause 0.02). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+- after 11:1: 560.220 -> 559.680 (pause 6.52). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+- after 11:2: 581.660 -> 589.280 (pause 0.01). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+- after 11:5: 754.740 -> 750.740 (pause 0.07). The old cut fell inside the next ayah's first word.
+- after 11:7: 882.500 -> 881.080 (pause 0.06). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+- after 11:9: 960.900 -> 960.000 (pause 0.05). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+- after 11:13: 1147.920 -> 1145.560 (pause 0.05). The old cut fell inside the next ayah's first word.
+- after 11:15: 1226.120 -> 1225.180 (pause 0.14). The old cut gave the next file less than 1.000 s of head, or more than 3 s of silent head.
+
+
+
+## النساء (004) — إضافة: 127 - 162 (الفقرة 17)
+36 ملفاً من 004127 إلى 004162، بنفس القاعدة: ثانية كاملة قبل أول كلام مستمر، والباقي ذيلاً للسابق.
+الوصلات: 35 وصلة، قُرئت كلها من الجانبين. ثلاث وصلات (131|132 و135|136 و148|149 و160|161) أشار إليها الفحص فقُرئت قراءةً موسّعة: كلها صحيحة، والملاحظات كانت تشويشاً في النسخ النصي لا في القطع.
+- 135|136: 4:136 يبدأ «يا أيها الذين آمنوا آمنوا بالله ورسوله» عند 666.1.
+- 148|149: 4:149 يبدأ «إن تبدوا خيرا أو تخفوا» عند 1417.1.
+- 160|161: 4:161 يبدأ «وأخذهم الربا وقد نهوا عنه» عند 2067.3.
+مقدمة الفقرة: استعاذة 0.00-5.42، بسملة 10.68-14.78، مطلع 4:127 عند 21.100 فالملف الأول يبدأ 20.100.
+صدق الله العظيم بعد 4:162 يبدأ 2201.110 ولا يُدرج.
+المقدمات على الملفات المكتوبة: 0.980-1.015، الوسيط 1.005. الإطارات: 90875 في كل نسخة ومطابقة لمدى المصدر بالضبط.
+
+
+## فقرة 78 — يس 41 → الصافات 61 (ref 11149315, span 2334.13 s)
+
+Files: 105 — 036041-036083 (43), 037000 (الصافات basmala), 037001-037061 (61).
+Editions: 128 kbps and 64 kbps, both mp3 44100 Hz stereo at their own bitrate.
+
+Tiling: 0 gaps, 0 overlaps. Every file's start equals the previous file's end exactly
+(asserted on the plan). Every file's decoded duration equals its declared span within one mp3
+frame: 210 file-edition pairs, max |delta| 0.001 s, 0 outside tolerance.
+
+Heads: n=105, every file 1.000 s, measured on the written file as (first speech frame minus cut).
+
+Excluded, with spans:
+- استعاذة 0.00-6.00 and بسملة 10.10-16.40 — this فقرة opens mid-يس, so both sit in the prelude.
+- 037000 basmala at the الصافات head: span 1216.03-1225.44, last voiced frame 1221.83.
+  037001's cut is 1225.44, i.e. 3.61 s strictly after the basmala's last voiced frame.
+- صدق الله العظيم 2326.44-2334.13. Last file ends 2323.92; its last speech is 2322.92.
+
+Seam method. Silence runs of 2.5 s or more in the body: 108. Ayah boundaries: 103. Seven runs
+are not boundaries and each was settled by reading both sides:
+- 184.11, 210.59 (inside 036047), 353.34 (inside 036052), 576.03 (inside 036061),
+  973.90 (inside 036076), 1130.45 (inside 036081) are mid-ayah pauses. 1130.45 reads
+  "أن يخلق مثلهم" then "بلى وهو الخلاق العليم", both halves of 036081.
+- 2322.92 is the صدق الله العظيم tail pad.
+That left 101 boundary runs for 103 boundaries. Four files were split at an internal run
+(036053|036054 at 398.25, 036076|036077 at 994.01, 037042|037043 at 2009.48,
+037060|037061 at 2310.85) and one file spans a mid-ayah pause because the reciter does not
+break there: 037011, 1381.33-1415.92, internal runs recorded in the plan
+(work/maps/p078.final.json). There is no wasl seam in this فقرة.
+
+Gate. Every file read whole on the written 128k file, small model, beam 5, one reader per file;
+files over 22 s also read from a tail window anchored on their own last speech frame. Openings
+and closings were judged by the relative POSITION test against the file's own ayah: 102 of 105
+passed directly on both edges, 105 of 105 closings sit at the ayah's end, and 3 openings were
+flagged by the matcher and cleared on the words — 036061 ("وأن اعبدوني", a contraction of وأن
+اعبدوني), 037001 ("وصافة دي" for والصافات صفا), 037055 ("فقل وفرأه" for فاطلع فرآه). All three
+reads contain the ayah's own words with mangled consonants and no foreign content.
+
+Instrument rules applied here, recorded because they changed results:
+- Discard any ASR word whose time falls inside a measured silence span. Whisper put 037001's
+  words inside a -70 dB stretch; the real speech is 1226.44-1233.22.
+- A cut is 1.000 s before the ayah's measured first speech frame, not before the end of the
+  chosen silence run: using the run end left one file with a 2.27 s head.
+- Empty or garbled reads are unknown, never a verdict. The family اشتركوا في القناة / شكرًا لكم /
+  شكرًا على المشاهدة is NO_EVIDENCE.
