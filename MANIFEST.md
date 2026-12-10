@@ -3910,3 +3910,41 @@ Four onsets the single-block rule accepted turned out to be clicks, not speech: 
 - نهاية الملف كانت 2259.24 (آخر إطار كلام للآية 41:42)، وليست الموضع الصحيح: القاعدة أن ينتهي آخر ملف عند منتصف المسافة بين آخر إطار كلام للآية وبين مطلع «صدق الله العظيم»، لا عند آخر إطار الكلام ولا قبيل الصيغة مباشرة.
 - الأرقام: آخر إطار كلام 2259.24، مطلع الصيغة 2261.64، والمنتصف 2260.44. نهاية 041042 صارت 2260.44: أي 1.20 ثانية بعد آخر إطار كلام و1.20 ثانية قبل الصيغة. المدة صارت 25.050 ثانية بدل 23.850.
 - الرقم 2259.24 ملغى ومستبدل بـ2260.44. بقية ملفات الفقرة لم تتغير.
+
+## فقرة 97 — الممتحنة 1 حتى الجمعة 11 (ref 11149408, master 2378.653 s)
+
+Pushed 2026-12-10. Marker: `فقرة 97 — الممتحنة 1 حتى الجمعة 11`.
+
+### Files
+
+Count: 41 = 38 ayah files + 060000, 061000, 062000. Both editions carry the same names.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+94.6 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة 0.400-6.000
+- بسملة الممتحنة is kept as 060000 (11.140-24.750); the بسملة of الصف and الجمعة likewise as 061000 and 062000.
+- صدق الله العظيم 2371.810-2378.653 (excluded: the formula belongs only to the end of الناس)
+
+### Seams
+
+40 boundaries. Every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, and every onset was taken only from a silence-to-speech transition on a single decode of the master (no -ss window read was used to place any boundary).
+Seam values, in file order, s:
+
+24.750, 199.170, 259.720, 308.910, 505.700, 540.420, 586.480, 633.570, 697.540, 770.750, 950.730, 1019.630, 1143.460, 1211.660, 1222.850, 1248.890, 1271.130, 1295.300, 1329.540, 1392.600, 1476.660, 1516.670, 1545.960, 1598.510, 1630.590, 1676.850, 1721.040, 1753.280, 1864.790, 1878.480, 1908.220, 1979.120, 2005.300, 2036.190, 2099.920, 2152.640, 2187.920, 2234.800, 2283.030, 2325.110
+
+### Tail, measured as a pair of distances
+
+The last file 062011 ends at 2371.045. Its ayah last voiced frame is at 2370.290 and the formula onset is at 2371.810, so the file carries 0.755 s of silence after the ayah and stops 0.765 s before the formula: the boundary is the midpoint of that silence. Level at the cut is not the test.
+Every other file was checked the same way on the single decode: the last voiced frame sits 2.08 to 9.79 s before the seam, so no file ends inside speech.
+
+### Gates on the written files
+
+- Duration against boundary delta: 41 of 41 within two frames.
+- Head silence on every written file: min 0.99, median 1.03, max 1.21 s. No file under 0.95.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 41 files read whole on the 128k edition, one continuous read each. Every opening matches its ayah. Position test 32 ok, 6 flagged short, all 6 resolved as recogniser tail misses with the ayah tail words present before the seam in the global transcript (060005, 061004, 061005, 061006, 061007, 061010); 3 not applicable (the three basmala files).
