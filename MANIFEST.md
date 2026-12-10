@@ -4682,3 +4682,47 @@ so the midpoint is 2322.755 and `020135.mp3` ends there. The two distances are 1
 **ملاحظة على جيل الترميز:** إطارات هذه الملفات العشرة مأخوذة من الماستر مباشرة (نسخ من المصدر)، وملفات الشجرة القائمة تفكّ إلى صوت يبعد نحو 27 دسيبل عن إطارات المصدر، أي أنها جيل ترميز واحد أقدم. الملفات الجديدة ليست أسوأ ولا أفضل في الصيغة، لكنها أقرب إلى المصدر من جيرانها.
 
 **ما لم يُمسّ:** 089009، 089014، 089021، 093002، وبقية الفقرة. حدودها لم تتغير، وهذا القطع بُني عليها.
+## فقرة 58 — الحج 14 حتى 55 (ref 11149313, master 2198.581 s)
+
+Pushed 2026-12-10. Marker: `فقرة 58 — الحج 14 حتى 55`.
+
+### Files
+
+Count: 42 = 42 ayah files, no 000 file. This فقرة starts mid-surah at 22:14, so it does not contain a surah's first ayah and writes no 000; the basmala its recording opens with is excluded from the span and recorded here as excluded. Both editions carry the same names.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+92.6 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8; 467 envelope segments, 73 pauses). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة and بسملة in the opening, both before 22.540 (mid-surah head, no 000 file)
+- صدق الله العظيم 2192.460-2198.581 (end of الحج, not the end of الناس, so excluded)
+
+### Seams
+
+41 boundaries.
+Boundary rule: every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, taken only from a silence-to-speech transition on a single decode of the master.
+Seam values, in file order, s:
+
+84.55, 158.04, 198.00, 286.27, 400.37, 451.78, 468.70, 488.14, 527.02, 593.52, 624.79, 703.15, 746.40, 787.20, 855.70, 890.23, 948.17, 1008.02, 1036.85, 1068.86, 1135.25, 1183.03, 1270.03, 1340.66, 1381.39, 1417.82, 1538.62, 1593.38, 1620.50, 1634.86, 1668.38, 1715.78, 1780.70, 1834.32, 1869.41, 1897.56, 1929.62, 1964.93, 2057.30, 2103.65, 2160.07
+
+Strictly increasing. Minimum file 14.35 s, maximum 120.79 s.
+
+### Tail
+
+The last file 022055 ends at 2191.605, the midpoint of the silence between the ayah's last voiced frame (2190.750) and the صدق الله onset (2192.460). The gap is 1.71 s, well over 0.10 s, so the midpoint rule applies and the formula stays out of the file.
+
+### Gates on the written files
+
+- Duration against boundary delta: 42 of 42 exact on the 24 ms grid.
+- Head silence measured on every written file at -45 dBFS (0.005623): min 0.99, median 1.02, max 1.58 s. No file under 0.95, so no head needed re-cutting. The 1.58 s head is longer than 1.000 and stays: it is the safe direction, the extra silence belongs to the pause before the ayah.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 42 files read whole on the 128k edition, one continuous read each.
+- Transcript gaps over 18 s: eight (143.2-161.6, 179.5-199.2, 391.4-419.0, 775.6-803.1, 1126.5-1146.6, 1486.7-1505.4, 1528.0-1554.9, 2033.2-2072.6). All eight were checked against the envelope and all eight contain speech the recogniser dropped (12.7 to 54.1 percent voiced). Every seam that sits inside one of those stretches was confirmed by the whole-file reads, except 022053, below.
+- Repeat check: no file read at or near twice its canon word count. No loops.
+
+### Defect found by read, and fixed before the push
+
+022052|022053 was placed at 2037.24, about 20 s early. The read of 022053 opened on والله عليم حكيم ليجعل, which is the tail of 22:52 followed by the head of 22:53, so the file was carrying the last three words of the previous ayah. Cause: the transcript drops the 39.4 s stretch 2033.2-2072.6, so the alignment mapped 22:52's last matched token onto the pause at 2038.25-2045.04. The single decode shows the recitation resuming at 2058.31 after a 13.3 s silence, so the seam is 2057.304 and 022052 now ends on إن الله عليم حكيم, 022053 opens on ليجعل ما يلقي الشيطان. Both files were re-cut in both editions and re-read.
