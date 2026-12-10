@@ -2890,3 +2890,7 @@ The tail of فقرة 42 was set before this rule existed, so its numbers were ne
 - البوابات: التبليط تام (34 صفاً، نهاية كل ملف = بداية التالي، لا فجوة ولا تراكب)؛ فحص المدد 0 إخفاق في الطبعتين؛ الإطارات 89616 في كل طبعة مقابل 90331 لإطار المدى، والفرق 715 هو المقدمة المستبعدة (والماستر 90643 إطاراً، فالمستبعد كله 1027 = 715 مقدمة + 312 ذيل)؛ البروفايل 48000/2/128000 و22050/1/64000 على 34 ملفاً.
 - بوابة القراءة على 128k: 34 قراءة كاملة + 34 نافذة ذيل. كل ملف يفتح ويختم بكلمات آيته. 003001 يقرأ «الي فلاميب» على الطرفين لأن «الم» تُمدّ فتصير nonsense عند المفرّغ، وهذا عيب قراءة معروف لا عيب ملف.
 - المدفوع: 128k b075448a9bd39c37a57d721187c9b26004595a20، 64k 62d1d6624e1f8a4316f5999e6ed3556b656b7f53.
+
+### Tail convention (06:50) — intentional, do not "correct"
+
+In this lane the last file of a فقرة ends at the midpoint of the silence after the last ayah's own last voiced frame, so it carries 0.3 to 0.9 s of trailing silence. That is deliberate: the boundary is placed by the same 24 ms envelope rule as every seam, no word is moved, and the file never contains any part of صدق الله العظيم, which is recorded as an excluded span in each section. Do not re-cut a last file to move it onto the voiced frame.
