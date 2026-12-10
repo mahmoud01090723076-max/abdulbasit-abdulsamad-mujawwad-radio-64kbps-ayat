@@ -37,3 +37,52 @@
 ## ما لم يُدرج
 صدق الله العظيم لا يُدرج في أي ملف إلا في آخر آية من الناس.
 البسملة لا تُدرج إلا في ملف 000 في رأس كل سورة، والفاتحة لا ملف 000 لها.
+
+---
+
+# فقرة 92 — عبد الباسط عبد الصمد، المصحف المجود (radio)
+
+Source: misrquran.gov.eg, pioneerId 3c0fa7ff-f84f-4198-9c27-50a7677a7075, recitationId 2, ref 11149324.
+Master: 2385.456 s, MP3 128 kbps, 48000 Hz, stereo.
+Range: سورة ق من الآية 38 حتى سورة الطور الآية 49 (117 ayat).
+
+## Files
+
+Count: 119 = 117 ayah files + 051000 + 052000. Both editions carry the same names.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files.
+Decoded sample count: 119 of 119 pairs equal.
+
+## Coverage
+
+91.6 percent (683 of 746 canon words matched at word level, VAD off, local whisper small int8). Above the 70 percent tripwire, so no hand anchoring.
+
+## Removed, with spans
+
+- استعاذة 0.000-6.000
+- بسملة 9.000-15.000 (mid-surah فقرة head, so no 000 file at the head)
+- صدق الله العظيم 2378.000-2385.456
+
+## Seams
+
+116 ayah boundaries plus the two 000 insertions. Labels: {'pause': 115, 'short_pause': 3, 'wasl': 0}. Strictly increasing. Minimum file 4.74 s.
+Boundary rule (owner ruling, 03:57, replacing the midpoint and middle-third rules): every non-wasl file opens with 1.000 s of silence. The boundary is the next ayah first speech frame minus 1.000 s, which lies inside the measured pause whenever the pause is 1 s or longer. Where the pause is shorter than 1 s the boundary is the pause midpoint and the seam is labelled short_pause with its measured length. Wasl seams keep the read word boundary. Onset detector: master threshold 0.03 held fixed, 100 ms of sustain, scan bounded to the measured pause plus 0.30 s. Anchors kept at a median 8.4 dB below the ayah speech median, minimum 12.0 dB, so none of them is a breath.
+Wasl seams: none. The six wasl labels carried over from the first map (51:8|51:9, 51:54|51:55, 51:59|51:60, 52:1|52:2, 52:2|52:3, 52:9|52:10) were re-derived with a bidirectional 25 s pause search. Every one of them sat inside or at the end of a real pause: 3.23, 2.10, 2.44, 1.54, 2.72 and 3.53 s. All six are now pause seams with 1.000 s heads, at 329.59, 1245.61, 1340.85, 1375.34, 1384.04 and 1455.78. The old labels came from a forward-only 3 s scan, which is exactly the failure the owner described.
+Short pauses: 51:2|51:3 0.14 s, 51:3|51:4 0.44 s, 52:3|52:4 0.15 s - placed at the pause midpoint, length reported, not promoted.
+
+Prelude check: the first file 050038 starts at 15.00, equal to the prelude end in the map (استعاذة 0-6, بسملة 9-15). Its head measures 5.79 s, the gap left by the removed prelude, and is the one file exempt from the 1.000 s shape.
+
+## Gates on the written files
+
+- Duration against boundary delta: 119 of 119 within 0.05 s (two frames).
+- Head silence on the written files (master threshold 0.03 held fixed), 118 files below the head file: min 0.04, median 1.00, max 1.02 s. 112 of the 118 measure 1.00 to 1.02. The exceptions: 051000 0.83, 052000 0.84, 051056 0.93, plus the three short_pause files at 0.04-0.08 by design. The three are the only seams where the written file head reads under 1.00, which means the file head measurement caught a frame above 0.03 that the onset detector rejected for want of 100 ms of sustain; the boundary itself is 1.000 s before the sustained onset.
+- Sample count 128k vs 64k: 0 mismatches.
+
+## Defects found by read, and fixed
+
+1. 51:50|51:51 was placed at 1158.08, inside the ayah first word: the read gives ولا at 1157.82. Under the 1.000 s rule the boundary now sits at 1157.37, one second before the ayah first speech frame.
+2. A boundary at 242.92 was labelled 50:45|51:1 but sat inside the 051000 basmala, which would have split the basmala across two ayah files and put basmala at the head of 051001. 051000 is now 242.31-254.26 and 051001 starts at 254.26.
+3. The boundary at 51:60|52:1, 1371.14, is really 052000|052001. 051060 now ends at 1360.56 where 052000 begins, and 052001 starts at 1370.60.
+
+## Open items
+
+- The wasl test is a threshold on the gap between the left ayah last speech frame and the right first speech frame, so it cannot separate a true wasl from a sub-threshold pause. The 6 wasl seams are labelled with their reads recorded: 3 verified on both sides, 2 with the right-side opening word only.
