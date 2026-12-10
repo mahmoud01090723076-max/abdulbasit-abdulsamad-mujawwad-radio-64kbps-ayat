@@ -4173,3 +4173,44 @@ Three mapped onsets whose 6 s read came back empty or too garbled to label were 
 - Tail of `012067.mp3`: 12:67's last voiced block ends at 2348.00 and صدق الله's first block is at 2350.36, so the midpoint is 2349.18 and the file ends at the 24 ms frame point nearest it, 2349.179. The two distances are 1.179 s and 1.181 s. Cut-point level -62.7 dB (last four blocks -65.7, -63.5, -65.7, -62.7).
 - 64 kbps durations equal the 128 kbps durations within 0.026 s on every file; profiles 48000/2/128000 and 22050/1/64000.
 - Sum of durations 2328.672 s equals the span 20.507-2349.179 s; no doubled and no gapped seam.
+
+## فقرة 98 — المنافقون 1 حتى الطلاق 12 (ref 11149353, master 2168.221 s)
+
+Pushed 2026-12-10. Marker: `فقرة 98 — المنافقون 1 حتى الطلاق 12`.
+
+### Files
+
+Count: 44 = 41 ayah files + 063000, 064000, 065000. Both editions carry the same names.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+92.8 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة 0.000-7.570
+- صدق الله العظيم 2160.000-2163.300 (excluded: the formula belongs only to the end of الناس)
+
+### Seams
+
+43 boundaries. Every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, taken only from a silence-to-speech transition on a single decode of the master.
+Seam values, in file order, s:
+
+18.180, 78.570, 122.770, 154.700, 228.660, 275.410, 320.950, 378.520, 434.270, 489.620, 551.760, 589.460, 601.300, 637.220, 671.630, 698.860, 739.570, 772.270, 822.350, 872.760, 906.160, 989.540, 1028.160, 1073.650, 1104.310, 1134.890, 1188.800, 1219.510, 1267.070, 1294.990, 1311.840, 1325.240, 1429.930, 1517.050, 1563.900, 1644.850, 1683.260, 1780.190, 1844.320, 1891.090, 1910.170, 1955.030, 2081.820
+
+### Tail
+
+The last file 065012 ends at 2159.974. The gap between the recitation and the formula is nil: the envelope shows continuous speech from 2155.470 to 2160.170 with no silence between the ayah last word and صدق. So the seam is the formula onset 2160.000 minus one frame (0.026122), labelled short and wasl, and the gap is recorded as nil rather than halved. The repeat of the ayah ending that the reciter makes between 2136.600 and 2158.000 is kept; nothing comes out of the recitation.
+Every other file was measured on its written file: tail silence 1.0 s or more, heads 0.97 to 1.09 s, so no file ends inside speech.
+
+### Gates on the written files
+
+- Duration against boundary delta: 44 of 44 within two frames.
+- Head silence on every written file: min 0.97, median 1.00, max 1.09 s. No file under 0.95.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 44 files read whole on the 128k edition, one continuous read each. Position test 39 ok, 2 flagged short and both are recogniser tail misses with the ayah tail present before the seam (063003, 064005), 3 not applicable (the basmala files).
+
+### Defect found by read, and fixed before the push
+
+064001|064002 was placed at 617.22, a whole ayah early. The read of 064002 opened on له الملك وله الحمد, which is 64:1 own continuation, not 64:2. Cause: the transcript drops the 24.6 s stretch 612.7-637.3, so the alignment mapped 64:1 last token onto the pause at 612.65-618.22. The single decode shows the real pause at 632.92-638.22, so the seam is 637.22 and 064001 now ends on على كل شيء قدير, 064002 opens on هو الذي خلقكم. Both files were re-cut and re-read.
