@@ -509,3 +509,48 @@ Eight seams were placed on the pause nearest the alignment anchor and then corre
 مقدمة الفقرة: استعاذة 0.00-5.42، بسملة 10.68-14.78، مطلع 4:127 عند 21.100 فالملف الأول يبدأ 20.100.
 صدق الله العظيم بعد 4:162 يبدأ 2201.110 ولا يُدرج.
 المقدمات على الملفات المكتوبة: 0.980-1.015، الوسيط 1.005. الإطارات: 90875 في كل نسخة ومطابقة لمدى المصدر بالضبط.
+
+## 029 Al-Ankabut 50-69 + 030 Ar-Rum 1-35 — فقرة 71 (2026-12-10)
+Master parts_abd/abd71.mp3, 2259.109 s. 56 files: 029050-029069, 030000 (the basmala of Ar-Rum alone)
+and 030001-030035, flat at the repo root.
+
+| edition | tip | parent | paths | added |
+|---|---|---|---|---|
+| 128k | bd8c8bf1 | 1091 | 1147 | 56 |
+| 64k | 953f430d | 1091 | 1147 | 56 |
+
+Correction carried in this commit: فقرة 70's frame total is 100186 frames = 2404.464 s against a span
+of 2404.464 s, delta 0.000, not the 2404.480 and 0.016 stated in that section. The re-cut after the
+duration check (029048 was one frame short) fixed it.
+
+Placement: 24 seams by the bracket, 29 by the 2 s fallback, 1 first-file, 2 read-placed. Pause
+lengths min 2.44 s, median 8.4 s, max 14.2 s. Sub-second seams: 0.
+
+Surah boundary: 029069 ends 864.900 and 030000 runs 864.900-876.500. Measured on this master: the
+basmala's first voiced frame 865.90, its last voiced 872.30, الم's first voiced 877.50, so 030000 is
+1.000 s before the basmala and ends 1.000 s before الم, and 030001 opens at 876.500. The basmala is
+continuous with the words after it, which is why the bracket rule refused this seam and it was placed
+from the frames.
+
+Reads: three DP onsets refused and read at beam 5, all corrected: 29:67 735.17 -> 739.70 (the read
+gives "أولم يروا أنا جعلنا حرما آمنا"), 30:1 864.78 -> 872.00 -> settled at 877.50 from the envelope
+after the read showed the basmala running into it, 30:34 2212.89 -> 2205.68 (read "ليكفروا بما آتيناهم").
+
+Tail: 030035's last voiced frame 2250.02; صدق first voiced 2252.92; the file ends 2252.900, the frame
+before صدق, carrying none of the formula.
+
+Whole-file gate: 56 of 56 read, head 12 s from each file's first above-threshold frame and tail 14 s
+ending at its last, beam 5, local faster-whisper, per file. No defect: every file opens on its own
+ayah's first words and closes on its own last words, allowing mangled consonants (030001 reads the
+letters as "أنا فلا ميم", 030002 as "غليبا ترام").
+
+Calibration: first pass heads median 1.040, the cutter's fixed +0.04 s delay; every boundary shifted
+by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000, max 1.000. Map values are
+frame-quantised: every declared start and end is a frame boundary, so each file's decoded duration
+equals its declared span; 0 of 56 fail that check.
+
+Tiling: 55 seams, every next start equals the previous end exactly, no gap. Frame total 92914 =
+2229.936 s against the span 2229.936 s, delta 0.000.
+
+Scope: العنكبوت is 50-69 here only (1-49 is فقرة 70), and الروم is 1-35 only (36-51 is فقرة 72), so
+neither surah is complete and neither is reported as complete.
