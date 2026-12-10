@@ -971,3 +971,48 @@ with room tone after the formula. The formula is present although Luqman continu
 
 Scope: Ar-Rum is 36-60 here only (1-35 is فقرة 71) and Luqman is 1-28 here only (29-34 is
 فقرة 73), so neither surah is complete.
+
+## فقرة 78 — يس 41 → الصافات 61 (ref 11149315, span 2334.13 s)
+
+Files: 105 — 036041-036083 (43), 037000 (الصافات basmala), 037001-037061 (61).
+Editions: 128 kbps and 64 kbps, both mp3 44100 Hz stereo at their own bitrate.
+
+Tiling: 0 gaps, 0 overlaps. Every file's start equals the previous file's end exactly
+(asserted on the plan). Every file's decoded duration equals its declared span within one mp3
+frame: 210 file-edition pairs, max |delta| 0.001 s, 0 outside tolerance.
+
+Heads: n=105, every file 1.000 s, measured on the written file as (first speech frame minus cut).
+
+Excluded, with spans:
+- استعاذة 0.00-6.00 and بسملة 10.10-16.40 — this فقرة opens mid-يس, so both sit in the prelude.
+- 037000 basmala at the الصافات head: span 1216.03-1225.44, last voiced frame 1221.83.
+  037001's cut is 1225.44, i.e. 3.61 s strictly after the basmala's last voiced frame.
+- صدق الله العظيم 2326.44-2334.13. Last file ends 2323.92; its last speech is 2322.92.
+
+Seam method. Silence runs of 2.5 s or more in the body: 108. Ayah boundaries: 103. Seven runs
+are not boundaries and each was settled by reading both sides:
+- 184.11, 210.59 (inside 036047), 353.34 (inside 036052), 576.03 (inside 036061),
+  973.90 (inside 036076), 1130.45 (inside 036081) are mid-ayah pauses. 1130.45 reads
+  "أن يخلق مثلهم" then "بلى وهو الخلاق العليم", both halves of 036081.
+- 2322.92 is the صدق الله العظيم tail pad.
+That left 101 boundary runs for 103 boundaries. Four files were split at an internal run
+(036053|036054 at 398.25, 036076|036077 at 994.01, 037042|037043 at 2009.48,
+037060|037061 at 2310.85) and one file spans a mid-ayah pause because the reciter does not
+break there: 037011, 1381.33-1415.92, internal runs recorded in the plan
+(work/maps/p078.final.json). There is no wasl seam in this فقرة.
+
+Gate. Every file read whole on the written 128k file, small model, beam 5, one reader per file;
+files over 22 s also read from a tail window anchored on their own last speech frame. Openings
+and closings were judged by the relative POSITION test against the file's own ayah: 102 of 105
+passed directly on both edges, 105 of 105 closings sit at the ayah's end, and 3 openings were
+flagged by the matcher and cleared on the words — 036061 ("وأن اعبدوني", a contraction of وأن
+اعبدوني), 037001 ("وصافة دي" for والصافات صفا), 037055 ("فقل وفرأه" for فاطلع فرآه). All three
+reads contain the ayah's own words with mangled consonants and no foreign content.
+
+Instrument rules applied here, recorded because they changed results:
+- Discard any ASR word whose time falls inside a measured silence span. Whisper put 037001's
+  words inside a -70 dB stretch; the real speech is 1226.44-1233.22.
+- A cut is 1.000 s before the ayah's measured first speech frame, not before the end of the
+  chosen silence run: using the run end left one file with a 2.27 s head.
+- Empty or garbled reads are unknown, never a verdict. The family اشتركوا في القناة / شكرًا لكم /
+  شكرًا على المشاهدة is NO_EVIDENCE.
