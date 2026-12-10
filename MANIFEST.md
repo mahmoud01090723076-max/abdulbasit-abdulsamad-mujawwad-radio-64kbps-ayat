@@ -612,3 +612,155 @@ Files below 0.97, the exact target set for any future sweep, measured not guesse
 - فقرة 85: none (lowest 0.97)
 - فقرة 86: 042032 at 0.91, 043001 at 0.96
 - فقرة 87: 044009 at 0.96, 044025 at 0.96
+
+## فقرة 46 - الحجر 67 -> النحل 35 (ref 11149379, master 2276.83 s, used 19.29-2270.85)
+
+Pushed 2026-12-10 by mushaf-lane-46. 128k tip 9e84e0dd9b164aed0b5c9c939798e31d8be685c7, 64k tip 78bef0b15af9dcaf667f2161ee04cb51b91254c8. 69 files.
+
+Coverage: word-exact 73.7%, char-level 0.915, VAD off, largest canon stretch unmatched 7 words. All 69 files read whole; 0 placement defects.
+
+Excluded: prelude isti'adha 0.00-5.54 and basmala 9.00-14.74 (part head, mid-surah, no 000); sadaqa-llah 2270.88-2276.00 (tail pad).
+
+016000.mp3 is an-Nahl's basmala, built from this faqra's audio (748.03-766.30) because the basmala falls mid-faqra. 16:1 begins at 766.30.
+
+Heads on written files: 1.00 s on every seam, 1.02 s on the first file, 1.01 s on 016000. No sub-second seams. 015067, 015099 and 016000 were re-cut and re-read in a follow-up commit after the first push.
+
+Tiling: total frames written 93815 = master span 93815.
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 015067.mp3 | 015:067 | 19.248 | 38.520 | 19.272 |  |
+| 015068.mp3 | 015:068 | 38.520 | 59.520 | 21.000 |  |
+| 015069.mp3 | 015:069 | 59.520 | 74.592 | 15.072 |  |
+| 015070.mp3 | 015:070 | 74.592 | 93.624 | 19.032 |  |
+| 015071.mp3 | 015:071 | 93.624 | 119.736 | 26.112 |  |
+| 015072.mp3 | 015:072 | 119.736 | 140.592 | 20.856 |  |
+| 015073.mp3 | 015:073 | 140.592 | 158.400 | 17.808 |  |
+| 015074.mp3 | 015:074 | 158.400 | 185.016 | 26.616 |  |
+| 015075.mp3 | 015:075 | 185.016 | 205.800 | 20.784 |  |
+| 015076.mp3 | 015:076 | 205.800 | 223.488 | 17.688 |  |
+| 015077.mp3 | 015:077 | 223.488 | 244.368 | 20.880 |  |
+| 015078.mp3 | 015:078 | 244.368 | 264.336 | 19.968 |  |
+| 015079.mp3 | 015:079 | 264.336 | 288.768 | 24.432 |  |
+| 015080.mp3 | 015:080 | 288.768 | 308.016 | 19.248 |  |
+| 015081.mp3 | 015:081 | 308.016 | 332.904 | 24.888 |  |
+| 015082.mp3 | 015:082 | 332.904 | 352.200 | 19.296 |  |
+| 015083.mp3 | 015:083 | 352.200 | 369.048 | 16.848 |  |
+| 015084.mp3 | 015:084 | 369.048 | 393.648 | 24.600 |  |
+| 015085.mp3 | 015:085 | 393.648 | 439.248 | 45.600 |  |
+| 015086.mp3 | 015:086 | 439.248 | 458.424 | 19.176 |  |
+| 015087.mp3 | 015:087 | 458.424 | 486.432 | 28.008 |  |
+| 015088.mp3 | 015:088 | 486.432 | 533.256 | 46.824 |  |
+| 015089.mp3 | 015:089 | 533.256 | 554.952 | 21.696 |  |
+| 015090.mp3 | 015:090 | 554.952 | 570.600 | 15.648 |  |
+| 015091.mp3 | 015:091 | 570.600 | 588.000 | 17.400 |  |
+| 015092.mp3 | 015:092 | 588.000 | 605.520 | 17.520 |  |
+| 015093.mp3 | 015:093 | 605.520 | 623.640 | 18.120 |  |
+| 015094.mp3 | 015:094 | 623.640 | 645.096 | 21.456 |  |
+| 015095.mp3 | 015:095 | 645.096 | 665.088 | 19.992 |  |
+| 015096.mp3 | 015:096 | 665.088 | 696.144 | 31.056 |  |
+| 015097.mp3 | 015:097 | 696.144 | 714.960 | 18.816 |  |
+| 015098.mp3 | 015:098 | 714.960 | 730.008 | 15.048 |  |
+| 015099.mp3 | 015:099 | 730.008 | 748.008 | 18.000 |  |
+| 016000.mp3 | 016:000 | 748.008 | 766.296 | 18.288 |  |
+| 016001.mp3 | 016:001 | 766.296 | 810.456 | 44.160 |  |
+| 016002.mp3 | 016:002 | 810.456 | 875.784 | 65.328 |  |
+| 016003.mp3 | 016:003 | 875.784 | 907.368 | 31.584 |  |
+| 016004.mp3 | 016:004 | 907.368 | 934.800 | 27.432 |  |
+| 016005.mp3 | 016:005 | 934.800 | 957.504 | 22.704 |  |
+| 016006.mp3 | 016:006 | 957.504 | 977.808 | 20.304 |  |
+| 016007.mp3 | 016:007 | 977.808 | 1024.368 | 46.560 |  |
+| 016008.mp3 | 016:008 | 1024.368 | 1059.672 | 35.304 |  |
+| 016009.mp3 | 016:009 | 1059.672 | 1102.728 | 43.056 |  |
+| 016010.mp3 | 016:010 | 1102.728 | 1134.408 | 31.680 |  |
+| 016011.mp3 | 016:011 | 1134.408 | 1184.928 | 50.520 |  |
+| 016012.mp3 | 016:012 | 1184.928 | 1240.584 | 55.656 |  |
+| 016013.mp3 | 016:013 | 1240.584 | 1285.176 | 44.592 |  |
+| 016014.mp3 | 016:014 | 1285.176 | 1359.600 | 74.424 |  |
+| 016015.mp3 | 016:015 | 1359.600 | 1389.408 | 29.808 |  |
+| 016016.mp3 | 016:016 | 1389.408 | 1417.608 | 28.200 |  |
+| 016017.mp3 | 016:017 | 1417.608 | 1445.952 | 28.344 |  |
+| 016018.mp3 | 016:018 | 1445.952 | 1479.888 | 33.936 |  |
+| 016019.mp3 | 016:019 | 1479.888 | 1504.824 | 24.936 |  |
+| 016020.mp3 | 016:020 | 1504.824 | 1528.752 | 23.928 |  |
+| 016021.mp3 | 016:021 | 1528.752 | 1557.000 | 28.248 |  |
+| 016022.mp3 | 016:022 | 1557.000 | 1600.632 | 43.632 |  |
+| 016023.mp3 | 016:023 | 1600.632 | 1635.888 | 35.256 |  |
+| 016024.mp3 | 016:024 | 1635.888 | 1666.680 | 30.792 |  |
+| 016025.mp3 | 016:025 | 1666.680 | 1720.944 | 54.264 |  |
+| 016026.mp3 | 016:026 | 1720.944 | 1787.760 | 66.816 |  |
+| 016027.mp3 | 016:027 | 1787.760 | 1847.808 | 60.048 |  |
+| 016028.mp3 | 016:028 | 1847.808 | 1908.720 | 60.912 |  |
+| 016029.mp3 | 016:029 | 1908.720 | 1933.248 | 24.528 |  |
+| 016030.mp3 | 016:030 | 1933.248 | 2008.680 | 75.432 |  |
+| 016031.mp3 | 016:031 | 2008.680 | 2064.432 | 55.752 |  |
+| 016032.mp3 | 016:032 | 2064.432 | 2106.336 | 41.904 |  |
+| 016033.mp3 | 016:033 | 2106.336 | 2167.776 | 61.440 |  |
+| 016034.mp3 | 016:034 | 2167.776 | 2198.280 | 30.504 |  |
+| 016035.mp3 | 016:035 | 2198.280 | 2270.856 | 72.576 |  |
+
+## فقرة 47 — النحل 36 -> النحل 80 (ref 11149403, master 2300.70 s, used 24.43-2292.48)
+- Ref 11149403, 45 files, 016036-016080. Both editions cut from the same master spans: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Ayah range: the title of ref 11149403 says النحل 37-80, but this master opens at 16:36. Basmala ends 17.42, 16:36's first speech is 25.42, 16:37 begins 108.82. فقرة 46 ends at 016035, so 16:36 is in no other file and is shipped here as 016036. Nothing from the recitation is dropped.
+- No surah head inside this فقرة, so no 000 file: the master's own isti'adha (0.00-6.12) and basmala (12.00-17.42) are not shipped, because النحل's basmala already ships as 016000 built from فقرة 46.
+- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of the pause staying as the previous file's tail. 43 of 44 seams sit at exactly 1.000 s. Heads on the written files: min 0.53, median 1.00, max 1.02 s.
+- One sub-second seam, named individually as required: 16:54 -> 16:55, pause 0.53 s (830.64-831.17). Left ends on يشركون, right opens ليكفروا بما آتيناهم. Next file takes the whole pause, previous file ends at speech, cut at 830.64. It is a splice in continuous speech, not a bad cut.
+- Read-corrected seams, each moved after reading the words either side: 16:41->16:42 from 316.51 to 342.73 (16:42 is recited: الذين صبروا وعلى ربهم يتوكلون at 344.88-355.64); 16:42->16:43 360.63; 16:43->16:44 from 421.66 to 408.65 (the 8.46 s run at 414.20-422.66 is a waqf inside 16:44; بالبينات والزبر begins at 411.24); 16:64->16:65 from 1288.84 to 1287.69; 16:65->16:66 from 1315.83 to 1339.37; 16:69->16:70 from 1505.67 to 1584.08 (the earlier value duplicated 16:68->16:69, so one of the two was never a seam); 16:72->16:73 from 1795.24 to 1793.86 (0.36 s blip inside the ayah; 16:72 ends وبنعمة الله هم يكفرون at 1786.42); 16:77->16:78 from 2090.43 to 2089.33 (real run 2077.59-2090.33).
+- This recitation pauses inside ayat for 5 to 11 s, and those runs are indistinguishable from ayah breaks by pause length alone. Every one of the 44 seams was read on both sides before it was cut; three of the four sub-second candidates the pause detector produced were blips inside speech rather than ayah breaks.
+- 016044 head note: the file starts 1.000 s before a 0.49 s breath at 409.65, and the first word بالبينات begins at 411.24, so its head is 1.00 s to speech and 2.59 s to the first word. The breath counts as speech, same rule as فقرة 46. This is recorded so the 2.59 is not later read as a defect.
+- Tiling: 94,502 frames written against 94,502 declared, exact. Every seam is one number: each file's start equals the previous file's end, asserted contiguous before the cut.
+- Decoded-duration check on the written files: 128 kbps 45 of 45 equal to their declared span within one frame, 0 failing rows. 64 kbps 45 of 45 equal within 0.011 s, which is the 22050 Hz encoder padding and matches the published 64 kbps reference file (016035: declared 72.576, published 72.565).
+- Read gate: all 45 files read whole at beam 5 with the local small model, no shared transcription budget. Relative-position test on the closings: 39 at the end of their ayah, 0 short, 6 unresolved. Those six were re-read in 20 s windows anchored on each file's last speech frame and all close on their own ayah's last words: 016036 فسيروا في الأرض فانظروا كيف كان عاقبة المكذبين (last speech 97.83); 016040 كن فيكون (274.33); 016047 فإن ربكم لرءوف رحيم (541.19); 016051 فإياي فارهبون (699.75); 016066 لبن خالصا سائغا للشاربين (1407.51); 016078 لعلكم تشكرون (2124.75). Those six whole-file reads truncated their tails; the 20 s windows are their closing evidence.
+- Ident and greeting phrases transcribed inside silent tails are hallucinations, not content, and nothing was trimmed on them: 016037 مرحباً, 016040 السلام عليكم ورحمة الله وبركاته, 016045 مرحباً, 016050 مرحباً, 016051 شكرا لكم, 016075 الحمد لله. In each case the envelope shows no speech in that region (e.g. 016040's last speech frame is 274.33 and the file runs to 287.50).
+- Excluded with spans recorded: isti'adha 0.00-6.12, basmala 12.00-17.42, and the tail from صدق الله العظيم 2294.50-2299.82.
+- This فقرة completes no surah: النحل 1-35 is فقرة 46, 36-80 is here, and 81-128 continues in فقرة 48.
+
+### فقرة 47 span table
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 016036.mp3 | 016:036 | 24.432 | 107.328 | 82.896 |  |
+| 016037.mp3 | 016:037 | 107.328 | 145.440 | 38.112 |  |
+| 016038.mp3 | 016:038 | 145.440 | 206.208 | 60.768 |  |
+| 016039.mp3 | 016:039 | 206.208 | 250.656 | 44.448 |  |
+| 016040.mp3 | 016:040 | 250.656 | 287.496 | 36.840 |  |
+| 016041.mp3 | 016:041 | 287.496 | 342.720 | 55.224 |  |
+| 016042.mp3 | 016:042 | 342.720 | 360.624 | 17.904 |  |
+| 016043.mp3 | 016:043 | 360.624 | 408.648 | 48.024 |  |
+| 016044.mp3 | 016:044 | 408.648 | 463.920 | 55.272 |  |
+| 016045.mp3 | 016:045 | 463.920 | 497.856 | 33.936 |  |
+| 016046.mp3 | 016:046 | 497.856 | 522.888 | 25.032 |  |
+| 016047.mp3 | 016:047 | 522.888 | 553.872 | 30.984 |  |
+| 016048.mp3 | 016:048 | 553.872 | 602.280 | 48.408 |  |
+| 016049.mp3 | 016:049 | 602.280 | 640.728 | 38.448 |  |
+| 016050.mp3 | 016:050 | 640.728 | 669.792 | 29.064 |  |
+| 016051.mp3 | 016:051 | 669.792 | 717.312 | 47.520 |  |
+| 016052.mp3 | 016:052 | 717.312 | 757.584 | 40.272 |  |
+| 016053.mp3 | 016:053 | 757.584 | 801.384 | 43.800 |  |
+| 016054.mp3 | 016:054 | 801.384 | 830.640 | 29.256 |  |
+| 016055.mp3 | 016:055 | 830.640 | 864.048 | 33.408 |  |
+| 016056.mp3 | 016:056 | 864.048 | 910.992 | 46.944 |  |
+| 016057.mp3 | 016:057 | 910.992 | 939.360 | 28.368 |  |
+| 016058.mp3 | 016:058 | 939.360 | 970.416 | 31.056 |  |
+| 016059.mp3 | 016:059 | 970.416 | 1031.256 | 60.840 |  |
+| 016060.mp3 | 016:060 | 1031.256 | 1070.448 | 39.192 |  |
+| 016061.mp3 | 016:061 | 1070.448 | 1141.896 | 71.448 |  |
+| 016062.mp3 | 016:062 | 1141.896 | 1197.888 | 55.992 |  |
+| 016063.mp3 | 016:063 | 1197.888 | 1250.568 | 52.680 |  |
+| 016064.mp3 | 016:064 | 1250.568 | 1287.696 | 37.128 |  |
+| 016065.mp3 | 016:065 | 1287.696 | 1339.368 | 51.672 |  |
+| 016066.mp3 | 016:066 | 1339.368 | 1419.096 | 79.728 |  |
+| 016067.mp3 | 016:067 | 1419.096 | 1474.392 | 55.296 |  |
+| 016068.mp3 | 016:068 | 1474.392 | 1505.664 | 31.272 |  |
+| 016069.mp3 | 016:069 | 1505.664 | 1584.072 | 78.408 |  |
+| 016070.mp3 | 016:070 | 1584.072 | 1653.720 | 69.648 |  |
+| 016071.mp3 | 016:071 | 1653.720 | 1728.360 | 74.640 |  |
+| 016072.mp3 | 016:072 | 1728.360 | 1793.856 | 65.496 |  |
+| 016073.mp3 | 016:073 | 1793.856 | 1827.696 | 33.840 |  |
+| 016074.mp3 | 016:074 | 1827.696 | 1864.080 | 36.384 |  |
+| 016075.mp3 | 016:075 | 1864.080 | 1939.848 | 75.768 |  |
+| 016076.mp3 | 016:076 | 1939.848 | 2024.880 | 85.032 |  |
+| 016077.mp3 | 016:077 | 2024.880 | 2089.320 | 64.440 |  |
+| 016078.mp3 | 016:078 | 2089.320 | 2136.840 | 47.520 |  |
+| 016079.mp3 | 016:079 | 2136.840 | 2193.888 | 57.048 |  |
+| 016080.mp3 | 016:080 | 2193.888 | 2292.480 | 98.592 |  |
