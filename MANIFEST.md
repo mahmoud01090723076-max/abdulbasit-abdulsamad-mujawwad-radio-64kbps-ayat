@@ -3241,3 +3241,115 @@ One number per seam, 40 seams. The column is the seam position on the master tim
 - Hallucinated filler inside silent tails, proved by the envelope and not trimmed: اشتركوا في القناة on 017056, 017073, 017082, 017083, 017091. Not defects in the files; the recogniser filling silence.
 - Dropped-ayah screen: every ayah 55-111 has its own tokens mapped in ayah order, and three spans the first transcript missed were proved present in the audio by direct reads: 17:72 (858.32-877.28), 17:84 (1241.50-1260.24), 17:89 (1408.22-1429.34).
 - This فقرة completes الإسراء: 55-111 is the surah's last ayah.
+## فقرة 88 — الدخان 51 -> الأحقاف 14 (ref 11149392, master 2373.024 s, used 19.199-2366.615)
+
+Pushed 2026-12-10 by mushaf-lane-85. 62 files.
+
+Coverage: canon 757 words, transcribed 761, matched 487 (64.3 %), VAD off. Below the 70 % tripwire, so hand-anchored: every boundary was read on both sides before it was placed.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame, measured on a single decode of the master; the rest of the pause stays at the end of the previous file. 59 resolver seams: 54 by bracket, 4 by fallback, 1 refused (46:4|46:5). All 5 unresolved ones were placed from wide reads plus the envelope. Pauses 3.10-25.15 s; no sub-second seam in the shipped plan.
+
+### Gates measured on the written files
+
+- seam gaps: 0.000 s on 61 of 61 seams
+- frames 128: 97809 = master span 97809, exact
+- written duration vs declared span, per file: 0 rows beyond one frame
+- head measured on the written bytes: 0.97-1.01 s (the cutter now starts at onset - 1.023 from this فقرة, which corrects the 0.96-1.00 offset seen in 85-87)
+- whole-file reads: 62 of 62, small model, beam 5, local. 61 PASS; 045023 scored suspect on its closing and passes on the position test (its read ends افلا تذكرون, which is 45:23's own last word)
+- loop test on a single continuous whole-file read of all 62: 3 flags, all three settled as REAL repeats in the recitation by a second continuous read spanning the boundary (see below). No read loops
+- 64k vs 128k: durations 0.009-0.011 s apart, inside one 22050 frame; every 64k file is a real transcode. 64k profile mp3 22050 Hz mono 64000; 128k mp3 48000 Hz stereo 128000
+
+### Read-pinned placements
+
+| ayah | start | reason |
+|---|---|---|
+| 44:51 | 19.199 | فقرة head; envelope speech onset 20.22; prelude استعاذة 0.70-4.97 and بسملة 9.22-14.10 both excluded |
+| 45:0 (بسملة) | 200.870 | الجاثية basmala falls mid-فقرة; read بسم الله الرحمن الرحيم 201.48-206.02, envelope onset 202.10. The energy threshold misses a 0.23 s soft attack, caught because the first cut gave a lead of 0.77 |
+| 45:1 (حم) | 216.830 | cannot be pinned from ASR at all (it writes حاميم); envelope onset 217.83 |
+| 45:2 | 228.170 | resolver fallback had put this seam at 216.83, which is حم's own start and would have given 045001 zero length; envelope puts 45:2 at 229.17, read تنزيل الكتاب 230.32 |
+| 46:0 (بسملة) | 1737.270 | الأحقاف basmala falls mid-فقرة; read 1737.86-1741.58, envelope onset 1738.27 |
+| 46:1 (حم) | 1749.790 | envelope onset 1750.79, read حاميم 1754.4 |
+| 46:2 | 1759.620 | envelope onset 1760.62, read تنزيل 1760.58 |
+| 46:5 | 1903.710 | resolver REFUSED: its bracket 1908.76-1911.0 sat inside 46:5, so no silence run was found. The real pause is 1889.29-1904.71, 15.42 s; read gives 46:5 ومن 1903.94 |
+
+### Surah heads inside this فقرة
+
+45:1 and 46:1, both حم, both read-pinned. 045000's span 200.870-216.830 holds الجاثية's basmala only (voiced 202.10-209.74) and 45:1's cut at 216.830 is after its last voiced frame. 046000's span 1737.270-1749.790 holds الأحقاف's basmala only (voiced 1738.27-1744.97) and 46:1's cut at 1749.790 is after it.
+
+### Real repeats kept
+
+Three files carry a phrase the ayah contains once, and in all three the repeat is in the recitation, so the file keeps it and nothing is removed.
+
+- 045005 (45:5): فأحيا به الأرض at 19.2-23.2 and again at 32.2-34.2, 13 s apart, both in one continuous 18-40 s read
+- 045025 (45:25): ما كان حجتهم إلا أن قالوا at 16.2-19.9 and again at 29.9-33.5, in one continuous 0-32 s read
+- 046009 (46:9): إن أتبع إلا ما يوحى إلي at 18.8-27.3 and again at 35.2-42.9, in one continuous 28-66 s read
+
+### Excluded spans
+
+- prelude 0.000-19.199 — استعاذة 0.70-4.97 and بسملة 9.22-14.10; the فقرة opens mid-surah (الدخان 51) so the prelude basmala belongs to no surah head
+- صدق الله العظيم 2366.67-2372.43 — dropped; 46:14's last word يعملون ends 2364.69 and the last file ends 2366.615, at -49.2 dB in the silence
+- trailing 2366.615-2373.024 — not recitation files
+
+| file | ayah | start (s) | end (s) | dur (s) | frames128 | frames64 |
+|---|---|---|---|---|---|---|
+| 044051.mp3 | 44:51 | 19.199 | 35.399 | 16.200 | 675 | 621 |
+| 044052.mp3 | 44:52 | 35.399 | 49.367 | 13.968 | 582 | 536 |
+| 044053.mp3 | 44:53 | 49.367 | 71.015 | 21.648 | 902 | 830 |
+| 044054.mp3 | 44:54 | 71.015 | 88.727 | 17.712 | 738 | 679 |
+| 044055.mp3 | 44:55 | 88.727 | 108.071 | 19.344 | 806 | 742 |
+| 044056.mp3 | 44:56 | 108.071 | 135.695 | 27.624 | 1151 | 1058 |
+| 044057.mp3 | 44:57 | 135.695 | 160.943 | 25.248 | 1052 | 968 |
+| 044058.mp3 | 44:58 | 160.943 | 182.399 | 21.456 | 894 | 822 |
+| 044059.mp3 | 44:59 | 182.399 | 200.903 | 18.504 | 771 | 709 |
+| 045000.mp3 | 45:0 (بسملة) | 200.903 | 216.863 | 15.960 | 665 | 612 |
+| 045001.mp3 | 45:1 | 216.863 | 228.191 | 11.328 | 472 | 435 |
+| 045002.mp3 | 45:2 | 228.191 | 251.495 | 23.304 | 971 | 893 |
+| 045003.mp3 | 45:3 | 251.495 | 275.207 | 23.712 | 988 | 909 |
+| 045004.mp3 | 45:4 | 275.207 | 311.207 | 36.000 | 1500 | 1379 |
+| 045005.mp3 | 45:5 | 311.207 | 376.919 | 65.712 | 2738 | 2517 |
+| 045006.mp3 | 45:6 | 376.919 | 420.071 | 43.152 | 1798 | 1653 |
+| 045007.mp3 | 45:7 | 420.071 | 433.199 | 13.128 | 547 | 504 |
+| 045008.mp3 | 45:8 | 433.199 | 465.863 | 32.664 | 1361 | 1251 |
+| 045009.mp3 | 45:9 | 465.863 | 506.759 | 40.896 | 1704 | 1567 |
+| 045010.mp3 | 45:10 | 506.759 | 562.151 | 55.392 | 2308 | 2121 |
+| 045011.mp3 | 45:11 | 562.151 | 601.511 | 39.360 | 1640 | 1508 |
+| 045012.mp3 | 45:12 | 601.511 | 643.919 | 42.408 | 1767 | 1624 |
+| 045013.mp3 | 45:13 | 643.919 | 693.743 | 49.824 | 2076 | 1908 |
+| 045014.mp3 | 45:14 | 693.743 | 735.143 | 41.400 | 1725 | 1586 |
+| 045015.mp3 | 45:15 | 735.143 | 772.703 | 37.560 | 1565 | 1439 |
+| 045016.mp3 | 45:16 | 772.703 | 833.543 | 60.840 | 2535 | 2330 |
+| 045017.mp3 | 45:17 | 833.543 | 904.127 | 70.584 | 2941 | 2703 |
+| 045018.mp3 | 45:18 | 904.127 | 941.807 | 37.680 | 1570 | 1443 |
+| 045019.mp3 | 45:19 | 941.807 | 986.447 | 44.640 | 1860 | 1710 |
+| 045020.mp3 | 45:20 | 986.447 | 1009.055 | 22.608 | 942 | 866 |
+| 045021.mp3 | 45:21 | 1009.055 | 1060.007 | 50.952 | 2123 | 1952 |
+| 045022.mp3 | 45:22 | 1060.007 | 1089.407 | 29.400 | 1225 | 1126 |
+| 045023.mp3 | 45:23 | 1089.407 | 1161.407 | 72.000 | 3000 | 2757 |
+| 045024.mp3 | 45:24 | 1161.407 | 1205.447 | 44.040 | 1835 | 1687 |
+| 045025.mp3 | 45:25 | 1205.447 | 1263.935 | 58.488 | 2437 | 2240 |
+| 045026.mp3 | 45:26 | 1263.935 | 1309.007 | 45.072 | 1878 | 1726 |
+| 045027.mp3 | 45:27 | 1309.007 | 1340.759 | 31.752 | 1323 | 1217 |
+| 045028.mp3 | 45:28 | 1340.759 | 1384.847 | 44.088 | 1837 | 1689 |
+| 045029.mp3 | 45:29 | 1384.847 | 1421.807 | 36.960 | 1540 | 1416 |
+| 045030.mp3 | 45:30 | 1421.807 | 1464.887 | 43.080 | 1795 | 1650 |
+| 045031.mp3 | 45:31 | 1464.887 | 1506.023 | 41.136 | 1714 | 1576 |
+| 045032.mp3 | 45:32 | 1506.023 | 1567.703 | 61.680 | 2570 | 2362 |
+| 045033.mp3 | 45:33 | 1567.703 | 1598.735 | 31.032 | 1293 | 1189 |
+| 045034.mp3 | 45:34 | 1598.735 | 1637.807 | 39.072 | 1628 | 1497 |
+| 045035.mp3 | 45:35 | 1637.807 | 1687.079 | 49.272 | 2053 | 1887 |
+| 045036.mp3 | 45:36 | 1687.079 | 1710.575 | 23.496 | 979 | 900 |
+| 045037.mp3 | 45:37 | 1710.575 | 1737.287 | 26.712 | 1113 | 1024 |
+| 046000.mp3 | 46:0 (بسملة) | 1737.287 | 1749.815 | 12.528 | 522 | 481 |
+| 046001.mp3 | 46:1 | 1749.815 | 1759.655 | 9.840 | 410 | 378 |
+| 046002.mp3 | 46:2 | 1759.655 | 1782.239 | 22.584 | 941 | 866 |
+| 046003.mp3 | 46:3 | 1782.239 | 1827.911 | 45.672 | 1903 | 1749 |
+| 046004.mp3 | 46:4 | 1827.911 | 1903.727 | 75.816 | 3159 | 2903 |
+| 046005.mp3 | 46:5 | 1903.727 | 1946.519 | 42.792 | 1783 | 1639 |
+| 046006.mp3 | 46:6 | 1946.519 | 1977.863 | 31.344 | 1306 | 1201 |
+| 046007.mp3 | 46:7 | 1977.863 | 2011.991 | 34.128 | 1422 | 1307 |
+| 046008.mp3 | 46:8 | 2011.991 | 2075.231 | 63.240 | 2635 | 2422 |
+| 046009.mp3 | 46:9 | 2075.231 | 2140.895 | 65.664 | 2736 | 2515 |
+| 046010.mp3 | 46:10 | 2140.895 | 2204.375 | 63.480 | 2645 | 2431 |
+| 046011.mp3 | 46:11 | 2204.375 | 2254.247 | 49.872 | 2078 | 1910 |
+| 046012.mp3 | 46:12 | 2254.247 | 2305.583 | 51.336 | 2139 | 1966 |
+| 046013.mp3 | 46:13 | 2305.583 | 2340.551 | 34.968 | 1457 | 1340 |
+| 046014.mp3 | 46:14 | 2340.551 | 2366.615 | 26.064 | 1086 | 999 |
