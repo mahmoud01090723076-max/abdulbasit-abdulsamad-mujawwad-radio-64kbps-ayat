@@ -270,6 +270,11 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 - Pushed: 128 kbps commit edb1d5735359ddfc2bde4555ee1f3c10f8cb573a, 64 kbps commit 28b0ffccb4e9589221c629b7b3caeb8197e82254.
 
 ## 028 Al-Qasas 43-88 — فقرة 69 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
 Master parts_abd/abd69.mp3, 2364.504 s, mp3 128 kbps 48 kHz. 46 files 028043-028088, flat at the
 repo root, no 000 prelude (the فقرة starts mid-surah). Cut on the 1152-sample grid: a cut is a byte
 range, ends are derived from the next file's start, so the seam walk is exact by construction.
@@ -309,6 +314,11 @@ the final word ترجعون ends at 2357.10 and before صدق الله begins at
 Scope: القصص 43-88 only. 1-42 is فقرة 68 in another lane, so this فقرة does not complete the surah.
 
 ## 029 Al-Ankabut 1-49 — فقرة 70 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
 Master parts_abd/abd70.mp3, 2419.909 s. 50 files: 029000 (the basmala alone) plus 029001-029049, flat
 at the repo root. Frame-exact cut on the 1152-sample grid; every seam is one number, the previous
 file's end being derived from the next file's start, so no seam can hold two values.
@@ -511,6 +521,11 @@ Eight seams were placed on the pause nearest the alignment anchor and then corre
 المقدمات على الملفات المكتوبة: 0.980-1.015، الوسيط 1.005. الإطارات: 90875 في كل نسخة ومطابقة لمدى المصدر بالضبط.
 
 ## 029 Al-Ankabut 50-69 + 030 Ar-Rum 1-35 — فقرة 71 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
 Master parts_abd/abd71.mp3, 2259.109 s. 56 files: 029050-029069, 030000 (the basmala of Ar-Rum alone)
 and 030001-030035, flat at the repo root.
 
@@ -930,6 +945,11 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 | 016080.mp3 | 016:080 | 2193.888 | 2292.480 | 98.592 |  |
 
 ## 030 Ar-Rum 36-60 + 031 Luqman 1-28 — فقرة 72 (2026-12-10)
+
+64 kbps edition: these files were republished on 10 December 2026. They had been published at
+128 kbps (mp3, 48000 Hz, stereo, 128000 bps) and now carry the edition's profile: mp3, 22050 Hz,
+mono, 64000 bps. Boundaries and declared spans are unchanged.
+
 
 Files: 54. 030036-030060 (30:36-60), 031000 (the basmala of Luqman), 031001-031028 (31:1-28).
 
