@@ -3701,3 +3701,92 @@ No boundary in this فقرة came from a seek-based read. Alignment residuals ra
 ذيل 011002: 1.95 ث صمت بعد آخر إطار مسموع. رأس 011003: 1.008 ث صمت (42 إطارًا) قبل أول إطار مسموع عند 588.960 ث، وهو في عائلة الوصلات السليمة في هذه الفقرة (1.008 إلى 1.032 ث).
 نسخة 128k إطارات منقولة حرفيًا من المصدر (ref 11149391) بلا إعادة ترميز، ونسخة 64k أعيد ترميزها من فكّ المصدر نفسه عند 22050 هرتز أحادي.
 هذا التصحيح ينسخ السطرين السابقين لهذه الوصلة في هذا الملف.
+
+## فقرة 37 — يونس 10:47-98 (ref 11149395, master 39:37)
+
+Files: 52 in each edition, `010047.mp3` through `010098.mp3`, flat at the repo root.
+
+This section is a record, not a build. These files were already in the tree when this range was taken over; I counted them at the live tip and I did not cut them. No file in this span was re-cut, re-encoded or re-read by me, so nothing here should be read as a verification of their content or their seams.
+
+| edition | files counted at tip | span present | 000 file |
+|---|---|---|---|
+| 128 kbps | 52 | 010047-010098, no gap | none, mid-surah |
+| 64 kbps | 52 | 010047-010098, no gap | none, mid-surah |
+
+The span is contiguous with فقرة 36, which ends at 010046, and with فقرة 38, which begins at 010099. No 000 file belongs to this فقرة: يونس's بسملة lives in 010000 from فقرة 35 and this span starts mid-surah.
+
+## فقرة 39 — هود 11:41-88 (ref 11149407, master 2427.480 s, used 18.011-2420.939)
+
+Files: 48 in each edition, `011041.mp3` through `011088.mp3`, flat at the repo root.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly. No seam in this فقرة came in short: the gap between an ayah's last voiced frame and the next ayah's first speech frame runs 4.36 s (11:67, the shortest) to 16.44 s (11:59), so every file carries the full 1.000 s lead and no cut reaches back past a previous ayah's speech.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) |
+|---|---|---|---|---|
+| 011041.mp3 | 11:41 | 18.011 | 54.563 | 36.552 |
+| 011042.mp3 | 11:42 | 54.563 | 114.851 | 60.288 |
+| 011043.mp3 | 11:43 | 114.851 | 177.035 | 62.184 |
+| 011044.mp3 | 11:44 | 177.035 | 233.099 | 56.064 |
+| 011045.mp3 | 11:45 | 233.099 | 292.955 | 59.856 |
+| 011046.mp3 | 11:46 | 292.955 | 362.123 | 69.168 |
+| 011047.mp3 | 11:47 | 362.123 | 414.323 | 52.200 |
+| 011048.mp3 | 11:48 | 414.323 | 475.523 | 61.200 |
+| 011049.mp3 | 11:49 | 475.523 | 535.691 | 60.168 |
+| 011050.mp3 | 11:50 | 535.691 | 581.339 | 45.648 |
+| 011051.mp3 | 11:51 | 581.339 | 616.835 | 35.496 |
+| 011052.mp3 | 11:52 | 616.835 | 687.395 | 70.560 |
+| 011053.mp3 | 11:53 | 687.395 | 730.451 | 43.056 |
+| 011054.mp3 | 11:54 | 730.451 | 786.251 | 55.800 |
+| 011055.mp3 | 11:55 | 786.251 | 813.587 | 27.336 |
+| 011056.mp3 | 11:56 | 813.587 | 878.003 | 64.416 |
+| 011057.mp3 | 11:57 | 878.003 | 942.875 | 64.872 |
+| 011058.mp3 | 11:58 | 942.875 | 992.075 | 49.200 |
+| 011059.mp3 | 11:59 | 992.075 | 1026.539 | 34.464 |
+| 011060.mp3 | 11:60 | 1026.539 | 1079.891 | 53.352 |
+| 011061.mp3 | 11:61 | 1079.891 | 1161.011 | 81.120 |
+| 011062.mp3 | 11:62 | 1161.011 | 1218.443 | 57.432 |
+| 011063.mp3 | 11:63 | 1218.443 | 1272.131 | 53.688 |
+| 011064.mp3 | 11:64 | 1272.131 | 1312.691 | 40.560 |
+| 011065.mp3 | 11:65 | 1312.691 | 1351.595 | 38.904 |
+| 011066.mp3 | 11:66 | 1351.595 | 1398.323 | 46.728 |
+| 011067.mp3 | 11:67 | 1398.323 | 1421.075 | 22.752 |
+| 011068.mp3 | 11:68 | 1421.075 | 1462.715 | 41.640 |
+| 011069.mp3 | 11:69 | 1462.715 | 1522.283 | 59.568 |
+| 011070.mp3 | 11:70 | 1522.283 | 1569.203 | 46.920 |
+| 011071.mp3 | 11:71 | 1569.203 | 1600.859 | 31.656 |
+| 011072.mp3 | 11:72 | 1600.859 | 1645.739 | 44.880 |
+| 011073.mp3 | 11:73 | 1645.739 | 1695.923 | 50.184 |
+| 011074.mp3 | 11:74 | 1695.923 | 1729.331 | 33.408 |
+| 011075.mp3 | 11:75 | 1729.331 | 1748.219 | 18.888 |
+| 011076.mp3 | 11:76 | 1748.219 | 1801.115 | 52.896 |
+| 011077.mp3 | 11:77 | 1801.115 | 1840.331 | 39.216 |
+| 011078.mp3 | 11:78 | 1840.331 | 1917.131 | 76.800 |
+| 011079.mp3 | 11:79 | 1917.131 | 1946.939 | 29.808 |
+| 011080.mp3 | 11:80 | 1946.939 | 1976.603 | 29.664 |
+| 011081.mp3 | 11:81 | 1976.603 | 2059.571 | 82.968 |
+| 011082.mp3 | 11:82 | 2059.571 | 2098.571 | 39.000 |
+| 011083.mp3 | 11:83 | 2098.571 | 2128.451 | 29.880 |
+| 011084.mp3 | 11:84 | 2128.451 | 2198.651 | 70.200 |
+| 011085.mp3 | 11:85 | 2198.651 | 2242.235 | 43.584 |
+| 011086.mp3 | 11:86 | 2242.235 | 2284.715 | 42.480 |
+| 011087.mp3 | 11:87 | 2284.715 | 2339.843 | 55.128 |
+| 011088.mp3 | 11:88 | 2339.843 | 2420.939 | 81.096 |
+
+### Excluded spans
+- prelude: استعاذة 0.740-5.270 and بسملة 9.320-10.600, dropped from every file. No 000 file for this فقرة: هود's بسملة belongs to the surah head, which sits in an earlier فقرة, and this span starts mid-surah at 11:41.
+- صدق الله العظيم from 2422.18 s (first block at -45 dB; full level from 2422.40) to the end of the master, dropped from every file. `011088.mp3` ends at 2420.939.
+
+### How these boundaries were placed
+The first map for this فقرة was discarded unpublished. It was built from pause-shaped onsets, and 37 of its 48 onsets were the last voiced frame BEFORE a pause rather than the first frame after it: 11:59 was placed at 976.60, which is where 11:58 ends, against a true onset of 993.08; 11:65 at 1305.28 against 1313.68. Nothing from that map was published.
+
+The shipped map was rebuilt by words. An onset is a silence-to-speech transition: at least 0.30 s of silence immediately before the frame, then the first 20 ms block above -45 dB, all read from one full decode of the master. The first 6 s after each of the 128 clean onsets was read, and each ayah took the FIRST clean onset whose following words are that ayah's opening, strictly increasing, with room left for every remaining ayah. Count check: 128 clean onsets, 48 ayah onsets, 80 leftover, of which exactly 2 are formulas (بسملة 9.10, صدق الله 2422.20) and 78 fall inside ayat as internal pauses. No leftover falls between two ayat.
+
+Two seams were re-read wider (12 s) instead of trusted from the 6 s window: 11:60 at 1027.54 reads "واتبعوا في هذه الدنيا لعنة ويوم القيامة", not the later onset at 1048.22, which reads "ألا إن عادا كفروا ربهم" and is inside 11:60; and 11:75 at 1730.34 reads "إن إبراهيم لحليم أواه منيب".
+
+### Measured
+- Heads on the 128 kbps edition, -45 dB over 20 ms blocks, sustained across three consecutive blocks: min 0.960 s, median 1.000 s, max 1.020 s, none under 0.950 s. The same gate on the 64 kbps re-encode, at -40 dB because that encoder's floor sits near -45 dB: 1.000-1.080 s.
+- Tail of `011088.mp3`: 11:88's last voiced block ends at 2420.90; the cut at 2420.939 is 0.039 s past it, at -47.1 dB, and 1.24 s before صدق الله's first block at 2422.18.
+- 64 kbps durations equal the 128 kbps durations within 0.025 s on every file; profiles 48000/2/128000 and 22050/1/64000.
+- Sum of durations 2402.928 s equals the span 18.011-2420.939 s; no doubled and no gapped seam.
