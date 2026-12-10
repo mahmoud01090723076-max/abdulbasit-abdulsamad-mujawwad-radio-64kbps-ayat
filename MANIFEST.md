@@ -3715,7 +3715,7 @@ This section is a record, not a build. These files were already in the tree when
 
 The span is contiguous with فقرة 36, which ends at 010046, and with فقرة 38, which begins at 010099. No 000 file belongs to this فقرة: يونس's بسملة lives in 010000 from فقرة 35 and this span starts mid-surah.
 
-## فقرة 39 — هود 11:41-88 (ref 11149407, master 2427.480 s, used 18.011-2420.939)
+## فقرة 39 — هود 11:41-88 (ref 11149407, master 2427.480 s, used 18.011-2421.539)
 
 Files: 48 in each edition, `011041.mp3` through `011088.mp3`, flat at the repo root.
 
@@ -3772,11 +3772,11 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 | 011085.mp3 | 11:85 | 2198.651 | 2242.235 | 43.584 |
 | 011086.mp3 | 11:86 | 2242.235 | 2284.715 | 42.480 |
 | 011087.mp3 | 11:87 | 2284.715 | 2339.843 | 55.128 |
-| 011088.mp3 | 11:88 | 2339.843 | 2420.939 | 81.096 |
+| 011088.mp3 | 11:88 | 2339.843 | 2421.539 | 81.696 |
 
 ### Excluded spans
 - prelude: استعاذة 0.740-5.270 and بسملة 9.320-10.600, dropped from every file. No 000 file for this فقرة: هود's بسملة belongs to the surah head, which sits in an earlier فقرة, and this span starts mid-surah at 11:41.
-- صدق الله العظيم from 2422.18 s (first block at -45 dB; full level from 2422.40) to the end of the master, dropped from every file. `011088.mp3` ends at 2420.939.
+- صدق الله العظيم from 2422.18 s (first block at -45 dB; full level from 2422.40) to the end of the master, dropped from every file. `011088.mp3` ends at 2421.539.
 
 ### How these boundaries were placed
 The first map for this فقرة was discarded unpublished. It was built from pause-shaped onsets, and 37 of its 48 onsets were the last voiced frame BEFORE a pause rather than the first frame after it: 11:59 was placed at 976.60, which is where 11:58 ends, against a true onset of 993.08; 11:65 at 1305.28 against 1313.68. Nothing from that map was published.
@@ -3787,6 +3787,9 @@ Two seams were re-read wider (12 s) instead of trusted from the 6 s window: 11:6
 
 ### Measured
 - Heads on the 128 kbps edition, -45 dB over 20 ms blocks, sustained across three consecutive blocks: min 0.960 s, median 1.000 s, max 1.020 s, none under 0.950 s. The same gate on the 64 kbps re-encode, at -40 dB because that encoder's floor sits near -45 dB: 1.000-1.080 s.
-- Tail of `011088.mp3`: 11:88's last voiced block ends at 2420.90; the cut at 2420.939 is 0.039 s past it, at -47.1 dB, and 1.24 s before صدق الله's first block at 2422.18.
+- Tail of `011088.mp3`: the rule is the midpoint of the silence between 11:88's own last voiced frame and صدق الله. 11:88's last voiced block ends at 2420.90 and صدق الله's first block is at 2422.18, so the midpoint is 2421.54 and the file ends at the 24 ms frame point nearest it, 2421.539. Measured: cut-point level -56.2 dB (64 kbps -57.1 dB), 0.639 s past the last voiced frame and 0.641 s before the formula.
 - 64 kbps durations equal the 128 kbps durations within 0.025 s on every file; profiles 48000/2/128000 and 22050/1/64000.
-- Sum of durations 2402.928 s equals the span 18.011-2420.939 s; no doubled and no gapped seam.
+- Sum of durations 2403.528 s equals the span 18.011-2421.539 s; no doubled and no gapped seam.
+
+### Superseded
+`011088.mp3` first shipped ending at 2420.939 (commits 6bc550aa and 6cb012d3). That end sat just past the last voiced frame, which passed a level test but left 1.24 s of silence in the file and 1.24 s before the formula; it is not the midpoint of the silence. Both editions now end at 2421.539, and the declared span, the sum of durations and the file's duration moved with it. Nothing else in this فقرة changed.
