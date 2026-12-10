@@ -1358,3 +1358,60 @@ Gates: 40/41 openings and 41/41 closings pass on the 128k edition. 014001 reads 
 - 64 kbps edition: transcode of the same spans at mp3 22050 Hz mono 64000 bps, the standard adopted for this repo today. Decoded duration matches the 128 kbps file within one MP3 frame on every file; summed 2153.042 s against 2153.040 s, largest single-file difference 0.0018 s against a 0.0261 s frame.
 - Read gate: carried on the 128 kbps edition, since the 64 kbps files are transcodes of the same spans and carry no independent timing. All 30 ayat read at beam 5 with windows anchored on the first and last speech frame: 27 clean, 3 flagged and each settled by reading the words. 6:125 opens on the استعاذة and بسملة by design; 6:129's tail window is 11.5 s of silence at -77 dB, and its real closing words "بما كانوا يكسبون" end at 299.10; 6:154 ends on its ayah and then the closing formula.
 - This فقرة completes no surah: الأنعام 155 onward continues in فقرة 26.
+
+## 031 Luqman 29-34 + 032 As-Sajda 1-30 + 033 Al-Ahzab 1-17 — فقرة 73 (2026-12-10)
+
+Files: 55. 031029-031034 (6), 032000, 032001-032030 (31), 033000, 033001-033017 (18).
+
+Frames: 97137 = 2331.288 s against a declared span of 2331.288 s (first shipped start 20.544,
+last shipped end 2351.832), delta 0.000. 54 seams, every next start equals the previous end
+exactly. Every shipped start and end is a frame boundary on the 1152-sample grid.
+
+Placement: 33 fallback (run ending within 2 s of the alignment boundary), 17 bracket (longest
+pause run between the left ayah's last word and the right ayah's first), 2 basmala-split, 1
+first-file, 0 refused at placement, 0 sub-second spans.
+
+Surah heads, as numbers:
+- 031034 ends 401.620. The pause before the basmala runs 397.5-402.6, so it carries 4.1 s of it.
+- 032000 ships 401.620-413.620 (12.00 s): basmala voiced 402.62-409.30, then 4.2 s of the 5.2 s
+  pause after it. 032001 opens 413.620; الم first voiced 414.62, so the cut is 4.68 s after the
+  basmala's last voiced frame.
+- 032030 ends 1517.620. The pause before the basmala runs 1509.0-1518.5.
+- 033000 ships 1517.620-1533.020 (15.40 s): basmala voiced 1518.62-1525.64, then 7.4 s of the
+  8.4 s pause after it. 033001 opens 1533.020; يا first voiced 1534.02, so the cut is 7.38 s
+  after the basmala's last voiced frame.
+- The aligner had placed 32:1 at 401.44 and 33:1 at 1517.82, both on the basmala's first word.
+  The surah-head assertion caught both, on the first فقرة it was applied to.
+
+Boundary settled by a read: 32:17 was the one bracket refusal. The ASR jumps from 1008.86
+("منفقون", the end of 32:16) to 1035.22 ("قرة أعين", mid 32:17), so 32:17's opening was never
+transcribed. The envelope has a pause 1013.30-1023.80 with speech resuming at 1023.90, so the
+boundary is 1022.90. A 24 s read at beam 5 over 1012-1036 gives 32:16's closing words on the
+left and "فلا تعلم نفس ما أخفيه لهم من قرة [أعين]" on the right, so the placement stands.
+Whisper puts "فلا" at 1022.98, which means the 1.000 s head is filled by the fricative's
+low-energy lead-in rather than by silence.
+
+Calibration: first pass heads min 0.960, median 1.040, max 1.920 (031029, the first file); every
+boundary shifted by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000, max 1.000
+(one frame = 0.024 s). 0 of 55 fail decoded duration == declared span.
+
+Gate: 55 of 55 read on the 128k edition, head 12 s from each file's first above-threshold frame
+and tail 14 s ending at its last, beam 5. No defect. The 64k edition is a transcode of the same
+cut, so that read covers both; the 64k copies were checked by profile, by duration within one
+22050 frame, and as real transcodes rather than copies.
+
+Fallback seams: all 33 read on the master, a 20 s window centred on the published seam. 32
+cleared directly, the left ayah's last word ending before the seam and the right ayah's first
+word beginning after it. 33:3 at 1612.610 returned no words; the envelope shows a 6.98 s pause
+(1606.60-1613.58) with speech resuming at 1613.58, and both own-file reads are correct: 033002
+ends "إن الله كان بما تعملون خبيرا", 033003 opens "وتوكل على الله وكفى بالله وكيلا".
+
+Tail: 33:17's last voiced frame is 2351.832 and that is where the file ends. صدق الله العظيم is
+voiced 2353.5-2358.24 and is EXCLUDED, with the room tone to the master's end at 2359.152.
+
+Scope: Luqman is 29-34 here only (1-28 is فقرة 72) and Al-Ahzab is 1-17 only (18-53 is فقرة 74),
+so neither is complete. As-Sajda is complete here, 1-30 with its 000 file.
+
+64 kbps edition: these 55 files carry the edition profile, mp3 22050 Hz mono 64000 bps, transcoded
+from the same 128k cut with boundaries untouched; the whole-file gate was taken on the 128k files
+and covers these because they decode to the same spans.
