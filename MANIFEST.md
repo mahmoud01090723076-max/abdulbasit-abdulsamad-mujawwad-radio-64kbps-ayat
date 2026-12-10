@@ -3793,3 +3793,87 @@ Two seams were re-read wider (12 s) instead of trusted from the 6 s window: 11:6
 
 ### Superseded
 `011088.mp3` first shipped ending at 2420.939 (commits 6bc550aa and 6cb012d3). That end sat just past the last voiced frame, which passed a level test but left 1.24 s of silence in the file and 1.24 s before the formula; it is not the midpoint of the silence. Both editions now end at 2421.539, and the declared span, the sum of durations and the file's duration moved with it. Nothing else in this فقرة changed.
+
+## فقرة 40 — هود 11:89-123 + يوسف 12:1-21 (ref 11149328, master 2363.941 s, used 19.571-2357.603)
+
+Files: 57 in each edition, flat at the repo root: `011089.mp3` through `011123.mp3`, then `012000.mp3` for يوسف's بسملة, then `012001.mp3` through `012021.mp3`.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly. One seam in this فقرة came in short and is named here: 12:20 begins only 0.08 s after 12:19's last voiced frame, so `012020.mp3` takes that whole 0.08 s pause as its lead (measured head 0.080 s) rather than reaching back into 12:19. Every other seam had at least 4 s of pause.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) |
+|---|---|---|---|---|
+| 011089.mp3 | 11:89 | 19.571 | 80.651 | 61.080 |
+| 011090.mp3 | 11:90 | 80.651 | 118.259 | 37.608 |
+| 011091.mp3 | 11:91 | 118.259 | 171.371 | 53.112 |
+| 011092.mp3 | 11:92 | 171.371 | 224.507 | 53.136 |
+| 011093.mp3 | 11:93 | 224.507 | 288.179 | 63.672 |
+| 011094.mp3 | 11:94 | 288.179 | 346.451 | 58.272 |
+| 011095.mp3 | 11:95 | 346.451 | 377.075 | 30.624 |
+| 011096.mp3 | 11:96 | 377.075 | 399.779 | 22.704 |
+| 011097.mp3 | 11:97 | 399.779 | 431.939 | 32.160 |
+| 011098.mp3 | 11:98 | 431.939 | 460.091 | 28.152 |
+| 011099.mp3 | 11:99 | 460.091 | 489.467 | 29.376 |
+| 011100.mp3 | 11:100 | 489.467 | 515.627 | 26.160 |
+| 011101.mp3 | 11:101 | 515.627 | 595.571 | 79.944 |
+| 011102.mp3 | 11:102 | 595.571 | 632.291 | 36.720 |
+| 011103.mp3 | 11:103 | 632.291 | 673.883 | 41.592 |
+| 011104.mp3 | 11:104 | 673.883 | 697.091 | 23.208 |
+| 011105.mp3 | 11:105 | 697.091 | 724.091 | 27.000 |
+| 011106.mp3 | 11:106 | 724.091 | 746.363 | 22.272 |
+| 011107.mp3 | 11:107 | 746.363 | 783.755 | 37.392 |
+| 011108.mp3 | 11:108 | 783.755 | 833.675 | 49.920 |
+| 011109.mp3 | 11:109 | 833.675 | 896.507 | 62.832 |
+| 011110.mp3 | 11:110 | 896.507 | 956.435 | 59.928 |
+| 011111.mp3 | 11:111 | 956.435 | 993.971 | 37.536 |
+| 011112.mp3 | 11:112 | 993.971 | 1033.163 | 39.192 |
+| 011113.mp3 | 11:113 | 1033.163 | 1084.451 | 51.288 |
+| 011114.mp3 | 11:114 | 1084.451 | 1130.939 | 46.488 |
+| 011115.mp3 | 11:115 | 1130.939 | 1152.419 | 21.480 |
+| 011116.mp3 | 11:116 | 1152.419 | 1217.699 | 65.280 |
+| 011117.mp3 | 11:117 | 1217.699 | 1241.891 | 24.192 |
+| 011118.mp3 | 11:118 | 1241.891 | 1270.691 | 28.800 |
+| 011119.mp3 | 11:119 | 1270.691 | 1318.811 | 48.120 |
+| 011120.mp3 | 11:120 | 1318.811 | 1365.491 | 46.680 |
+| 011121.mp3 | 11:121 | 1365.491 | 1389.731 | 24.240 |
+| 011122.mp3 | 11:122 | 1389.731 | 1407.275 | 17.544 |
+| 011123.mp3 | 11:123 | 1407.275 | 1457.099 | 49.824 |
+| 012000.mp3 | بسملة | 1457.099 | 1468.811 | 11.712 |
+| 012001.mp3 | 12:1 | 1468.811 | 1496.099 | 27.288 |
+| 012002.mp3 | 12:2 | 1496.099 | 1523.843 | 27.744 |
+| 012003.mp3 | 12:3 | 1523.843 | 1566.011 | 42.168 |
+| 012004.mp3 | 12:4 | 1566.011 | 1604.507 | 38.496 |
+| 012005.mp3 | 12:5 | 1604.507 | 1651.787 | 47.280 |
+| 012006.mp3 | 12:6 | 1651.787 | 1744.787 | 93.000 |
+| 012007.mp3 | 12:7 | 1744.787 | 1770.971 | 26.184 |
+| 012008.mp3 | 12:8 | 1770.971 | 1805.795 | 34.824 |
+| 012009.mp3 | 12:9 | 1805.795 | 1840.571 | 34.776 |
+| 012010.mp3 | 12:10 | 1840.571 | 1884.587 | 44.016 |
+| 012011.mp3 | 12:11 | 1884.587 | 1918.211 | 33.624 |
+| 012012.mp3 | 12:12 | 1918.211 | 1944.611 | 26.400 |
+| 012013.mp3 | 12:13 | 1944.611 | 1980.251 | 35.640 |
+| 012014.mp3 | 12:14 | 1980.251 | 2007.995 | 27.744 |
+| 012015.mp3 | 12:15 | 2007.995 | 2063.171 | 55.176 |
+| 012016.mp3 | 12:16 | 2063.171 | 2087.051 | 23.880 |
+| 012017.mp3 | 12:17 | 2087.051 | 2131.283 | 44.232 |
+| 012018.mp3 | 12:18 | 2131.283 | 2188.427 | 57.144 |
+| 012019.mp3 | 12:19 | 2188.427 | 2247.011 | 58.584 |
+| 012020.mp3 | 12:20 | 2247.011 | 2277.419 | 30.408 |
+| 012021.mp3 | 12:21 | 2277.419 | 2357.603 | 80.184 |
+
+### Excluded spans
+- prelude 0-19.571 s: this master carries no استعاذة, and its opening بسملة at 9.70 is a فقرة-head formula, not a file. It is dropped like the other فقرة heads.
+- صدق الله العظيم from 2358.18 s (first block at -45 dB) to the end of the master, dropped from every file.
+- `012000.mp3` holds يوسف's بسملة alone: 1457.100-1468.800, from 1.000 s before the بسملة's first speech to 1.000 s before 12:1's first speech.
+
+### How these boundaries were placed
+By words, from one full decode of the master (`work/f40.wav`, `work/env40.json`, 118197 blocks at 20 ms). A clean onset is a silence-to-speech transition with at least 0.30 s of silence immediately before it; the first 6 s after each of the 114 clean onsets was read and each ayah took the first clean onset whose following words are that ayah's opening, strictly increasing, with room left for the rest. Count check: 114 clean onsets, 57 used as file starts (56 ayat plus the بسملة), 2 formulas (the head بسملة at 9.70 and صدق الله at 2358.18), 55 leftover onsets, every one of them inside an ayah as an internal pause. Nothing unassigned, nothing sitting between two ayat.
+
+Four onsets the single-block rule accepted turned out to be clicks, not speech: a lone 20 ms block at -43 to -44 dB against a -50 dB floor at 1363.80, 1840.54, 1975.38 and 2246.98. The ayat they were attached to moved to the first SUSTAINED speech, three consecutive blocks above -45 dB: 11:121 to 1366.48, 12:10 to 1841.56, 12:14 to 1981.26. At 12:20 there is no sustained onset because the pause is only 0.08 s, so it takes the first frame above -45 dB at 2247.08 and the short lead named above. Four wider 12 s re-reads confirmed 12:7 at 1745.78 (its 6 s read came back empty), 12:10, 12:14 and 12:19.
+
+### Measured
+- Heads on the 128 kbps edition, -45 dB over 20 ms blocks sustained across three consecutive blocks: min 0.080 s (`012020`, the named seam), otherwise min 1.000 s, median 1.020 s, max 1.060 s. On the 64 kbps re-encode at -40 dB: min 0.100 s (`012020`), otherwise 1.020-1.100 s.
+- Tail of `012021.mp3`: 12:21's last voiced block ends at 2357.04 and صدق الله's first block is at 2358.18, so the midpoint is 2357.61 and the file ends at the 24 ms frame point nearest it, 2357.603. Cut-point level -58.3 dB.
+- 64 kbps durations equal the 128 kbps durations within 0.025 s on every file; profiles 48000/2/128000 and 22050/1/64000.
+- Sum of durations 2338.032 s equals the span 19.571-2357.603 s; no doubled and no gapped seam.
