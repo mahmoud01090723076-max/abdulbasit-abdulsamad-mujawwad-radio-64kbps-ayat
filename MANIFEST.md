@@ -3688,3 +3688,16 @@ Strictly increasing. Minimum file 12.56 s, maximum 185.34 s.
 The map was solved twice independently: once by a monotone token alignment of the transcript to the canon text (652 of 683 tokens matched), once by an edge-word DP over the pause candidates. They agreed on 34 of 36 boundaries; the two disagreements were resolved in favour of the alignment, which put 059001|059002 at 826.73 (the edge DP had it a whole ayah early at 812.55) and 059011|059012 at 1687.16 (the edge DP had 1719.08).
 The count of clean silence-to-speech transitions in this master is 99, far more than the 37 files, because this reciter pauses inside ayat. Selection was therefore made by text alignment, not by proximity to a hint.
 No boundary in this فقرة came from a seek-based read. Alignment residuals ran -0.11 to +3.22 s with no trend from the start of the master to the end, so there is no timebase drift between the decode and the placement.
+
+## تصحيح الوصلة 011002 / 011003 — الحد عند رأس 1.008 ث
+هذه الوصلة ليست قصيرة الصمت: الصمت بين الملفين 3.168 ث، فلا يُقسَم نصفين. انتقل الحد الفاصل من الإطار 24475 (587.376 ث) إلى الإطار 24499 (587.952 ث)، فيأخذ الملف التالي 1.008 ث من الصمت، ويبقى باقيه في ذيل الملف السابق.
+
+| الملف | الحد قبل (ث) | الحد بعد (ث) | المدة قبل (ث) | المدة بعد (ث) |
+| --- | --- | --- | --- | --- |
+| 011002.mp3 | 587.376 | 587.952 | 27.696 | 28.272 |
+| 011003.mp3 | 587.376 | 587.952 | 76.008 | 75.432 |
+
+مجموع الزوج 103.704 ث، لم يتغير.
+ذيل 011002: 1.95 ث صمت بعد آخر إطار مسموع. رأس 011003: 1.008 ث صمت (42 إطارًا) قبل أول إطار مسموع عند 588.960 ث، وهو في عائلة الوصلات السليمة في هذه الفقرة (1.008 إلى 1.032 ث).
+نسخة 128k إطارات منقولة حرفيًا من المصدر (ref 11149391) بلا إعادة ترميز، ونسخة 64k أعيد ترميزها من فكّ المصدر نفسه عند 22050 هرتز أحادي.
+هذا التصحيح ينسخ السطرين السابقين لهذه الوصلة في هذا الملف.
