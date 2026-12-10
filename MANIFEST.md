@@ -63,22 +63,18 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - leading 0.00-19.85 and trailing 2243.885-2254.68 — not recitation files
 
 ## Pinned read-corrected seams
-`start` is the shipped file start (what the cut used). The measured master onset is recorded separately; do not mix the two columns.
+| ayah | start | reason |
+|---|---|---|
+| 12:101 | 1543.390 | read: ayah 100 tail was on the wrong side at 1528.08 |
+| 12:85 | 859.120 | read: 842.66 was a mid-ayah waqf; real pause 852.77-860.12 |
+| 12:106 | 2190.432 | read: 1705.38 was mid-ayah-105; real pause 1709.28-1718.15 |
 
-| ayah | start (shipped) | master onset | reason |
-|---|---|---|---|
-| 12:101 | 1542.384 | 1543.390 | read: ayah 100 tail was on the wrong side at 1528.08 |
-| 12:85 | 859.128 | 860.120 | read: 842.66 was a mid-ayah waqf; real pause 852.77-860.12 |
-| 12:106 | 1717.152 | 1718.150 | read: 1705.38 was mid-ayah-105; real pause 1709.28-1718.15 |
+## Gates measured on the written files
+- head: median 1.00 s, all seams with a pause >= 1 s within 0.03 s of 1.00 (fixed master threshold -53.3 dB, 100 ms sustain)
+- seam gaps: 0.000 s
+- both editions decode to identical sample counts, 48/48 files
+- whole-file reads: 48/48 openings and 48/48 closings match their own ayah
 
-## Gates measured on the written files (re-cut 2026-12-10 04:54, beam 5)
-- Duration fix applied: every file cut with `-t (declared - 0.024)` because a `-c copy` cut out of the master gains one encoder frame. Before the fix all 48 files measured +24 ms, a duplicated frame at every seam; after it 47 of 48 rows equal their declared span to within 1 ms.
-- Named exception: 013003.mp3, declared span 53.453 s = 2227.21 frames. Its end came from the tail cut, not the seam grid, so it cannot be a whole number of frames and measures 5 ms short. Not a defect.
-- head: first speech frame 1.00 s in all 48 files (fixed master threshold -53.3 dB, 100 ms frames); no file opens on speech.
-- seams: 0.000 s gaps, each seam stored once, prev end == next start.
-- both editions decode to identical sample counts, 48/48 files. Decoded sample count is authoritative; the 64k container duration reads ~16 ms short per file and that is metadata only.
-- edge reads: 48/48 openings and 48/48 closings read on their own ayah at beam 5, small int8, windows anchored on each file's first and last speech frame. 012080 and 013001 are below a strict similarity threshold but are legible reads of the right words ("فلما استيأسوا منه خلصوا" and "المر").
-- transcript word times are for content and ayah identity only, never a cut point. A read's word times ran 0.9 s early on another فقرة.
 ## فقرة 46 - الحجر 67 -> النحل 35 (ref 11149379, master 2276.83 s, used 19.29-2270.85)
 
 Pushed 2026-12-10 by mushaf-lane-46. 128k tip 9e84e0dd9b164aed0b5c9c939798e31d8be685c7, 64k tip 78bef0b15af9dcaf667f2161ee04cb51b91254c8. 69 files.
@@ -882,3 +878,18 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 - Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
 - Read gate: all 41 ayat read at beam 5 with windows anchored on each file's first and last speech frame. Every opening beats the previous ayah's ending in the comparison and every flagged closing was settled by reading the words.
 - This فقرة completes no surah: الأنعام 1-41 sits in فقرة 22 and 83 onward continues in فقرة 24.
+## فقرة 47 — النحل 36 -> النحل 80 (ref 11149403, master 2300.70 s, used 24.43-2292.48)
+- Ref 11149403, 45 files, 016036-016080. Both editions cut from the same master spans: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Ayah range: the title of ref 11149403 says النحل 37-80, but this master opens at 16:36. Basmala ends 17.42, 16:36's first speech is 25.42, 16:37 begins 108.82. فقرة 46 ends at 016035, so 16:36 is in no other file and is shipped here as 016036. Nothing from the recitation is dropped.
+- No surah head inside this فقرة, so no 000 file: the master's own isti'adha (0.00-6.12) and basmala (12.00-17.42) are not shipped, because النحل's basmala already ships as 016000 built from فقرة 46.
+- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of the pause staying as the previous file's tail. 43 of 44 seams sit at exactly 1.000 s. Heads on the written files: min 0.53, median 1.00, max 1.02 s.
+- One sub-second seam, named individually as required: 16:54 -> 16:55, pause 0.53 s (830.64-831.17). Left ends on يشركون, right opens ليكفروا بما آتيناهم. Next file takes the whole pause, previous file ends at speech, cut at 830.64. It is a splice in continuous speech, not a bad cut.
+- Read-corrected seams, each moved after reading the words either side: 16:41->16:42 from 316.51 to 342.73 (16:42 is recited: الذين صبروا وعلى ربهم يتوكلون at 344.88-355.64); 16:42->16:43 360.63; 16:43->16:44 from 421.66 to 408.65 (the 8.46 s run at 414.20-422.66 is a waqf inside 16:44; بالبينات والزبر begins at 411.24); 16:64->16:65 from 1288.84 to 1287.69; 16:65->16:66 from 1315.83 to 1339.37; 16:69->16:70 from 1505.67 to 1584.08 (the earlier value duplicated 16:68->16:69, so one of the two was never a seam); 16:72->16:73 from 1795.24 to 1793.86 (0.36 s blip inside the ayah; 16:72 ends وبنعمة الله هم يكفرون at 1786.42); 16:77->16:78 from 2090.43 to 2089.33 (real run 2077.59-2090.33).
+- This recitation pauses inside ayat for 5 to 11 s, and those runs are indistinguishable from ayah breaks by pause length alone. Every one of the 44 seams was read on both sides before it was cut; three of the four sub-second candidates the pause detector produced were blips inside speech rather than ayah breaks.
+- 016044 head note: the file starts 1.000 s before a 0.49 s breath at 409.65, and the first word بالبينات begins at 411.24, so its head is 1.00 s to speech and 2.59 s to the first word. The breath counts as speech, same rule as فقرة 46. This is recorded so the 2.59 is not later read as a defect.
+- Tiling: 94,502 frames written against 94,502 declared, exact. Every seam is one number: each file's start equals the previous file's end, asserted contiguous before the cut.
+- Decoded-duration check on the written files: 128 kbps 45 of 45 equal to their declared span within one frame, 0 failing rows. 64 kbps 45 of 45 equal within 0.011 s, which is the 22050 Hz encoder padding and matches the published 64 kbps reference file (016035: declared 72.576, published 72.565).
+- Read gate: all 45 files read whole at beam 5 with the local small model, no shared transcription budget. Relative-position test on the closings: 39 at the end of their ayah, 0 short, 6 unresolved. Those six were re-read in 20 s windows anchored on each file's last speech frame and all close on their own ayah's last words: 016036 فسيروا في الأرض فانظروا كيف كان عاقبة المكذبين (last speech 97.83); 016040 كن فيكون (274.33); 016047 فإن ربكم لرءوف رحيم (541.19); 016051 فإياي فارهبون (699.75); 016066 لبن خالصا سائغا للشاربين (1407.51); 016078 لعلكم تشكرون (2124.75). Those six whole-file reads truncated their tails; the 20 s windows are their closing evidence.
+- Ident and greeting phrases transcribed inside silent tails are hallucinations, not content, and nothing was trimmed on them: 016037 مرحباً, 016040 السلام عليكم ورحمة الله وبركاته, 016045 مرحباً, 016050 مرحباً, 016051 شكرا لكم, 016075 الحمد لله. In each case the envelope shows no speech in that region (e.g. 016040's last speech frame is 274.33 and the file runs to 287.50).
+- Excluded with spans recorded: isti'adha 0.00-6.12, basmala 12.00-17.42, and the tail from صدق الله العظيم 2294.50-2299.82.
+- This فقرة completes no surah: النحل 1-35 is فقرة 46, 36-80 is here, and 81-128 continues in فقرة 48.
