@@ -268,3 +268,42 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 - Tiling: files were cut from one decoded PCM of the master on sample boundaries, so next start equals previous end to the sample, no gap and no overlap.
 - Read gate: all 35 heads and tails read at beam 5 on speech-anchored windows. The tail read caught 024034 clipping للمتقين (the word runs 2088.34-2093.04; the span had ended at 2090.000), fixed by extending the span to 2093.060 before the push.
 - Pushed: 128 kbps commit edb1d5735359ddfc2bde4555ee1f3c10f8cb573a, 64 kbps commit 28b0ffccb4e9589221c629b7b3caeb8197e82254.
+
+## 028 Al-Qasas 43-88 — فقرة 69 (2026-12-10)
+Master parts_abd/abd69.mp3, 2364.504 s, mp3 128 kbps 48 kHz. 46 files 028043-028088, flat at the
+repo root, no 000 prelude (the فقرة starts mid-surah). Cut on the 1152-sample grid: a cut is a byte
+range, ends are derived from the next file's start, so the seam walk is exact by construction.
+
+| edition | tip | parent | paths |
+|---|---|---|---|
+| 128k | cfaafb86 | 4010648f (769) | 815 |
+| 64k | 81947c57 | 20d0d2cd (769) | 815 |
+
+Placement: boundary = (end of the chosen silence run) - 1.000 s, so every file opens with 1.000 s of
+silence and the rest of the pause stays as the previous file's tail. Defining pause = the longest
+run inside the bracket between the left ayah's last word and the right ayah's first; where the ASR
+bracket collapses, the run ending within 2 s of the alignment boundary. 17 seams by the bracket, 28
+by that fallback. Pause lengths min 2.30 s, median 11.36 s, max 17.06 s. Sub-second seams: 0.
+
+Instrument fact: the cutter carries a fixed encoder/decoder delay of +0.04 s. Measured heads on the
+written files came out at a median of 1.040 (26 of 46 at exactly 1.04) on the first pass. Every
+boundary was then shifted by (measured - 1.000) and the files re-cut. Heads now min 0.980, median
+1.000, max 1.020, i.e. flat within one frame (0.024 s). The correction is applied as a measured
+constant, never by eye.
+
+Defects found by the whole-file read gate and fixed (46 of 46 files read, head 12 s from the file's
+first above-threshold frame and tail 14 s ending at its last, beam 5, per file):
+- 028046: head measured 4.14 s. The chosen run was a blip 3.1 s before the ayah's real onset (master
+  onset 182.760). Start 178.620 -> 181.760.
+- 028048: 028047 ended on "رسولا", a mid-ayah phrase the reciter repeated, and 028048 opened on
+  47's words. True boundary after "ونكون من المؤمنين", pause 318.46-322.48. Start 291.300 ->
+  321.480. 47 now ends on its own last words and 48 opens on "فلما جاءهم الحق من عندنا".
+
+Tiling: 45 seams, every next start equals the previous end, largest gap 0.000 s. Frame total 97369 =
+2336.856 s against the span 2336.860 s, delta 0.004 s (one sixth of a frame).
+
+Edges: first file starts 21.840 with a 1.00 head; its first word ولقد begins 22.840; the prelude
+(استعاذة 0.00-3.40, بسملة 9.98-13.5) is not the binding constraint. Last file ends 2358.700, after
+the final word ترجعون ends at 2357.10 and before صدق الله begins at 2358.70, so no mid-word end.
+
+Scope: القصص 43-88 only. 1-42 is فقرة 68 in another lane, so this فقرة does not complete the surah.
