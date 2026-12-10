@@ -4919,3 +4919,51 @@ Last voiced frame of 47:19 (والله يعلم متقلبكم ومثواكم) a
 ### Wide seam reads
 
 20 wasl seams were read at roughly 8 s either side before the cut. All 20 open inside a silence run at 1.000 s before the next speech, delta 0.0 on all 20. Two needed a second read: 047009 (the read's ما لهم ذلك at 1861 belongs to 47:8's tail; 47:9 opens بأنهم at 1869.19 against a start of 1867.07) and 047017 (above).
+## فقرة 59 — الحج 56 حتى المؤمنون 35 (ref 11149320, master 2252.245 s)
+
+Pushed 2026-12-10. Marker: `فقرة 59 — الحج 56 حتى المؤمنون 35`.
+
+### Files
+
+Count: 59 = 57 ayah files + 023000. 023000 is mine: this فقرة contains 23:1, the first ayah of المؤمنون, so the surah's basmala belongs here and no other فقرة may write 023000.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+88.8 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8; 376 envelope segments, 92 pauses). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة and بسملة in the opening, both before 21.720 (22:56 is a mid-surah head, so no 000 file at the head and the opening basmala is excluded)
+- صدق الله العظيم 2242.280-2252.245 (end of المؤمنون, not the end of الناس, so excluded)
+
+### Seams
+
+58 boundaries: 57 ayah boundaries plus the 023000 basmala insertion, which splits one boundary into two.
+Boundary rule: every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, taken only from a silence-to-speech transition on a single decode of the master.
+Seam values, in file order, s:
+
+66.29, 98.93, 154.37, 191.11, 241.22, 284.64, 330.00, 381.53, 423.60, 492.89, 538.44, 587.83, 611.30, 643.25, 697.10, 740.64, 823.49, 898.97, 925.92, 959.09, 985.44, 1021.92, 1138.25, 1147.73, 1157.81, 1172.04, 1185.98, 1200.58, 1218.02, 1249.78, 1273.68, 1296.58, 1311.55, 1327.99, 1350.55, 1372.58, 1397.06, 1459.39, 1475.16, 1496.88, 1529.02, 1565.64, 1608.86, 1642.68, 1683.96, 1704.60, 1753.13, 1837.92, 1859.71, 1878.67, 2007.24, 2041.42, 2066.81, 2085.67, 2104.99, 2137.75, 2201.40, 2221.82
+
+Strictly increasing. Minimum file 9.48 s (023000, the basmala), maximum 128.57 s.
+
+### Tail
+
+The last file 023035 ends at 2241.260, the midpoint of the silence between the ayah's last voiced frame (2240.240) and the صدق الله onset (2242.280). The gap is 2.04 s, over 0.10 s, so the midpoint rule applies and the formula stays out of the file.
+
+### Gates on the written files
+
+- Duration against boundary delta: 59 of 59 exact on the 24 ms grid.
+- Head silence measured on every written file at -45 dBFS (0.005623), first file included: min 0.99, median 1.02, max 1.24 s. Heads under 0.95 were re-cut to first frame above -45 dB minus 1.000, each pulling its predecessor's end, and the whole set was rebuilt and re-measured.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 59 files read whole on the 128k edition, one continuous read each.
+- Transcript gaps over 18 s: seven (480.0-508.5, 600.0-643.4, 1013.1-1033.9, 1057.5-1076.3, 1079.7-1102.3, 1210.9-1232.9, 1455.4-1476.7). All seven were checked against the envelope and all seven contain speech the recogniser dropped (35.3 to 72.5 percent voiced). Every seam inside those stretches was resolved from the envelope and confirmed by the whole-file reads; two whole ayat had been dropped by the recogniser and are described below.
+- Repeat check: no file read at or near twice its canon word count. No loops.
+
+### Defects found by read, and fixed before the push
+
+Three boundaries were wrong and all three were fixed from a single decode of the master before the push.
+
+- 022070 had no boundary at all: the alignment returned no estimate for 22:70 and the map gave it zero length, the same start as 022069. The recogniser had dropped the whole of 22:69 (the 43.5 s gap 600.0-643.4). The envelope shows 22:69 voiced 612.300-632.320 and 22:70 starting at 644.240 after a 11.9 s silence, so 022069 stays at 611.300 and 022070 starts at 643.248.
+- 023016 had no boundary for the same reason: 23:15 was dropped whole (the 21.3 s gap 1455.4-1476.7). The envelope shows 23:15 voiced 1460.390-1471.800 and 23:16 starting at 1476.150, so 023015 stays at 1459.390 and 023016 starts at 1475.160.
+- 022065|022066 was placed at 518.808, which carried the whole head of 22:66 (وهو الذي أحياكم ثم يميتكم ثم يحييكم) into 022065: the read of 022066 opened on إن الإنسان لكفور, its own last three words. The envelope shows 22:66 beginning at 493.880 after the رحيم that ends 22:65, so the seam is 492.888. 022065 now ends on رحيم and 022066 opens on وهو الذي أحياكم and closes on إن الإنسان لكفور. Both files were re-cut in both editions and re-read.
