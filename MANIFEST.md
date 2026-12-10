@@ -4097,3 +4097,79 @@ Every other file was checked the same way on the single decode: the last voiced 
 - المدى أُعيد بناؤه لا نسخاً من سجل قطع. الأدلة: الالتزام `6d6bc54449217ae6c6d47d8a4f27d2dd5598c63e` دفع هذه المنطقة، والسلسلة بين الفقرات متصلة (الفقرة 13 تنتهي حيث تبدأ 14، والفقرة 15 تبدأ حيث تنتهي)، والبند 14 من سلسلة المصدر (audioRef 11149327) وهو الترتيب نفسه الذي يطابق 42 مرجعاً مكتوباً في هذا البيان.
 - المرجع: 11149327 من سلسلة المصدر؛ لم يكن مكتوباً في هذا البيان قبل هذا القسم.
 - لا سجل قياس لهذه الفقرة: لم تُقطع عبر هذه اللوحة، فلا مدد ولا إطارات ولا بوابة قراءة مسجّلة، ولا يُدّعى لها شيء منها.
+
+## فقرة 41 — يوسف 12:22-67 (ref 11149347, master 2355.216 s, used 20.507-2349.179)
+
+Files: 46 in each edition, flat at the repo root: `012022.mp3` through `012067.mp3`.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly. No seam in this فقرة came in short: the shortest pause before an ayah's first speech is 3.90 s, so every file carries the full 1.000 s lead.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) |
+|---|---|---|---|---|
+| 012022.mp3 | 12:22 | 20.507 | 56.099 | 35.592 |
+| 012023.mp3 | 12:23 | 56.099 | 129.107 | 73.008 |
+| 012024.mp3 | 12:24 | 129.107 | 191.099 | 61.992 |
+| 012025.mp3 | 12:25 | 191.099 | 262.859 | 71.760 |
+| 012026.mp3 | 12:26 | 262.859 | 298.379 | 35.520 |
+| 012027.mp3 | 12:27 | 298.379 | 323.435 | 25.056 |
+| 012028.mp3 | 12:28 | 323.435 | 357.827 | 34.392 |
+| 012029.mp3 | 12:29 | 357.827 | 392.579 | 34.752 |
+| 012030.mp3 | 12:30 | 392.579 | 442.571 | 49.992 |
+| 012031.mp3 | 12:31 | 442.571 | 546.611 | 104.040 |
+| 012032.mp3 | 12:32 | 546.611 | 603.131 | 56.520 |
+| 012033.mp3 | 12:33 | 603.131 | 656.171 | 53.040 |
+| 012034.mp3 | 12:34 | 656.171 | 688.955 | 32.784 |
+| 012035.mp3 | 12:35 | 688.955 | 718.235 | 29.280 |
+| 012036.mp3 | 12:36 | 718.235 | 796.715 | 78.480 |
+| 012037.mp3 | 12:37 | 796.715 | 877.931 | 81.216 |
+| 012038.mp3 | 12:38 | 877.931 | 958.067 | 80.136 |
+| 012039.mp3 | 12:39 | 958.067 | 986.963 | 28.896 |
+| 012040.mp3 | 12:40 | 986.963 | 1113.155 | 126.192 |
+| 012041.mp3 | 12:41 | 1113.155 | 1164.491 | 51.336 |
+| 012042.mp3 | 12:42 | 1164.491 | 1205.771 | 41.280 |
+| 012043.mp3 | 12:43 | 1205.771 | 1274.579 | 68.808 |
+| 012044.mp3 | 12:44 | 1274.579 | 1303.067 | 28.488 |
+| 012045.mp3 | 12:45 | 1303.067 | 1331.915 | 28.848 |
+| 012046.mp3 | 12:46 | 1331.915 | 1398.995 | 67.080 |
+| 012047.mp3 | 12:47 | 1398.995 | 1433.507 | 34.512 |
+| 012048.mp3 | 12:48 | 1433.507 | 1471.763 | 38.256 |
+| 012049.mp3 | 12:49 | 1471.763 | 1501.211 | 29.448 |
+| 012050.mp3 | 12:50 | 1501.211 | 1562.243 | 61.032 |
+| 012051.mp3 | 12:51 | 1562.243 | 1633.643 | 71.400 |
+| 012052.mp3 | 12:52 | 1633.643 | 1676.627 | 42.984 |
+| 012053.mp3 | 12:53 | 1676.627 | 1715.027 | 38.400 |
+| 012054.mp3 | 12:54 | 1715.027 | 1759.355 | 44.328 |
+| 012055.mp3 | 12:55 | 1759.355 | 1781.267 | 21.912 |
+| 012056.mp3 | 12:56 | 1781.267 | 1831.499 | 50.232 |
+| 012057.mp3 | 12:57 | 1831.499 | 1854.779 | 23.280 |
+| 012058.mp3 | 12:58 | 1854.779 | 1882.115 | 27.336 |
+| 012059.mp3 | 12:59 | 1882.115 | 1928.627 | 46.512 |
+| 012060.mp3 | 12:60 | 1928.627 | 1952.291 | 23.664 |
+| 012061.mp3 | 12:61 | 1952.291 | 1970.771 | 18.480 |
+| 012062.mp3 | 12:62 | 1970.771 | 2020.691 | 49.920 |
+| 012063.mp3 | 12:63 | 2020.691 | 2086.163 | 65.472 |
+| 012064.mp3 | 12:64 | 2086.163 | 2133.491 | 47.328 |
+| 012065.mp3 | 12:65 | 2133.491 | 2215.499 | 82.008 |
+| 012066.mp3 | 12:66 | 2215.499 | 2276.891 | 61.392 |
+| 012067.mp3 | 12:67 | 2276.891 | 2349.179 | 72.288 |
+
+### Excluded spans
+- prelude 0-20.507 s: this master opens with an استعاذة at 0.36-5.08 s and a فقرة-head بسملة at 9.62-14.86 s. Both are dropped with the prelude. This فقرة begins at 12:22, so no بسملة file is created.
+- صدق الله العظيم from 2350.36 s (first block at -45 dB) to the end of the master, dropped from every file.
+
+### How these boundaries were placed
+By words, from one full decode of the master (`work/f41.wav`, `work/env41.json`, 117760 blocks at 20 ms). A clean onset is a silence-to-speech transition with at least 0.30 s of silence immediately before it and three consecutive blocks above -45 dB; the first 6 s after each of the 121 clean onsets was read at +8 dB gain, with 11-12 s wide re-reads wherever an opening repeats. Each ayah took the first clean onset whose following words are that ayah's opening, strictly increasing, with room left for the rest.
+
+Count check: 121 clean onsets, 46 used as file starts, 2 formulas (the head بسملة at 9.48 and صدق الله at 2350.36), 74 leftover onsets, every one of them inside an ayah as an internal pause. Nothing unassigned, nothing sitting between two ayat.
+
+Repeated openings had to be separated by their continuations: 12:39 and 12:41 both open "يا صاحبي السجن" (12:39 continues "أأرباب متفرقون", 12:41 "أما أحدكما"), 12:43 and 12:50 both open "وقال الملك", 12:44 and 12:47 both "قالوا/قال سبع", 12:46 opens "يوسف أيها الصديق" like 12:49's report, and 12:48 and 12:49 both open "ثم يأتي من بعد ذلك". Each was settled by a wide read of its ending.
+
+Three mapped onsets whose 6 s read came back empty or too garbled to label were re-read wide and confirmed: 12:25 at 192.10 ("واستبقا الباب وقدت قميصه من دبر"), 12:36 at 719.24 ("ودخل معه السجن فتيان قال أحدهما") and 12:37 at 797.72 ("قال لا يأتيكما طعام ترزقانه"). All 46 mapped onsets were then checked against the canon opening of the ayah assigned to them, and the sequence is strictly increasing with no ayah skipped.
+
+### Measured
+- Heads on the 128 kbps edition, -45 dB over 20 ms blocks sustained across three consecutive blocks: min 1.000 s, median 1.030 s, max 1.080 s; no file under 0.95 s. On the 64 kbps re-encode at -40 dB: min 1.040 s, median 1.060 s, max 1.120 s.
+- Tail of `012067.mp3`: 12:67's last voiced block ends at 2348.00 and صدق الله's first block is at 2350.36, so the midpoint is 2349.18 and the file ends at the 24 ms frame point nearest it, 2349.179. The two distances are 1.179 s and 1.181 s. Cut-point level -62.7 dB (last four blocks -65.7, -63.5, -65.7, -62.7).
+- 64 kbps durations equal the 128 kbps durations within 0.026 s on every file; profiles 48000/2/128000 and 22050/1/64000.
+- Sum of durations 2328.672 s equals the span 20.507-2349.179 s; no doubled and no gapped seam.
