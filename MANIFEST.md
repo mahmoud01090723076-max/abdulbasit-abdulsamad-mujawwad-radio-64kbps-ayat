@@ -2873,3 +2873,7 @@ The evidence column is what was heard in the window after each pause, as the rea
 - Read gate: carried on the 128 kbps edition only, all 79 files at head and tail (faster-whisper small, beam 5, tails anchored on each file's last frame above -51.2 dB, 12 s window with the ayah's own text as prompt on the retry). Every file opens and closes on its own ayah. Seven windows came back empty or as filler on the first pass and all seven resolved on the retry; none was taken as a verdict and nothing was re-cut on a read.
 - Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
 - Pushed: 128 kbps 928a0c17613009572dc8c51d44109e8abe851f09, 64 kbps 49edee5ef49d25be31816c52b329ba6539e5ccb8.
+
+### Note (06:47) — فقرة 42 tail numbers recorded
+
+The tail of فقرة 42 was set before this rule existed, so its numbers were never written down. Read from the master's last 30 s now: the last ayah 13:3 ends on its own last voiced frame at 2243.568; صدق الله جل العظيم runs 2244.240-2254.656 and is excluded. 013003 ends at 2243.885, the midpoint of the 0.672 s silence between the two, and its tail read is the ayah's own last word, so no part of the formula is inside any file. Nothing was re-cut.
