@@ -1699,3 +1699,13 @@ One number per seam, 118 seams, same definition as the 92 column: seam position 
 | 116 | 054052 | 054053 | 2114.376 |
 | 117 | 054053 | 054054 | 2128.368 |
 | 118 | 054054 | 054055 | 2142.960 |
+
+## فقرة 25 — تصحيح: حذف صدق الله العظيم من آخر ملف (الأنعام 154)
+- The block above says the closing formula at the tail of 6:154 was kept. It is wrong, and this block supersedes that sentence. صدق الله العظيم comes out everywhere except سورة الناس, and it has been removed here.
+- What the tail holds: the formula's speech runs 2147.91-2152.39 (4.48 s), then silence to the end of the master at 2153.031. Its form is not settled: the widest read gives four words (صدق، الله، العلي، العظيم) which points at the long form صدق الله العلي العظيم, while whisper never renders the last word as العظيم in this فقرة. The shape and family are certain, the last word is not, and both forms are removed.
+- How the instrument was checked: the same formula was read where it is already known and excluded, at 2346.0 in فقرة 24, and came back cleanly as صدق الله العظيم. That establishes the garbling is the reader, not the audio.
+- Placement: 6:154 now ends at 2146.704, the midpoint of the silence between the ayah's last voiced frame (2145.48) and the formula's onset (2147.91). That is a deliberate mid-silence end, not a snap to the last frame, and it leaves 1.224 s of trailing silence so the file does not stop on a consonant. A reader who measures 2146.704 should know it was chosen.
+- Removed span as the bytes produce it: 2146.704 to 2153.031, 6.327 s. File duration 39.048 s in both editions, against 45.384 s before.
+- Re-pushed as a replace, non-forced: 128 kbps 842a212c717b0310675acb53d6d1440f8a875196, 64 kbps 7e21dc65095002fef0832501716648c0529b181f. Modified: 006154.mp3 only. Byte-identical and untouched in both repos, 154 files each: 006000.mp3, 006001.mp3 through 006153.mp3. Verified at the commit sha, not at main.
+- The 64 kbps file of 6:154 probes as mp3 22050 Hz mono 64000 bps after the re-cut.
+- For the next person: the read gate flagged this tail as tail_bad and the flag was read as a window artifact instead of a question about which words were there. A tail flag on the last file of a فقرة is the formula until the words say otherwise.
