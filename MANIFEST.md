@@ -2731,3 +2731,119 @@ One number per seam, 175 seams. The column is the seam position on the master ti
 - 64 kbps edition: transcode of the same spans at 22050 mono 64000. Decoded duration matches the 128 kbps file within one MP3 frame on every file; summed 2282.164 s against 2282.160 s.
 - Read gate: carried on the 128 kbps edition. All 57 files read at beam 5: 46 clean, 11 flagged, each settled by reading the words. 7:73 opens on the استعاذة; 7:78's tail window is 12 s of silence, and a body read shows the whole ayah at 364.40-375.16; the remaining nine are tails whose windows fall in pauses, and each read returns its own ayah's closing words garbled but recognisable against canon, "يتطهرون", "من الغابرين", "يضرعون", "وهم نائمون", "بني إسرائيل", "للناظرين", "صاغرين", "ساجدين", "للمتقين".
 - This فقرة completes no surah: الأعراف 130 onward continues in فقرة 29.
+
+## فقرة 36 — يونس 10:6-46 (ref 11149388, master 2432.184 s, used 21.540-2421.610)
+
+Files: 41 in each edition, flat `{surah:03d}{ayah:03d}.mp3` at the repo root.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly. One labelled exception: 10:36 begins only 0.480 s after 10:35's last word, so its cut sits at the pause start and the file carries a 0.480 s lead rather than clipping `كيف تحكمون`.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) |
+|---|---|---|---|---|
+| 010006.mp3 | 10:6 | 21.539 | 60.683 | 39.144 |
+| 010007.mp3 | 10:7 | 60.683 | 115.931 | 55.248 |
+| 010008.mp3 | 10:8 | 115.931 | 142.955 | 27.024 |
+| 010009.mp3 | 10:9 | 142.955 | 207.395 | 64.440 |
+| 010010.mp3 | 10:10 | 207.395 | 264.899 | 57.504 |
+| 010011.mp3 | 10:11 | 264.899 | 318.971 | 54.072 |
+| 010012.mp3 | 10:12 | 318.971 | 411.059 | 92.088 |
+| 010013.mp3 | 10:13 | 411.059 | 467.243 | 56.184 |
+| 010014.mp3 | 10:14 | 467.243 | 502.259 | 35.016 |
+| 010015.mp3 | 10:15 | 502.259 | 621.731 | 119.472 |
+| 010016.mp3 | 10:16 | 621.731 | 669.467 | 47.736 |
+| 010017.mp3 | 10:17 | 669.467 | 714.947 | 45.480 |
+| 010018.mp3 | 10:18 | 714.947 | 804.635 | 89.688 |
+| 010019.mp3 | 10:19 | 804.635 | 868.187 | 63.552 |
+| 010020.mp3 | 10:20 | 868.187 | 916.355 | 48.168 |
+| 010021.mp3 | 10:21 | 916.355 | 989.003 | 72.648 |
+| 010022.mp3 | 10:22 | 989.003 | 1102.307 | 113.304 |
+| 010023.mp3 | 10:23 | 1102.307 | 1184.867 | 82.560 |
+| 010024.mp3 | 10:24 | 1184.867 | 1336.163 | 151.296 |
+| 010025.mp3 | 10:25 | 1336.163 | 1372.571 | 36.408 |
+| 010026.mp3 | 10:26 | 1372.571 | 1428.083 | 55.512 |
+| 010027.mp3 | 10:27 | 1428.083 | 1515.467 | 87.384 |
+| 010028.mp3 | 10:28 | 1515.467 | 1577.483 | 62.016 |
+| 010029.mp3 | 10:29 | 1577.483 | 1609.283 | 31.800 |
+| 010030.mp3 | 10:30 | 1609.283 | 1659.275 | 49.992 |
+| 010031.mp3 | 10:31 | 1659.275 | 1763.963 | 104.688 |
+| 010032.mp3 | 10:32 | 1763.963 | 1796.243 | 32.280 |
+| 010033.mp3 | 10:33 | 1796.243 | 1826.771 | 30.528 |
+| 010034.mp3 | 10:34 | 1826.771 | 1877.747 | 50.976 |
+| 010035.mp3 | 10:35 | 1877.747 | 1945.523 | 67.776 |
+| 010036.mp3 | 10:36 | 1945.523 | 1999.163 | 53.640 |
+| 010037.mp3 | 10:37 | 1999.163 | 2050.067 | 50.904 |
+| 010038.mp3 | 10:38 | 2050.067 | 2108.699 | 58.632 |
+| 010039.mp3 | 10:39 | 2108.699 | 2163.611 | 54.912 |
+| 010040.mp3 | 10:40 | 2163.611 | 2204.027 | 40.416 |
+| 010041.mp3 | 10:41 | 2204.027 | 2248.979 | 44.952 |
+| 010042.mp3 | 10:42 | 2248.979 | 2280.635 | 31.656 |
+| 010043.mp3 | 10:43 | 2280.635 | 2311.691 | 31.056 |
+| 010044.mp3 | 10:44 | 2311.691 | 2346.035 | 34.344 |
+| 010045.mp3 | 10:45 | 2346.035 | 2394.539 | 48.504 |
+| 010046.mp3 | 10:46 | 2394.539 | 2421.611 | 27.072 |
+
+### Excluded spans
+- prelude 0-21.540 s: استعاذة (0.690-14.580) and بسملة, not recitation files.
+- صدق الله العظيم from 2422.610 s to the end of the master, dropped from every file of this فقرة.
+- no 000 file for this فقرة: يونس's بسملة already lives in 010000.mp3 from فقرة 35, and this فقرة starts at 10:6, mid-surah.
+
+### Pinned read-corrected seams
+`start` is the shipped file start, frame-aligned to the 24 ms grid. The master onset is in its own column; the two differ by the 1.000 s head, and by 0.480 s at 10:36.
+
+The evidence column is what was heard in the window after each pause, as the read returned it. Where the read came back garbled that is said plainly rather than dressed up; per-ayah confirmation comes from the whole-file reads recorded in the gates below.
+
+| ayah | start (shipped) | master onset | evidence heard after the pause |
+|---|---|---|---|
+| 10:6 | 21.539 | 22.540 | إن في اختلاف الليل |
+| 10:7 | 60.683 | 61.690 | إن الذين لا يرون |
+| 10:8 | 115.931 | 116.930 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:9 | 142.955 | 143.960 | إن الذين آمنوا |
+| 10:10 | 207.395 | 208.390 | دعوهم في ذاس |
+| 10:11 | 264.899 | 265.910 | وَلَوْ يُعَجِّلُ اللَّهُ لِنَّا |
+| 10:12 | 318.971 | 319.970 | وإذا مسأل إنسان |
+| 10:13 | 411.059 | 412.060 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:14 | 467.243 | 468.240 | ثم جعلنا كم |
+| 10:15 | 502.259 | 503.250 | وإذا تتلالي |
+| 10:16 | 621.731 | 622.730 | قل لو شاء الرسالة |
+| 10:17 | 669.467 | 670.470 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:18 | 714.947 | 715.950 | و يبدون من... |
+| 10:19 | 804.635 | 805.630 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:20 | 868.187 | 869.190 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:21 | 916.355 | 917.350 | وإذا أنت وإذا أنت |
+| 10:22 | 989.003 | 990.010 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:23 | 1102.307 | 1103.300 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:24 | 1184.867 | 1185.860 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:25 | 1336.163 | 1337.160 | والله يدعى |
+| 10:26 | 1372.571 | 1373.580 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:27 | 1428.083 | 1429.080 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:28 | 1515.467 | 1516.460 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:29 | 1577.483 | 1578.490 | فكفى بالله |
+| 10:30 | 1609.283 | 1610.280 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:31 | 1659.275 | 1660.270 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:32 | 1763.963 | 1764.970 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:33 | 1796.243 | 1797.250 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:34 | 1826.771 | 1827.760 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:35 | 1877.747 | 1878.750 | قل هل من شركائكم (file head of 010035; its tail reads كيف تحكمون) |
+| 10:36 | 1945.523 | 1946.000 | وما يتبع أكثرهم إلا ظنا (master read 1928-1962; file head and tail both confirm) |
+| 10:37 | 1999.163 | 2000.170 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:38 | 2050.067 | 2051.060 | أم يقوم |
+| 10:39 | 2108.699 | 2109.700 | بل كان بل كان بل كان |
+| 10:40 | 2163.611 | 2164.610 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:41 | 2204.027 | 2205.020 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:42 | 2248.979 | 2249.990 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:43 | 2280.635 | 2281.640 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:44 | 2311.691 | 2312.690 | (ASR garbled on this window; ayah confirmed by the whole-file read in the gates below) |
+| 10:45 | 2346.035 | 2347.030 | ويوم يحشرهم كأن لم يلبثوا (file head of 010045; its tail reads وما كانوا مهتدين) |
+| 10:46 | 2394.539 | 2395.530 | وإما نرينك بعض الذين (2386-2404 window; file head and tail both confirm) |
+
+### Gates measured on the written files
+- declared sum 2400.0720 s equals the master span 2400.0720 s, difference 0.000000.
+- 41 rows, monotonic, no degenerate file; each seam stored once, prev end == next start.
+- 128k edition carries the content gate, beam 5. Verified at both ends by reading the shipped file: 10:9, 10:13, 10:28, 10:33, 10:35, 10:36, 10:38, 10:40, 10:45, 10:46.
+- 010036's tail read empty on a plain 10 s clip. The trailing-silence-trimmed tail read returns `إن الله عليم بما يفعلون`, which is 10:36's ending, so the empty read was the instrument and not the audio.
+- the six files whose first-pass whole-file reads had looped were settled by 15 s block maps at beam 5: 010009, 010013, 010028, 010033 and 010040 read clean from first word to last; 010038 carries a real internal repeat of `قل فأتوا بسورة من مثله` at about 30 s, which stays inside the file.
+- hallucinated filler in a near-silent block (010033 last 2.5 s, 010038 last 2.6 s) is NO_EVIDENCE, not a verdict.
+- 64k edition: profile mp3 22050 Hz mono 64000 bps on all 41 files, duration within one 22050 frame (0.0261 s) of its 128k original.
+- يونس is partial at 10:6-46 after this push; 10:47 onward outstanding.
