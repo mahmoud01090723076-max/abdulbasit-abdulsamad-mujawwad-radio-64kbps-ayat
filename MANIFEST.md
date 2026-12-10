@@ -1709,3 +1709,31 @@ One number per seam, 118 seams, same definition as the 92 column: seam position 
 - Re-pushed as a replace, non-forced: 128 kbps 842a212c717b0310675acb53d6d1440f8a875196, 64 kbps 7e21dc65095002fef0832501716648c0529b181f. Modified: 006154.mp3 only. Byte-identical and untouched in both repos, 154 files each: 006000.mp3, 006001.mp3 through 006153.mp3. Verified at the commit sha, not at main.
 - The 64 kbps file of 6:154 probes as mp3 22050 Hz mono 64000 bps after the re-cut.
 - For the next person: the read gate flagged this tail as tail_bad and the flag was read as a window artifact instead of a question about which words were there. A tail flag on the last file of a فقرة is the formula until the words say otherwise.
+
+## فقرة 100 — القلم 34 -> القلم 34 - نوح 28 (master 2414.88 s، المستخدم 9.10-2409.80)
+
+### المدى
+- القلم 34-52، الحاقة 1-52، المعارج 1-44، نوح 1-28 = 143 آية، ومعه ثلاثة ملفات 000: 069000، 070000، 071000.
+- المستبعد المسجّل: استعاذة 0.00-9.10 (لا تدخل أي ملف)، وصدق الله العظيم 2409.80-2414.88 (خارج كل الملفات).
+- 68:52 ينتهي عند 2409.80.
+
+### المقاطع المثبتة — 3
+| الملف | بداية الملف (ث) | الدليل |
+| --- | --- | --- |
+| 70:1 | 1211.56 | surah head. Basmala 1202.16-1208.89; envelope onset 1212.56; word «سأل» at 1216.14. The alignment map had 1202.57, which is the basmala's own onset: the DP ate the basmala. Overridden after a wide-window read. |
+| 68:43 | 181.92 | GATE FINDING: map cut 196.80 sat on a 6.26 s pause INSIDE 68:43, between «ذلة» and «وقد كانوا». Word read: 68:43 «خاشعة أبصارهم ترهقهم ذلة» starts 184.52, envelope onset 182.92. Cut moved to 181.92; 068042/068043 re-cut and re-read. |
+| 69:1 | 434.56 | GATE FINDING: map cut 440.23 put 69:1 inside the 069000 file and left 069001 a 2.93 s stub. 69:1 is one word, «الحاقة», at 438.84; its speech block starts 435.56 (envelope). Cut moved to 434.56; 069000 now carries the basmala only. |
+
+### القراءة والحكم
+- القراءة جرت على نسخة 128k، وهي التي تحمل الحكم لكل النسختين: كل ملف قُرئ كاملاً، والفتحة والخاتمة كلتاهما مطلوبتان.
+- 146 ملفاً: ثلاثة عيوب حقيقية في القطع صُحّحت وأُعيد قطعها وقراءتها:
+  - 68:43 كان على 196.80 داخل الآية (الخاتمة تقرأ منتصف الآية)؛ نُقل إلى 181.92.
+  - 70:1 كان على 1202.57 وهو مطلع البسملة لا مطلع الآية؛ نُقل إلى 1211.56، وبقي ملف 070000 للبسملة وحدها.
+  - 69:1 كان على 440.23 فأدخل «الحاقة» داخل ملف 069000 وترك 069001 هيكلاً فارغاً؛ نُقل إلى 434.56 فصار 069000 للبسملة وحدها.
+- 069002 و069003 حُسما بالبيّنة البنيوية (وقفة 3.66 ث قبل مطلع الآية و3.76 ث بعد نهايتها، والقطع في الصمت من الجهتين) لأن قراءة النافذة الواسعة دمجت الكلمات؛ مسجّلان كذلك.
+- الأدوات: faster-whisper (small) محلياً على نوافذ قصيرة، مع بيّنة الإطار الصوتي (envelope) لكل قطع.
+
+### القياس
+- مدة كل ملف = فرق حدوده، بفارق أقل من إطار واحد (0.0261 ث)، 146/146 في النسختين، مقيسة على العينات المفكوكة.
+- 128k: mp3 48 kHz stereo 128 kbps. 64k: mp3 22050 Hz mono 64 kbps، تحويل حقيقي من نفس المقطع.
+- الفقرة 100 تُكمل القلم وتُكمل الحاقة والمعارج وتُكمل نوح.
