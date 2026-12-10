@@ -2372,3 +2372,17 @@ and covers these because they decode to the same spans.
 صدق الله العظيم بعد المائدة 47 يبدأ 2444.540 ولا يُدرج.
 المقدمات على الملفات المكتوبة: 0.880-1.015، الوسيط 0.995. الإطارات: 101025 في كل نسخة ومطابقة لمدى المصدر بالضبط.
 نسخة 64k لهذه الفقرة بملف التعريف المعياري: mp3 22050 هرتز أحادي 64 كيلوبت (تم التحقق على الحقول الثلاثة).
+
+
+## فقرة 65 - الشعراء 69 - 175 (both editions)
+- Files: 107. 026069-026175 are الشعراء 69-175, one file per ayah.
+- Master: 2245.909 s (ref 11149306). Files span 7.270-2238.630, sum 2216.040 s. Excluded prelude 0.000-7.270 (استعاذة and the reciter's opening بسملة, since the فقرة opens mid-surah). Excluded tail 2238.630-2245.909 (صدق الله العظيم).
+- Boundaries: 1.000 s before each ayah's first sustained speech frame, the rest of the pause is the previous file's tail. One number per seam; previous end equals next start exactly at all 106 seams.
+- Seven ayat absent from the merged ASR transcript: 73, 76, 82, 108, 134, 156, 160. Each span was placed from the envelope's own speech runs and settled by a block read. 156 is the cautionary one: a single spurious token made it look present, while its own closing word and the previous ayah's last word were both missing from the transcript.
+- Seams read: 44 of 106 read on both sides and confirmed; 62 exempted by the edge test. The last four (85|86, 131|132, 134|135, 138|139) resolved after their first reads came back empty; verdicts in /tmp/f65_seams_verdicts.jsonl.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-53.42 dB); 0.998-1.060 s on every ayah file. Seams 145|146 and 164|165 moved 0.25 s earlier after those files measured 0.78 and 0.81 s of head, and both neighbours of each seam were re-cut.
+- Duration check: decoded mp3 duration equals the declared span within 0.002 s on all 107 files in both editions. No holes, no overlaps.
+- Profiles: 128 kbps is mp3 48000 Hz stereo 128000; 64 kbps is mp3 22050 Hz mono 64000, the repo standard.
+- Read gate: carried on the 128 kbps edition only, all 107 files at head and tail (faster-whisper small, beam 5, tails anchored on each file's last speech frame). Every file opens and closes on its own ayah. Twelve windows came back empty on the first pass and all twelve resolved on a re-read with a tighter anchor and the ayah's own text as prompt; none was taken as a verdict and nothing was re-cut on a read. The 64 kbps edition was verified by profile, by duration, and by being a real transcode of the same cut.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pushed: 128 kbps 7a528f06bee60359edd9549c02657aeecd4f43e3, 64 kbps d2a81c702f7949c940f3d49d37f6d59342bcc249.
