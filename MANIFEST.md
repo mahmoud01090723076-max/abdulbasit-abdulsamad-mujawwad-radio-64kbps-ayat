@@ -2243,3 +2243,50 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 
 **الفحص:** قراءة كاملة على 128k لجميع الملفات الاثنين والأربعين، ونوافذ ذيل لكل ملف فوق 22 ثانية،
 وedgecmp إشارة واحدة هي تعادل غير مقروء (002172، 0 ضد 0)، ومواضع poscmp المتبقية كلها تشويش أو قراءة قصيرة.
+
+## 033 Al-Ahzab 54-73 + 034 Saba 1-30 — فقرة 75 (2026-12-10)
+
+Files: 51. 033054-033073 (20), 034000 (the basmala of Saba), 034001-034030 (30).
+
+Frames: 89693 = 2152.632 s against a declared span of 2152.632 s (first shipped start 22.840,
+last shipped end 2175.580), delta 0.000. 50 seams, every next start equals the previous end
+exactly. Every shipped start and end is a frame boundary on the 1152-sample grid.
+
+Placement: 26 bracket, 20 fallback (run ending within 2 s of the alignment boundary), 2 placed
+from a read after refusal, 1 basmala-split, 1 first-file. 0 sub-second spans.
+
+Surah head (034), as numbers:
+- 033073's last voiced frame is 856.180. The pause before the basmala runs 856.2-861.3, so it
+  carries 4.2 s of it.
+- Basmala voiced 861.4-867.3 (5.9 s). The pause after it runs 867.4-872.3 (4.9 s).
+- 034000 ships 860.400-871.300 (10.90 s): the basmala and no other speech.
+- 034001 opens 871.300; الحمد first voiced 872.3, so the cut is 5.0 s after the basmala's last
+  voiced frame.
+
+Placed by read:
+- 33:59, aligner hint 288.18. Read 268-300: 33:58 closes "وإفكا مبينا" at 273.1, then "يا أيها
+  النبي قل لأزواجك وبناتك ونساء المؤمنين" opens at 282.96. Boundary 281.96.
+- 34:10, aligner hint 1289.38. Read 1276-1300: 34:9 closes "لكل عبد منيب" at 1275, then "ولقد
+  آتينا داود منا فضلا يا جبال أوبي معه" opens at 1287.26. Boundary 1286.26.
+
+Calibration: first pass heads min 0.400, median 1.040, max 1.100; every boundary shifted by
+(measured - 1.000) and re-cut, which moved 033059 by 0.6 s. Heads now min 0.980, median 1.000,
+max 1.020 (one frame = 0.024 s). 0 of 51 fail decoded duration == declared span.
+
+Gate: 51 of 51 read on the 128k edition, head 12 s from each file's first above-threshold frame
+and tail 14 s ending at its last, beam 5. Every file's two edges are read-confirmed against its
+own ayah: 034000 opens and closes on the basmala, 034001 opens "الحمد لله الذي" with the basmala
+stripped into 034000 and closes "وهو الحكيم الخبير", 034030 opens "قل لكم ميعاد يوم" and closes
+"لا تستأخرون عنه ساعة ولا تستقدمون". No file was left out. The 64k edition is a transcode of
+the same cut, so that read covers both; the 64k copies were checked by profile, by duration
+within one 22050 frame, and as real transcodes.
+
+Tail: 34:30's last voiced frame is 2175.580 and that is where the file ends. صدق الله العظيم is
+voiced 2179.5-2184.5 and is EXCLUDED, with the master ending 2185.248.
+
+Scope: Al-Ahzab is 54-73 here only (1-17 in فقرة 73, 18-53 in فقرة 74), so the surah is complete
+across three فقرات but not in this one alone. Saba is 1-30 here only (31-54 is فقرة 76).
+
+64 kbps edition: these 51 files carry the edition profile, mp3 22050 Hz mono 64000 bps, transcoded
+from the same 128k cut with boundaries untouched; the whole-file gate was taken on the 128k files
+and covers these because they decode to the same spans.
