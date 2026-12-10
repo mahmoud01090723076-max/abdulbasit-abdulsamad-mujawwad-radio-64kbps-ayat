@@ -1838,7 +1838,8 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - 64k edition: profile mp3 22050 Hz mono 64000 bps on all 36 files, duration within one 22050 frame (0.0261 s) of its 128k original, worst difference 0.0255 s.
 - content gate carried by the 128k edition, beam 5: the 18 files whose boundaries moved were re-read whole after the re-cut and each reads as its own ayah; the other 18 kept their verified content, only head silence and the tail pause moved, tail slack min 8.78 s so no closing is clipped.
 - 010000's tail is flagged by the file-global envelope because a soft run at 1894.3 s crosses its end; the local 10 ms envelope puts the basmala's last voiced frame at 1891.010 and the next speech at 1897.430, and both 010000 and 010001 read as their own content, so it is a threshold artifact.
-- repeats kept inside their ayah's file: 9:117 and 9:118 each carry a repeated clause, and 9:121 and 9:129 repeat inside.
+- repeats: 9:118, 9:121 and 9:129 each carry a clause the reciter said twice, and the block map shows BOTH occurrences in different blocks, so the repeat stays inside its own ayah's file.
+- 9:117 does NOT carry a repeat. Its whole-file read printed "الذين اتبعوه في ساعة العسرة" twice, but the 15 s block map shows it once (blk01), so that read LOOPED and is not evidence. The block map opens 009117 on "لقد تاب الله على النبي والمهاجرين" and closes it on "إنه بهم رءوف رحيم", both correct.
 - before this re-cut 18 of 36 files were wrong, every one from a boundary placed on a mid-ayah pause of 5-13 s; after it, 0 known wrong.
 - التوبة is complete at 9:129 after this push; يونس is partial at 10:1-5.
 ## فقرة 3 — البقرة 92 -> 134 (10 ديسمبر)
