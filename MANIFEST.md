@@ -2717,3 +2717,17 @@ One number per seam, 175 seams. The column is the seam position on the master ti
 صدق الله العظيم بعد المائدة 81 يبدأ 2297.830 ولا يُدرج.
 المقدمات على الملفات المكتوبة: 0.945-1.010، الوسيط 0.995. الإطارات: 94860 في كل نسخة ومطابقة لمدى المصدر بالضبط.
 نسخة 64k لهذه الفقرة بملف التعريف المعياري: mp3 22050 هرتز أحادي 64 كيلوبت (تم التحقق على الحقول الثلاثة).
+
+## فقرة 28 — الأعراف 73 -> الأعراف 129 (ref 11149394, master 2289.09 s, used 0.00-2282.150)
+- Ref 11149394, 57 files, ayat 7:73-7:129. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps transcode of the same spans at mp3 22050 Hz mono 64000 bps.
+- Head kept: the استعاذة before 7:73's first speech.
+- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of each pause left as the previous file's tail. All 57 seams sit in a pause and no sub-second seam is left; six boundaries were pinned by hand.
+- Three boundaries were wrong in the map and were placed from wide reads. 7:115 had been at 1853.5, which is the same pause the resolver gave 7:116, so the bounds step refused the map rather than cut it; the read shows 7:115 is "قالوا يا موسى إما أن تلقي وإما أن نكون نحن الملقين" at 1824.96, so it is now 1824.30. 7:85 had been at 603.4, inside "قال يا قوم اعبدوا الله", and the previous file was carrying 17 s of it including the opening "وإلى مدين أخاهم شعيبا" at 586.34; it is now 585.51. 7:121 had been at 1970.88, which clips the opening of "قالوا آمنا برب العالمين" whose speech resumes at 1968.25; it is now 1967.13.
+- Three cuts were moved deeper into their pauses because their leads were shorter than the 1.000 s standard: 7:78 to 362.15, 7:91 to 1023.89, 7:124 to 2034.21.
+- 7:84 carries only two of its eight words in the merged transcript, which is the dropped-ayah signature, so it was read whole: "وأمطرنا عليهم مطرا فانظر كيف كان عاقبة المجرمين" runs 559.98-576.94, the ayah is present, and its cut has a 2.46 s lead. The transcript, not the audio, was thin there.
+- Tail: the closing formula runs 2283.00-2288.28. 7:129 ends at 2282.150, the midpoint of the silence between the ayah's last voiced frame (2281.19) and the formula's onset, so the file ends mid-silence rather than on a consonant. Removed span 2282.150-2289.087, 6.937 s.
+- Tiling: 95,090 frames in both editions against a 95,379-frame source, dropped head 0 and tail 289 frames. One start per file, each end the next start, asserted contiguous before the cut.
+- 128 kbps edition: byte-exact frame splice; total decoded duration 2282.160 s.
+- 64 kbps edition: transcode of the same spans at 22050 mono 64000. Decoded duration matches the 128 kbps file within one MP3 frame on every file; summed 2282.164 s against 2282.160 s.
+- Read gate: carried on the 128 kbps edition. All 57 files read at beam 5: 46 clean, 11 flagged, each settled by reading the words. 7:73 opens on the استعاذة; 7:78's tail window is 12 s of silence, and a body read shows the whole ayah at 364.40-375.16; the remaining nine are tails whose windows fall in pauses, and each read returns its own ayah's closing words garbled but recognisable against canon, "يتطهرون", "من الغابرين", "يضرعون", "وهم نائمون", "بني إسرائيل", "للناظرين", "صاغرين", "ساجدين", "للمتقين".
+- This فقرة completes no surah: الأعراف 130 onward continues in فقرة 29.
