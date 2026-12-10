@@ -1894,3 +1894,51 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
 - Pipeline property: no path is both an input and an output of a step; maps live in /tmp/f64_cutmap.json, cutmap.py writes only mp3s, heads and gate results go to separate files.
 - Pushed: 128 kbps b4e20e351a98d8ed7600a03c97d6eb4d508afde4, 64 kbps 7c76b62509d937f182da4f2ffe86de0d0a8483b7.
+
+## 033 Al-Ahzab 18-53 — فقرة 74 (2026-12-10)
+
+Files: 36, 033018-033053. No 000 file: the فقرة opens at 33:18 and holds no surah head.
+
+Frames: 98367 = 2360.808 s against a declared span of 2360.808 s (first shipped start 20.352,
+last shipped end 2381.160), delta 0.000. 35 seams, every next start equals the previous end
+exactly. Every shipped start and end is a frame boundary on the 1152-sample grid.
+
+Placement: 23 fallback (run ending within 2 s of the alignment boundary), 9 bracket, 1 first-file,
+3 placed from a read after refusal, 1 placed from a read after the aligner was 50 s out. 0
+sub-second spans.
+
+Placed by read, and what the read showed:
+- 33:20, aligner hint 183.746. Read 178-215: 33:19 closes "وكان ذلك على الله يسيرا" at 177.5,
+  then "يحسبون الأحزاب لم يذهبوا" opens at 188.72. Boundary 187.72 after an 11 s pause.
+- 33:26, aligner hint 549.02. Read 525-555: 33:25 closes "وكان الله قويا عزيزا" at 538, then
+  "وأنزل الذين ظاهروهم" opens at 552.62. Boundary 551.38.
+- 33:35, aligner hint 1045.651. Read 995-1032: 33:34 closes "يتلين من آيات الله والحكمة إن الله
+  كان لطيفا خبيرا" at 1017.56, then "إن المسلمين والمسلمات" opens at 1027.58. Boundary 1025.86.
+  The aligner's number was 18 s inside the ayah's own body.
+- 33:38, aligner hint 1339.94. This was the dangerous one and only the whole-file read found it:
+  033038 opened "كي لا يكون على المؤمنين حرج" and 033037 closed at "أدعيائهم", so the tail of
+  33:37 sat in the next file. Read 1336-1395 shows 33:37 running on through "لكي لا يكون على
+  المؤمنين حرج في أزواج أدعيائهم إذا قضوا منهن وطرا" to "وكان أمر الله مفعولا" at 1375.60, and
+  read 1376-1445 puts 33:38's first word at 1388.84. Boundary 1387.84, which moved 033037's end
+  from 1338.336 to 1388.712 and gave 033038 its own opening. The hallucinated filler "اشتركوا في
+  القناة" at 1443.58 sits in a long silence and was treated as silence, not content.
+
+Calibration: first pass heads min 0.020, median 1.000, max 2.100 (033018, the first file);
+every boundary shifted by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000,
+max 1.000 (one frame = 0.024 s). 0 of 36 fail decoded duration == declared span.
+
+Gate: 36 of 36 read on the 128k edition, head 12 s from each file's first above-threshold frame
+and tail 14 s ending at its last, beam 5. Every file opens on its own ayah's first words and
+closes on its own ayah's last words, after the 33:38 correction. The 64k edition is a transcode
+of the same cut, so that read covers both; the 64k copies were checked by profile, by duration
+within one 22050 frame, and as real transcodes.
+
+Tail: 33:53 closes "...إن ذلكم كان عند الله عظيما" and its last voiced frame is 2381.160.
+صدق الله العظيم voiced 2383.0-2386.5 is EXCLUDED, with the master ending 2388.120.
+
+Scope: Al-Ahzab is 18-53 here only (1-17 is فقرة 73, 54-73 is فقرة 75), so the surah is not
+complete.
+
+64 kbps edition: these 36 files carry the edition profile, mp3 22050 Hz mono 64000 bps, transcoded
+from the same 128k cut with boundaries untouched; the whole-file gate was taken on the 128k files
+and covers these because they decode to the same spans.
