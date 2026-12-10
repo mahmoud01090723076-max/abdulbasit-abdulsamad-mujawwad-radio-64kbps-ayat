@@ -4364,3 +4364,136 @@ None. No seam needed moving after the reads.
 - ما حدث: دفع فقرة 50 كتب 017000.mp3 ثانيًا (بسملة بداية تسجيل 55-111، مدتها 9.76 ثانية) فوق بسملة فقرة 49 (11.82 ثانية). الملف المستعاد الآن هو ملف فقرة 49 بايت ببايت.
 - تصحيح لوصف فقرة 50: ملفاتها 57 ملفًا، 017055-017111، وليست 58. البسملة المسموعة عند 11.74-16.36 في مقطع 55-111 مستبعدة لأنها تكرار لبسملة رأس السورة، والاستعاذة 0.40-5.31 مستبعدة كذلك. قطع الأية 55 عند 23.77 جاء بعد آخر إطار مسموع في تلك البسملة، كما تقتضي قاعدة رأس السورة.
 - لا تغيير في أي ملف من ملفات الآيات 017055-017111.
+
+## فقرة 54 — مريم 19:66-98 + طه 20:1-69 (ref 11149317, master 2437.704 s, used 21.419-2430.611)
+
+Files: 103 in each edition, flat at the repo root: `019066.mp3` through `019098.mp3`, then `020000.mp3` for طه's بسملة at the surah crossing, then `020001.mp3` through `020069.mp3`.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly. Two seams in this فقرة came in short and are named here, because the pause itself is shorter than 1.000 s: 20:16 begins 0.48 s after 20:15's last voiced frame, so `020016.mp3` takes that whole pause as its lead (measured head 0.480 s), and 20:54 begins 0.58 s after 20:53 (measured head 0.577 s). Every other seam had at least 1.1 s of pause and carries the full 1.000 s lead.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) |
+|---|---|---|---|---|
+| 019066.mp3 | 19:66 | 21.419 | 44.147 | 22.728 |
+| 019067.mp3 | 19:67 | 44.147 | 69.491 | 25.344 |
+| 019068.mp3 | 19:68 | 69.491 | 102.131 | 32.640 |
+| 019069.mp3 | 19:69 | 102.131 | 132.443 | 30.312 |
+| 019070.mp3 | 19:70 | 132.443 | 154.571 | 22.128 |
+| 019071.mp3 | 19:71 | 154.571 | 187.331 | 32.760 |
+| 019072.mp3 | 19:72 | 187.331 | 209.291 | 21.960 |
+| 019073.mp3 | 19:73 | 209.291 | 271.811 | 62.520 |
+| 019074.mp3 | 19:74 | 271.811 | 296.195 | 24.384 |
+| 019075.mp3 | 19:75 | 296.195 | 359.723 | 63.528 |
+| 019076.mp3 | 19:76 | 359.723 | 399.347 | 39.624 |
+| 019077.mp3 | 19:77 | 399.347 | 423.563 | 24.216 |
+| 019078.mp3 | 19:78 | 423.563 | 445.187 | 21.624 |
+| 019079.mp3 | 19:79 | 445.187 | 467.411 | 22.224 |
+| 019080.mp3 | 19:80 | 467.411 | 481.739 | 14.328 |
+| 019081.mp3 | 19:81 | 481.739 | 501.851 | 20.112 |
+| 019082.mp3 | 19:82 | 501.851 | 524.171 | 22.320 |
+| 019083.mp3 | 19:83 | 524.171 | 552.707 | 28.536 |
+| 019084.mp3 | 19:84 | 552.707 | 573.539 | 20.832 |
+| 019085.mp3 | 19:85 | 573.539 | 588.803 | 15.264 |
+| 019086.mp3 | 19:86 | 588.803 | 610.379 | 21.576 |
+| 019087.mp3 | 19:87 | 610.379 | 634.331 | 23.952 |
+| 019088.mp3 | 19:88 | 634.331 | 645.731 | 11.400 |
+| 019089.mp3 | 19:89 | 645.731 | 658.043 | 12.312 |
+| 019090.mp3 | 19:90 | 658.043 | 687.347 | 29.304 |
+| 019091.mp3 | 19:91 | 687.347 | 699.251 | 11.904 |
+| 019092.mp3 | 19:92 | 699.251 | 718.499 | 19.248 |
+| 019093.mp3 | 19:93 | 718.499 | 744.035 | 25.536 |
+| 019094.mp3 | 19:94 | 744.035 | 756.971 | 12.936 |
+| 019095.mp3 | 19:95 | 756.971 | 775.835 | 18.864 |
+| 019096.mp3 | 19:96 | 775.835 | 801.131 | 25.296 |
+| 019097.mp3 | 19:97 | 801.131 | 832.547 | 31.416 |
+| 019098.mp3 | 19:98 | 832.547 | 861.131 | 28.584 |
+| 020000.mp3 | 20:000 | 861.131 | 873.851 | 12.720 |
+| 020001.mp3 | 20:1 | 873.851 | 880.835 | 6.984 |
+| 020002.mp3 | 20:2 | 880.835 | 898.595 | 17.760 |
+| 020003.mp3 | 20:3 | 898.595 | 911.051 | 12.456 |
+| 020004.mp3 | 20:4 | 911.051 | 931.883 | 20.832 |
+| 020005.mp3 | 20:5 | 931.883 | 946.235 | 14.352 |
+| 020006.mp3 | 20:6 | 946.235 | 972.491 | 26.256 |
+| 020007.mp3 | 20:7 | 972.491 | 995.219 | 22.728 |
+| 020008.mp3 | 20:8 | 995.219 | 1019.339 | 24.120 |
+| 020009.mp3 | 20:9 | 1019.339 | 1031.243 | 11.904 |
+| 020010.mp3 | 20:10 | 1031.243 | 1083.755 | 52.512 |
+| 020011.mp3 | 20:11 | 1083.755 | 1097.531 | 13.776 |
+| 020012.mp3 | 20:12 | 1097.531 | 1117.979 | 20.448 |
+| 020013.mp3 | 20:13 | 1117.979 | 1128.635 | 10.656 |
+| 020014.mp3 | 20:14 | 1128.635 | 1158.107 | 29.472 |
+| 020015.mp3 | 20:15 | 1158.107 | 1197.323 | 39.216 |
+| 020016.mp3 | 20:16 | 1197.323 | 1211.219 | 13.896 |
+| 020017.mp3 | 20:17 | 1211.219 | 1226.579 | 15.360 |
+| 020018.mp3 | 20:18 | 1226.579 | 1256.459 | 29.880 |
+| 020019.mp3 | 20:19 | 1256.459 | 1267.931 | 11.472 |
+| 020020.mp3 | 20:20 | 1267.931 | 1285.331 | 17.400 |
+| 020021.mp3 | 20:21 | 1285.331 | 1306.307 | 20.976 |
+| 020022.mp3 | 20:22 | 1306.307 | 1334.939 | 28.632 |
+| 020023.mp3 | 20:23 | 1334.939 | 1349.747 | 14.808 |
+| 020024.mp3 | 20:24 | 1349.747 | 1366.283 | 16.536 |
+| 020025.mp3 | 20:25 | 1366.283 | 1376.675 | 10.392 |
+| 020026.mp3 | 20:26 | 1376.675 | 1387.523 | 10.848 |
+| 020027.mp3 | 20:27 | 1387.523 | 1396.691 | 9.168 |
+| 020028.mp3 | 20:28 | 1396.691 | 1404.179 | 7.488 |
+| 020029.mp3 | 20:29 | 1404.179 | 1414.859 | 10.680 |
+| 020030.mp3 | 20:30 | 1414.859 | 1422.155 | 7.296 |
+| 020031.mp3 | 20:31 | 1422.155 | 1431.731 | 9.576 |
+| 020032.mp3 | 20:32 | 1431.731 | 1441.931 | 10.200 |
+| 020033.mp3 | 20:33 | 1441.931 | 1449.851 | 7.920 |
+| 020034.mp3 | 20:34 | 1449.851 | 1457.915 | 8.064 |
+| 020035.mp3 | 20:35 | 1457.915 | 1472.939 | 15.024 |
+| 020036.mp3 | 20:36 | 1472.939 | 1488.827 | 15.888 |
+| 020037.mp3 | 20:37 | 1488.827 | 1502.867 | 14.040 |
+| 020038.mp3 | 20:38 | 1502.867 | 1520.267 | 17.400 |
+| 020039.mp3 | 20:39 | 1520.267 | 1577.891 | 57.624 |
+| 020040.mp3 | 20:40 | 1577.891 | 1672.283 | 94.392 |
+| 020041.mp3 | 20:41 | 1672.283 | 1682.051 | 9.768 |
+| 020042.mp3 | 20:42 | 1682.051 | 1702.235 | 20.184 |
+| 020043.mp3 | 20:43 | 1702.235 | 1718.123 | 15.888 |
+| 020044.mp3 | 20:44 | 1718.123 | 1740.011 | 21.888 |
+| 020045.mp3 | 20:45 | 1740.011 | 1765.571 | 25.560 |
+| 020046.mp3 | 20:46 | 1765.571 | 1788.539 | 22.968 |
+| 020047.mp3 | 20:47 | 1788.539 | 1847.267 | 58.728 |
+| 020048.mp3 | 20:48 | 1847.267 | 1872.971 | 25.704 |
+| 020049.mp3 | 20:49 | 1872.971 | 1882.883 | 9.912 |
+| 020050.mp3 | 20:50 | 1882.883 | 1905.107 | 22.224 |
+| 020051.mp3 | 20:51 | 1905.107 | 1916.963 | 11.856 |
+| 020052.mp3 | 20:52 | 1916.963 | 1943.963 | 27.000 |
+| 020053.mp3 | 20:53 | 1943.963 | 2003.723 | 59.760 |
+| 020054.mp3 | 20:54 | 2003.723 | 2036.579 | 32.856 |
+| 020055.mp3 | 20:55 | 2036.579 | 2062.451 | 25.872 |
+| 020056.mp3 | 20:56 | 2062.451 | 2081.363 | 18.912 |
+| 020057.mp3 | 20:57 | 2081.363 | 2100.923 | 19.560 |
+| 020058.mp3 | 20:58 | 2100.923 | 2138.411 | 37.488 |
+| 020059.mp3 | 20:59 | 2138.411 | 2159.411 | 21.000 |
+| 020060.mp3 | 20:60 | 2159.411 | 2180.195 | 20.784 |
+| 020061.mp3 | 20:61 | 2180.195 | 2215.211 | 35.016 |
+| 020062.mp3 | 20:62 | 2215.211 | 2237.435 | 22.224 |
+| 020063.mp3 | 20:63 | 2237.435 | 2277.131 | 39.696 |
+| 020064.mp3 | 20:64 | 2277.131 | 2303.795 | 26.664 |
+| 020065.mp3 | 20:65 | 2303.795 | 2335.091 | 31.296 |
+| 020066.mp3 | 20:66 | 2335.091 | 2365.163 | 30.072 |
+| 020067.mp3 | 20:67 | 2365.163 | 2378.699 | 13.536 |
+| 020068.mp3 | 20:68 | 2378.699 | 2396.651 | 17.952 |
+| 020069.mp3 | 20:69 | 2396.651 | 2430.611 | 33.960 |
+
+### Excluded spans
+- prelude 0-21.419 s: the فقرة-head formulas. The onsets read there are the بسملة at 6.86 and again at 10.26; the whole lead-in is dropped, and this فقرة starts at 19:66, inside مريم, so no بسملة file is created for مريم.
+- صدق الله العظيم from 2431.00 s (first sustained block) to the end of the master, dropped from every file.
+
+### How these boundaries were placed
+By words, from one full decode of the master (`work/f54.wav`, `work/env54.json`, 121884 blocks at 20 ms). A clean onset is a silence-to-speech transition with at least 0.30 s of silence immediately before it; the first 6 s after each of the 205 single-block onsets was read at +8 dB gain, and every onset whose read came back empty or garbled inside the 20:43-20:49 stretch was re-read wide at 11-12 s.
+
+Count check: 205 single-block onsets, 103 used as file starts, 1 formula (صدق الله at 2431.00), 101 leftover onsets, every one of them inside an ayah span. Nothing unassigned, nothing sitting between two ayat.
+
+This فقرة needed a second rule the earlier ones did not. The sustained rule (three consecutive blocks above -45 dB) finds only 101 onsets for 103 files here, because several boundaries have a pause under 0.30 s or speech that ramps up gradually, and the single-block list marks those as a blip a little BEFORE the speech starts. So each of the 103 chosen onsets was checked against the envelope: where the first three-consecutive-block speech frame lay more than 0.10 s after the chosen onset, the boundary was moved to that frame. 33 of the 103 were moved. The worst was 20:43, where the single-block onset at 1697.08 is the decaying tail of 20:42 and the real speech begins at 1703.24; without this check `020043.mp3` would have opened 6 s early on the tail of the previous ayah. The same check corrected 20:23 (1335.10 to 1335.94) and 20:32 (1428.98 to 1432.72).
+
+Every one of the 103 file starts was then checked against the canon opening of the ayah assigned to it: strictly increasing, one ayah per file, no ayah skipped. Twelve reads were too garbled for the scorer (19:68, 19:90, 20:1 the two letters طه, 20:11, 20:16, 20:40, 20:44, 20:45, 20:47, 20:54, 20:58, 20:62) and each was confirmed by a wide read or by its words.
+
+### Measured
+- Heads on the 128 kbps edition, -45 dB over 20 ms blocks sustained across three consecutive blocks: min 0.480 s (`020016`, the named seam), 0.577 s (`020054`, the other named seam), median 1.020 s, max 1.940 s; nothing else under 0.95 s. On the 64 kbps re-encode at -40 dB: 0.520 s, 0.660 s, median 1.040 s, max 1.960 s. The 1.940 s head is a soft start: the block at the threshold sits under audible speech that begins a beat later, so the head is longer than the rule while no speech is lost.
+- Tail of `020069.mp3`: 20:69's last voiced block ends at 2430.220 and صدق الله's first sustained block is at 2431.000, so the midpoint is 2430.610 and the file ends at the 24 ms frame point nearest it, 2430.611. The two distances are 0.391 s and 0.389 s. Cut-point level -56.9 dB. Note that 20:69 carries a 6.2 s internal pause (speech 2397.64-2407.00, then 2413.40-2430.22); the whole ayah stays in its one file, which is why `020069.mp3` is 33.985 s long.
+- 64 kbps durations equal the 128 kbps durations within 0.026 s on every file; profiles 48000/2/128000 and 22050/1/64000.
+- Sum of durations 2409.192 s equals the span 21.419-2430.611 s; no doubled and no gapped seam.
