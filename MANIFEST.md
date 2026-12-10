@@ -5049,3 +5049,34 @@ None. Every ayah file opens on its own ayah; the four position-test flags are re
 - الملف يحمل الآن «وكنتم ترابا وعظاما أنكم مخرجون» كاملة، وقراءة آخره تنتهي بـ«مخرجون».
 - صدق الله العظيم 2246.88-2251.40 في أي ملف، والماستر ينتهي 2252.245.
 - الإطارات الثمانمائة والعشر الأولى من الملف مطابقة بايتًا ببايت لما كان في الشجرة؛ التصحيح إضافة لا إعادة بناء.
+## فقرة 90 — محمد 20 -> الفتح 28 (ref 11149378, master 2337.384 s, used 20.180-2330.235)
+
+Pushed 2026-12-10 by mushaf-lane-85. 48 files: 47:20-47:38 (19), 048000, 48:1-48:28 (28).
+
+Coverage: canon 754 words, transcribed 768, matched 467 (61.9 %), VAD off. Below the 70 % tripwire, so hand-anchored: every boundary was read on both sides before it was placed.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame, measured on a single decode of the master; the rest of the pause stays at the end of the previous file. 46 resolver seams, all by bracket; 29 of them had an edge word unmatched and were widened, and each of those was read at about 6 s either side before the cut. Pauses 2.89-30.67 s; no sub-second seam.
+
+### Surah head
+
+الفتح falls mid-فقرة. 048000 spans 808.200-823.460 and contains the basmala only: envelope silence 800.62-809.20, basmala voiced 809.20-816.28 (read بسم الله الرحمن الرحيم 808.8-812.2), then silence 816.28-824.46. 48:1's cut at 823.460 is strictly after the basmala's last voiced frame 816.28. The resolver had put 48:1 at 808.200, i.e. on the basmala itself, because the longest run in its 29 s bracket was the basmala seam (8.58 s) rather than the real 47:38|48:1 pause (8.18 s); read-pinned to 823.460.
+
+### Read-pinned placements
+
+| ayah | start | reason |
+|---|---|---|
+| 47:20 | 20.180 | فقرة head; envelope speech onset 21.18. Prelude read as استعاذة 0.80-5.45 and بسملة 10.40-15.51, both excluded |
+| 48:0 (بسملة) | 808.200 | as above |
+| 48:1 | 823.460 | as above |
+
+### Gates measured on the written files
+
+- minimum-duration assertion: median 41.00 s, minimum 12.96 s (048003, a 4-word ayah). Nothing at or under 2.0 s, nothing under a quarter of the median
+- seam gaps: 0.000 s on 47 of 47 seams
+- frames 128: 96252 = master span 96252, exact
+- head measured on the written bytes: 0.96-1.00 s
+- whole-file reads: 48 of 48, small model, beam 5, local. 46 PASS plus the الفتح basmala at 0.96. One adjudicated: 048003 scored open 0.18 against previous 0.30 because the recogniser split «و» off «ينصرك»; its read is وينصرك الله نصرا عزيزا, which is 48:3 word for word, so it passes on the position test
+- 64k vs 128k: durations 0.011 s apart at most, inside one 22050 frame; every 64k file is a real transcode. 64k profile mp3 22050 Hz mono 64000; 128k mp3 48000 Hz stereo 128000
+
+### Tail
+
+48:28 is the فقرة's last ayah. Its last voiced frame is at 2329.47. The gap immediately before the formula was measured, not the first gap after the ayah: silence 2329.47-2331.00, then صدق الله العظيم voiced 2331.00-2336.62 (read صدق الله العظيم 2329.7-2332.9). Tail cut at the MIDPOINT 2330.235: 0.765 s past the ayah's last voiced frame and 0.765 s before the formula. The written file's final words were read back as وكفى بالله شهيدا, which is 48:28's canon ending, and the formula is excluded.
