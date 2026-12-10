@@ -85,7 +85,7 @@ Excluded: prelude isti'adha 0.00-5.54 and basmala 9.00-14.74 (part head, mid-sur
 
 016000.mp3 is an-Nahl's basmala, built from this faqra's audio (748.03-766.30) because the basmala falls mid-faqra. 16:1 begins at 766.30.
 
-Heads on written files: 1.00 s on every seam, 1.02 s on the first file, 1.01 s on 016000. No sub-second seams. 015067, 015099 and 016000 were re-cut and re-read in a follow-up commit after the first push; that commit's message carries the current tips.
+Heads on written files: 1.00 s on every seam, 1.02 s on the first file, 1.01 s on 016000. No sub-second seams. 015067, 015099 and 016000 were re-cut and re-read in a follow-up commit after the first push.
 
 Tiling: total frames written 93815 = master span 93815.
 
