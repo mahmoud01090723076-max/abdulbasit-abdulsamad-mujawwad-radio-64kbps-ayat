@@ -307,3 +307,43 @@ Edges: first file starts 21.840 with a 1.00 head; its first word ولقد begins
 the final word ترجعون ends at 2357.10 and before صدق الله begins at 2358.70, so no mid-word end.
 
 Scope: القصص 43-88 only. 1-42 is فقرة 68 in another lane, so this فقرة does not complete the surah.
+
+## 029 Al-Ankabut 1-49 — فقرة 70 (2026-12-10)
+Master parts_abd/abd70.mp3, 2419.909 s. 50 files: 029000 (the basmala alone) plus 029001-029049, flat
+at the repo root. Frame-exact cut on the 1152-sample grid; every seam is one number, the previous
+file's end being derived from the next file's start, so no seam can hold two values.
+
+| edition | tip | parent | paths |
+|---|---|---|---|
+| 128k | ac231a51 | c8cb8aed (841) | 891 |
+| 64k | 93a1b971 | 4fc9e326 (841) | 891 |
+
+Prelude and basmala, measured on this master (not borrowed): استعاذة last voiced frame 4.98
+(frame 249, -34.6 dB); بسملة first voiced 10.12 (frame 506), last voiced 14.58 (frame 729, -37.8 dB);
+الم first voiced 20.30 (frame 1015, -31.3 dB), read at beam 5 over 14.5-26.5 and confirmed as the
+letters. 029000 runs 9.160-19.340 and 029001 opens at 19.340: the 5.72 s pause between بسملة and الم
+is split as 4.72 s of tail on 029000 and 1.000 s of head on 029001.
+
+Tail: الظالمون last voiced frame 2411.96 (frame 120598, -39.6 dB); صدق first voiced 2413.66 (frame
+120683, -26.8 dB); 029049 ends at 2413.640, the frame before صدق, so no part of the formula is carried.
+
+Placement: 24 seams by the bracket, 23 by the 2 s fallback, 1 first-file, 1 read-placed (029034:
+read "إننا منزلون" and the envelope's first voiced frame 1634.08, boundary 1633.080 after the
+calibration shift). Pause lengths min 2.54 s, median 11.04 s, max 15.86 s. Sub-second seams: 0.
+Four DP onsets were refused and read: 6 190.12 -> 187.78, 16 707.38 -> 717.94 (a 10.6 s move; both
+sides read, 015's tail "…آية للعالمين" ends about 701 and 016 opens "وإبراهيم إذ قال لقومه" at
+717.94), 34 1636.22 -> 1634.08, 48 2343.74 -> 2349.20.
+
+Whole-file gate: 50 of 50 read, head 12 s from each file's first above-threshold frame and tail 14 s
+ending at its last, beam 5, per file. No defect: every file opens on its own ayah's first words and
+closes on its own last words. Because the gate reads both edges of every file, both sides of all 49
+seams are read.
+
+Calibration: first pass heads median 1.040 (the cutter's fixed +0.04 s encoder/decoder delay). Every
+boundary shifted by (measured - 1.000) and re-cut; heads now min 0.980, median 1.000, max 1.020,
+flat within one frame.
+
+Tiling: 49 seams, every next start equals the previous end exactly, no gap. Frame total 100186 =
+2404.464 s against the span 2404.480 s, delta 0.016 s (two thirds of a frame).
+
+Scope: العنكبوت 1-49 only. 50-69 is فقرة 71, so this فقرة does not complete the surah.
