@@ -4314,3 +4314,48 @@ Repeated openings were separated by their continuations: 19:36/19:38 both end "�
 - Tail of `019065.mp3`: 19:65's last voiced block ends at 2290.840 and صدق الله's first sustained block is at 2291.840, so the midpoint is 2291.340 and the file ends at the 24 ms frame point nearest it, 2291.339. The two distances are 0.499 s and 0.501 s. Cut-point level -57.2 dB.
 - 64 kbps durations equal the 128 kbps durations within 0.026 s on every file; profiles 48000/2/128000 and 22050/1/64000.
 - Sum of durations 2271.240 s equals the span 20.099-2291.339 s; no doubled and no gapped seam.
+## فقرة 57 — الأنبياء 74 حتى الحج 13 (ref 11149374, master 2214.421 s)
+
+Pushed 2026-12-10. Marker: `فقرة 57 — الأنبياء 74 حتى الحج 13`.
+
+### Files
+
+Count: 53 = 52 ayah files + 022000. Both editions carry the same names.
+Editions: 128 kbps is a stream copy on the 24 ms frame grid; 64 kbps is encoded from the 128 kbps files (mp3, 22050 Hz, mono, 64000 bps).
+
+### Coverage
+
+91.8 percent of canon tokens matched by a monotone alignment (VAD off, local whisper small int8; 310 envelope segments, 82 pauses). Above the 70 percent tripwire.
+
+### Removed, with spans
+
+- استعاذة 0.000-6.240
+- بسملة 10.000-16.040 (mid-surah فقرة head at 21:74, so no 000 file at the head; precedent فقرة 96)
+- No صدق الله العظيم in this master: the فقرة ends at 22:13, mid-mushaf, and the recording stops on العشير.
+
+### Seams
+
+52 boundaries: 51 ayah boundaries plus the 022000 basmala insertion, which splits one boundary into two.
+Boundary rule: every file opens with 1.000 s of silence; the boundary is the next ayah first speech frame minus 1.000 s, taken only from a silence-to-speech transition on a single decode of the master.
+Seam values, in file order, s:
+
+77.28, 103.42, 137.59, 184.15, 222.10, 292.75, 325.82, 377.76, 410.81, 445.99, 525.53, 550.87, 573.86, 631.73, 661.32, 694.03, 759.46, 802.99, 834.70, 861.48, 894.98, 918.14, 945.17, 1009.58, 1035.65, 1059.48, 1079.45, 1105.94, 1134.26, 1172.40, 1236.00, 1268.16, 1292.16, 1318.42, 1360.90, 1403.74, 1430.64, 1456.46, 1488.17, 1504.27, 1530.12, 1605.82, 1633.75, 1666.63, 1899.74, 1943.93, 1975.06, 2008.61, 2043.65, 2076.96, 2152.49, 2189.21
+
+Strictly increasing. Minimum file 16.10 s, maximum 233.11 s (022005, a 72-word ayah).
+
+### Tail
+
+The last file 022013 ends at 2214.421, the end of the master. The recording carries no formula here, so nothing was excluded at the tail and the file ends on ولبئس العشير with 0.79 s of trailing silence. Nothing comes out of the recitation.
+
+### Gates on the written files
+
+- Duration against boundary delta: 53 of 53 exact on the 24 ms grid.
+- Head silence measured on every written file at -45 dBFS (0.005623): min 0.97, median 1.00, max 1.21 s. Four heads measured under 0.95 and were re-cut to first frame above -45 dB minus 1.000: 021074 (22.200 -> 20.832), 021075 (78.070 -> 77.280), 021076 (104.040 -> 103.416), 021106 (1269.120 -> 1268.160). Each re-cut pulled its predecessor's end with it and the whole set was rebuilt and re-measured.
+- Profiles asserted on the pushed blob at the commit sha: 128k mp3 48000 stereo 128000; 64k mp3 22050 mono 64000.
+- Content gate: all 53 files read whole on the 128k edition, one continuous read each. Position test 48 ok, 4 flagged short and all four open on their own ayah with the recogniser garbling a name (021077 يغوصون -> يوصون, 021080, 021082, 021094), 1 not applicable (022000, the basmala file, read as بسم الله الرحمن الرحيم).
+- Transcript gaps over 18 s: three (1380.0-1410.0, 1595.2-1615.4, 1692.3-1710.9). All three were checked against the envelope and all three contain speech the recogniser dropped (37 to 54 percent voiced). The two seams that sit in those stretches (021110 at 1403.74, 022004 at 1605.82) were confirmed by the whole-file reads: 021110 opens on إن في هذا بلاغ and 022004 on الذين كفروا.
+- Repeat check: no file read at or near twice its canon word count. No loops.
+
+### Defects found by read
+
+None. No seam needed moving after the reads.
