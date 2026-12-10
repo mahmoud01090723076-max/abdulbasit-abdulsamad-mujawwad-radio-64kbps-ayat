@@ -241,6 +241,15 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame (l
 | 042030.mp3 | 42:30 | 2268.359 | 2298.647 | 30.288 | 11.23 | 1262 | 1263 |
 | 042031.mp3 | 42:31 | 2298.647 | 2328.551 | 29.904 | 10.21 | 1246 | 1247 |
 
+## فقرة 77 — عبد الباسط عبد الصمد، مجود، راديو — فاطر 27 إلى يس 40
+- Ref 11149299, master 2174.3 s, 60 files: 59 ayat plus 036000 (بسملة يس).
+- Both editions cut from the same master: 128 kbps and 64 kbps, 44.1 kHz stereo.
+- Boundaries: 1.000 s of head before each ayah first speech frame; the rest of the pause stays as the previous file tail. No sub-second seams in this فقرة.
+- Excluded with spans recorded: istiadha 0.00-6.00, basmala of the فقرة 10.00-16.32 (mid-surah opening, no 000 for it), sadaqa from 2168.32 (last file ends 2167.35).
+- Tiling: 0 gaps, 0 overlaps; summed duration 2147.241 s against a 2147.240 s plan span, 0 frames of difference in both editions. Heads on written files: min 1.00, median 1.00, max 1.02.
+- Read gate: all 60 files read, opening and closing words confirmed against their own ayah.
+- This فقرة does not complete any surah alone: the lane holding فاطر 1-26 holds the other end of فاطر, and the lane holding يس 41 onward holds the other end of يس. يس 1-40 are complete here.
+
 ## فقرة 21 — المائدة 82 -> المائدة 115 (ref 11149406, master 2339.25 s, used 19.18-2335.30)
 - Ref 11149406, 34 files, ayat 5:82-5:115. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
 - Boundaries: 1.000 s of head before each ayah's first speech frame; the rest of the pause stays as the previous file's tail. Heads on the written files: min 1.00, median 1.01, max 1.04 s. Shortest pause at a boundary 5.65 s; no sub-second seam, 0 wasl.
