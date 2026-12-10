@@ -893,3 +893,11 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 - Ident and greeting phrases transcribed inside silent tails are hallucinations, not content, and nothing was trimmed on them: 016037 مرحباً, 016040 السلام عليكم ورحمة الله وبركاته, 016045 مرحباً, 016050 مرحباً, 016051 شكرا لكم, 016075 الحمد لله. In each case the envelope shows no speech in that region (e.g. 016040's last speech frame is 274.33 and the file runs to 287.50).
 - Excluded with spans recorded: isti'adha 0.00-6.12, basmala 12.00-17.42, and the tail from صدق الله العظيم 2294.50-2299.82.
 - This فقرة completes no surah: النحل 1-35 is فقرة 46, 36-80 is here, and 81-128 continues in فقرة 48.
+
+### Column definitions for the boundary and pinned tables (all sections by mushaf-lane-85)
+
+Every `start`, `end` and `dur` in my sections is a PLANNED master-timeline value, the same number the cutter was given. The shipped file's own start differs from it by a constant, not by a mistake: the cutter snaps the start to the 24 ms frame grid and adds the encoder's start_time (0.011 s) plus a 0.012 s pre-onset offset, so a shipped start sits 0.021 to 0.033 s later than the planned start printed here.
+
+Verified on three rows per section against the files on disk: 041046 planned 219.500 shipped 219.527, 043000 planned 1052.210 shipped 1052.231, 043035 planned 2162.200 shipped 2162.231.
+
+The pinned tables record exactly one quantity per row, the planned start. They never mix a shipped start with a master onset. The master onset for each pinned seam is stated in that row's reason text where it differs.
