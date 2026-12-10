@@ -1878,3 +1878,19 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 
 **الفحص:** قراءة كاملة على 128k للملفات الأربعة بعد الإعادة، وedgecmp صفر إشارات في الفقرتين،
 ومواضع poscmp المتبقية فيهما كلها تعادل غير مقروء (0 ضد 0) لا فوزاً صريحاً لجار.
+
+## فقرة 64 - الفرقان 61 - الشعراء 68 (both editions)
+- Files: 86. 025061-025077 are الفرقان 61-77; 026000 carries the الشعراء بسملة alone (571.190-584.150); 026001-026068 are الشعراء 1-68.
+- Master: 2254.261 s (ref 11149385). Files span 22.460-2246.290. Excluded prelude 0.000-22.460 (استعاذة 0.00-6.40 and the reciter's opening بسملة 9.68-16.00, with their silence, since the فقرة opens mid-surah). Excluded tail 2246.290-2254.261 (صدق الله العظيم). Sum of files 2223.830 s.
+- Surah head asserted: بسملة voiced 572.19-579.57 (7.38 s), 026000 spans 571.190-584.150, and الشعراء 1's cut at 584.150 sits 4.58 s after the basmala's last voiced frame. 026000 holds the بسملة and nothing else.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. One number per seam, previous end equals next start exactly at all 85 seams.
+- Two ayat were absent from the merged ASR transcript: الشعراء 1 (طسم) and الشعراء 60 (فأتبعوهم مشرقين). Both spans were placed from the envelope's own speech runs (585.15-593.03 and 2066.16-2074.16) and their seams read, not guessed from a neighbouring ayah.
+- Seams read: 33 of 85 read on both sides at beam 5 and confirmed; 52 exempted by the edge test (both edge words matched exactly, chosen run the longest in its bracket, no other run of 3 s or more in it). No seam here had a second run of 3 s or more in its bracket.
+- Seams 5|6, 9|10 and 15|16 were moved earlier (711.530 -> 711.290, 823.870 -> 823.670, 962.160 -> 961.590) after those files measured 0.79, 0.83 and 0.45 s of head; each moved cut sits inside the same pause.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-48.27 dB). 1.00 s or more on all 86 files in both editions.
+- Duration check: decoded mp3 duration equals the declared span within one frame on all 86 files in both editions (0.0261 s at either sample rate). No holes, no overlaps.
+- Profiles: 128 kbps is mp3 44100 Hz stereo 128000; 64 kbps is mp3 22050 Hz mono 64000, the repo standard.
+- Read gate: carried on the 128 kbps edition, all 86 files at head and tail (local faster-whisper small, beam 5, tails anchored on the file's last speech frame). The 64 kbps edition was verified by profile, by duration within one frame, and by being a real transcode of the same cut. Fifteen windows came back empty or garbled on the first pass and every one resolved on a widened re-read; none was taken as a verdict and nothing was re-cut on a read.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pipeline property: no path is both an input and an output of a step; maps live in /tmp/f64_cutmap.json, cutmap.py writes only mp3s, heads and gate results go to separate files.
+- Pushed: 128 kbps b4e20e351a98d8ed7600a03c97d6eb4d508afde4, 64 kbps 7c76b62509d937f182da4f2ffe86de0d0a8483b7.
