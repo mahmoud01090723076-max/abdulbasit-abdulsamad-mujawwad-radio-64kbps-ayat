@@ -1842,6 +1842,11 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - 9:117 does NOT carry a repeat. Its whole-file read printed "الذين اتبعوه في ساعة العسرة" twice, but the 15 s block map shows it once (blk01), so that read LOOPED and is not evidence. The block map opens 009117 on "لقد تاب الله على النبي والمهاجرين" and closes it on "إنه بهم رءوف رحيم", both correct.
 - before this re-cut 18 of 36 files were wrong, every one from a boundary placed on a mid-ayah pause of 5-13 s; after it, 0 known wrong.
 - التوبة is complete at 9:129 after this push; يونس is partial at 10:1-5.
+
+### Correction 07:20 — tail of 010005
+
+`010005.mp3` was cut at 2224.211, which is 0.211 s INSIDE the opening of صدق الله العظيم: in the master the last words of 10:5 end at 2222.0, the level falls to -55..-59 dB and stays there to 2223.7, and صدق الله begins at 2224.0 at -18 dB. The tail is now 2223.899, 0.1 s before the formula. Level at the new cut -47 dB. Tail re-read whole: "للآيات لقوم يعلمون", which is 10:5's ending, with no formula in the file. Duration 60.936 s (128k) and 60.944 s (64k), frames 2539 and 2333, profiles unchanged at 48000/2/128000 and 22050/1/64000. Both editions replaced.
+
 ## فقرة 3 — البقرة 92 -> 134 (10 ديسمبر)
 
 43 ملفاً في النسختين. 128k tip `c1e91b164862`، 64k tip `4dc45267dd19`.
@@ -2847,6 +2852,10 @@ The evidence column is what was heard in the window after each pause, as the rea
 - hallucinated filler in a near-silent block (010033 last 2.5 s, 010038 last 2.6 s) is NO_EVIDENCE, not a verdict.
 - 64k edition: profile mp3 22050 Hz mono 64000 bps on all 41 files, duration within one 22050 frame (0.0261 s) of its 128k original.
 - يونس is partial at 10:6-46 after this push; 10:47 onward outstanding.
+
+### Correction 07:20 — tail of 010046
+
+`010046.mp3` was cut at 2421.611, inside the decay of 11:88's final word, at -14.7 dB. The tail is now 2421.899: past the dip at 2421.8 and clear of صدق الله, which starts at 2422.0 at -8 dB. Level at the new cut -37 dB. Tail re-read whole: "إلينا مرجعهم ثم الله شهيد على ما يفعلون", which is 10:46's ending, with no formula in the file. Duration 27.360 s (128k) and 27.376 s (64k), frames 1140 and 1048, profiles unchanged at 48000/2/128000 and 22050/1/64000. Both editions replaced.
 
 ## فقرة 81 — الزمر 6 → 52 (مرجع 11149393)
 
