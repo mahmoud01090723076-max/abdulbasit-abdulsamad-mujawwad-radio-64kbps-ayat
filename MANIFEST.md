@@ -2858,3 +2858,18 @@ The evidence column is what was heard in the window after each pause, as the rea
 - ذيل 039017 قرأ فارغاً في البوابة، فأعيد بمقطع 12 ثانية من آخر كلام بعد قص الصمت (صورتان A وB) فقرأ «لهم البشرى فبشر عباد».
 - الاستعاذة (0.00–5.20) والبسملة (8.02–13.42) في مفتتح الفقرة و«صدق الله العظيم» (2324.26–2331.56) مسجلة في الخطة ولم تُقطع كملفات.
 - الملفات: 128k = mp3 48000 هرتز ستيريو 128000 بت/ث؛ 64k = mp3 22050 هرتز أحادي 64000 بت/ث.
+
+
+## فقرة 66 - الشعراء 176 - النمل 26 (both editions)
+- Files: 79. 026176-026227 are الشعراء 176-227; 027000 carries النمل's بسملة alone (1134.040-1143.540); 027001-027026 are النمل 1-26.
+- Master: 2250.000 s (ref 11149370). Files span 20.940-2242.600, sum 2221.660 s. Excluded prelude 0.000-20.940 (استعاذة 0.00-6.16 and the reciter's opening بسملة 9.80-16.12, since the فقرة opens mid-surah). Excluded tail 2242.600-2250.000 (صدق الله العظيم, voiced 2242.60-2248.44).
+- Surah head asserted: النمل's بسملة voiced 1135.19-1140.06 (4.87 s); 027000 spans 1134.040-1143.540; النمل 1's cut at 1143.540 sits 1.000 s before its first sustained speech frame at 1144.54. 027000 holds the بسملة and nothing else.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. One number per seam, previous end equals next start exactly at all 78 seams.
+- One ayah was absent from the merged ASR transcript: الشعراء 214. Its span 857.98-866.46 is the longest speech run between 213's end and 215's start in the envelope; both its seams were read, and the cut file reads وانذر عشيرتك الأقربين.
+- Seams read: 44 of 78 read on both sides and confirmed; 34 exempted by the edge test (both edge words matched exactly, chosen run the longest in its bracket, no other run of 3 s or more in it). Three came back empty on the first pass (026207, 027002, 027005) and all three resolved on a widened re-read.
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-51.2 dB); 0.900-1.140 s on every file of the 128 kbps edition. Seams 179|180, 184|185, 216|217 and the بسملة file's head were moved earlier inside their pauses after measuring 0.33, 0.26, 0.34 and 0.87 s, and both neighbours of each seam were re-cut. The 64 kbps edition reads 0.968-1.666 on the same cuts; 026216's 1.666 there is a level artifact of the 22 kHz mono encode of a soft onset, since the 128 kbps file of the identical cut reads 1.000.
+- Duration check: decoded mp3 duration equals the declared span within 0.002 s on all 79 files in both editions. No holes, no overlaps.
+- Profiles: 128 kbps is mp3 48000 Hz stereo 128000; 64 kbps is mp3 22050 Hz mono 64000, the repo standard.
+- Read gate: carried on the 128 kbps edition only, all 79 files at head and tail (faster-whisper small, beam 5, tails anchored on each file's last frame above -51.2 dB, 12 s window with the ayah's own text as prompt on the retry). Every file opens and closes on its own ayah. Seven windows came back empty or as filler on the first pass and all seven resolved on the retry; none was taken as a verdict and nothing was re-cut on a read.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pushed: 128 kbps 928a0c17613009572dc8c51d44109e8abe851f09, 64 kbps 49edee5ef49d25be31816c52b329ba6539e5ccb8.
