@@ -355,3 +355,15 @@ Scope: العنكبوت 1-49 only. 50-69 is فقرة 71, so this فقرة does n
 مقدمة الفقرة: استعاذة 0.00-5.05، بسملة 9.98-14.22، مطلع 4:92 عند 21.245 فالملف الأول يبدأ 20.245.
 صدق الله العظيم بعد 4:126 يبدأ 2167.000 ولا يُدرج.
 المقدمات على الملفات المكتوبة: 0.980-1.020، الوسيط 1.000. الإطارات: 89448 في كل نسخة ومطابقة لمدى المصدر بالضبط.
+
+### Known exception — فقرة 85 written durations (measured on the bytes, 2026-12-10)
+
+43 of 44 files equal their declared span within one frame (deviation -0.022 to +0.022 s). One exception, left in place by the owner's decision:
+
+| file | declared | written | delta | frames | where it sits |
+|---|---|---|---|---|---|
+| 042031.mp3 | 29.870 s | 29.904 s | +0.034 s | 1.4 | inside the pause between 42:31's last word (نصير ends 2325.58) and صدق الله العظيم (starts 2328.80); nothing lost, duplicated or misassigned |
+
+The cutter's last-file branch added half a frame instead of subtracting it; that branch is corrected after فقرة 85 and every later فقرة uses one formula for all files.
+
+Note on the frame counts: this cutter's written files carry the LAME delay, +1 frame uniformly (44/44 at +1, sum 96216 against a master span of 96215). Uniform and constant is not the same defect as a per-seam hole or overlap; do not "fix" the constant into a variable without re-measuring the bytes.
