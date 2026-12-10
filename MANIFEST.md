@@ -1954,3 +1954,19 @@ and covers these because they decode to the same spans.
 - الاستعاذة والبسملة في مفتتح الفقرة (0.00–16.40) و«صدق الله العظيم» (2684.17–2691.91) مسجلة في الخطة ولم تُقطع كملفات.
 - بوابة المحتوى أُجريت على طبعة 128k: قراءة كاملة لكل ملف، ونافذة ذيل لكل ملف يتجاوز 22 ثانية، وخريطة كتل لخمسة ملفات موسومة.
 - طبعة 64k: mp3 22050 هرتز أحادي 64000 بت/ث.
+
+## فقرة 26 — الأنعام 155 -> الأعراف 36 (ref 11149364, master 2225.70 s, used 0.00-2218.555)
+- Ref 11149364, 48 files: 47 ayat plus 007000.mp3 for the basmala of سورة الأعراف. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps transcode of the same spans at mp3 22050 Hz mono 64000 bps.
+- Head kept: استعاذة 0.00-5.42 and بسملة 9.88-13.56 before 6:155's first speech.
+- Surah head: the basmala of الأعراف is its own file, 673.50-687.76, with its speech at 674.50-680.50. 6:165 ends at 673.50 and 7:1's cut is at 687.76, asserted after the basmala's end before the cut was made.
+- Boundaries: 1.000 s of head before each ayah's first speech frame, the rest of each pause left as the previous file's tail. All 47 seams sit in a pause and there is no sub-second seam left; seven boundaries were pinned by hand.
+- Three consecutive boundaries were wrong in the map and were placed from wide reads: 7:16 had been at 1205.98, which is inside 7:17's text, and is now 1168.10 before "قال فبما أغويتني" at 1169.92; 7:17 is 1195.31 before "ثم لآتينهم" at 1196.38; 7:18 is 1231.63 before "قال اخرج منها" at 1231.94.
+- 7:22 was also wrong: at 1406.51 the cut fell inside "فدلاهما بغرور", whose speech resumes at 1403.5 after a 5.7 s pause, so the file started mid-word and the previous file carried its opening. Re-pinned to 1402.46.
+- Three cuts were moved deeper into their pauses because their leads were too short for whisper's timestamp uncertainty: 7:3 to 743.41 (onset 744.18), 7:6 to 858.93 (onset 861.18), 7:10 to 968.85 (onset 971.54).
+- Tail: the closing formula runs 2220.24-2225.04. 7:36 ends at 2218.555, the midpoint of the silence between the ayah's last voiced frame (2216.87) and the formula's onset, so the file ends mid-silence rather than on a consonant. Removed span 2218.555-2225.703, 7.148 s.
+- Tiling: 92,440 frames in both editions against a 92,738-frame source, dropped head 0 and tail 298 frames (the formula and the silence after it). One start per file, each end the next start, asserted contiguous before the cut.
+- 128 kbps edition: byte-exact frame splice; total decoded duration 2218.560 s.
+- 64 kbps edition: transcode of the same spans at 22050 mono 64000. Decoded duration matches the 128 kbps file within one MP3 frame on every file; summed 2218.564 s against 2218.560 s.
+- Read gate: carried on the 128 kbps edition, since the 64 kbps files are transcodes and carry no independent timing. All 48 files read at beam 5: 42 clean, 6 flagged, each settled by reading the words. 6:155 opens on the استعاذة; 7:0 is the basmala file itself and the gate compares ayah 0 against the last ayah of the surah; 7:1 is المص recited as its letter names; the tails of 6:158, 7:13 and 7:16 fell inside silences of 8.5, 9.75 and 10.5 seconds and their cuts carry leads of 1.16, 1.17 and 1.19 s, with the wide reads confirming their contents.
+- Transcript coverage check: every ayah was checked against the merged transcript for its own words, and two regions came back empty, 7:1 and 7:16, so the chunked pass dropped them. Both had already been placed from wide reads rather than from the map, and those reads are the evidence for their boundaries.
+- This فقرة completes no surah: الأعراف 37 onward continues in فقرة 27.
