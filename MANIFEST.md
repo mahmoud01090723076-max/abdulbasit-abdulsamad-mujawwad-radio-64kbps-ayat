@@ -2420,3 +2420,9 @@ and covers these because they decode to the same spans.
 **فحص الأصفار (عدد الملفات لكل فقرة مقابل الخريطة، من الشجرة نفسها لا من مجلد الخرج):**
 الفاتحة 7/7، فقرة 1 (2:1-53) 54/54 وفيها 002000، فقرة 2 38/38، فقرة 3 43/43، فقرة 4 42/42، فقرة 5 38/38،
 فقرة 6 31/31، فقرة 7 26/26. لا 000 مفقود في أي فقرة، في النسختين.
+
+### Correction (06:18) — missing 015000 added, 015001 re-cut
+
+015000.mp3 (الحجر's basmala) was missing from the first push. The فقرة's build sliced its file list from the first ayah to the last, and the basmala had been kept inside 15:1's canon text, so no 000 was ever created and 015001 opened on the basmala instead of on الر.
+
+Now: 015000 covers 810.960-823.896 (dur 12.936), 015001 re-cut from 823.896 (dur 29.688). Both editions re-cut from the same spans. Arithmetic: 84 ayat + 1 surah head inside the span = 85 files; the span sum is unchanged at 2364.912 s, so no other file moved. Reads: 015000's head and tail are the basmala; 015001's head is ألف لام را and its tail وقرآن مبين. 128k on profile 48000/2/128000, 64k on 22050/1/64000, both durations within one 22050 frame of declared.
