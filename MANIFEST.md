@@ -5256,3 +5256,61 @@ master ref 11149318، 2342.304 ثانية. تعريف الرأس المستخد�
 
 - القراءة بعد الإصلاح: 070011 «يبصرونهم»، 071010 «فقلت استغفروا ربكم إن».
 - 070011 رأس 0.94، أي 0.01 تحت حدّ 0.95، ويُقبل كما هو للسبب نفسه المسجّل في 079007: النقص من بداية الكلمة نفسها بمقدار إطار ونصف لا يُفقد كلمة.
+## فقرة 91 — الفتح 29 -> ق 37 (ref 11149334, master 2383.344 s, used 21.030-2376.525)
+
+Pushed 2026-12-10 by mushaf-lane-85. 58 files: 48:29 (1), 049000, 49:1-49:18 (18), 050000, 50:1-50:37 (37).
+
+This is the last فقرة in this lane's range and it closes the tree's gap: 48 had 29 of 30 files, 49 had 0 of 19, 50 had 8 of 46, and 58 is exactly what was missing.
+
+Coverage: canon 702 words, transcribed 740, matched 439 (62.5 %), VAD off. Below the 70 % tripwire, so hand-anchored: every unresolved boundary was read before it was placed.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame, measured on a single decode of the master; the rest of the pause stays at the end of the previous file. 55 resolver seams: 47 by bracket, 6 by fallback, 2 refused. 13 seams are read-pinned.
+
+### Two faults caught before the cut
+
+The aligner's word times run late through ق 12-14 and ق 25-33, so several seams collapsed:
+
+- 50:13 and 50:14 were both given the same silence run 1807.84-1815.52, which made 50:13 zero length. Read-pinned: 50:13 starts 1795.45 (envelope silence 1791.17-1796.45, read وعاد وفرعون وإخوان لوط 1797.9-1804.1) and 50:14 starts 1814.52 (read وأصحاب الأيكة وقوم تبع 1815.5-1820.2).
+- 50:14, 50:26, 50:28, 50:31 and 50:33 also came out zero length, each because the left ayah's last matched word is later than the real pause. All five were placed from the envelope and confirmed by a read of the ayah that opens there.
+- Two files then measured a lead of 0.76-0.77 on the written bytes: 048029 (the فقرة head) and 050000 (the ق basmala). Both are soft attacks the energy threshold missed. Re-pinned to the true onsets (22.03 and 1452.93) and re-cut; leads are 0.97-1.01 across all 58.
+
+### Surah heads
+
+Two surah heads fall inside this فقرة, and both were asserted from reads, not arithmetic.
+
+| file | span | basmala voiced | next ayah's cut |
+|---|---|---|---|
+| 049000 | 220.910-238.830 | 221.91-229.13 (read بسم الله الرحمن الرحيم 220.8-225.3) | 49:1 at 238.830, after a 10.60 s silence |
+| 050000 | 1451.930-1466.020 | 1452.93-1460.16 (read بسم الله الرحمن الرحيم 1451.9-1456.5) | 50:1 at 1466.020, after a 6.71 s silence |
+
+Both 000 files hold the basmala and nothing else, and both next-ayah cuts are strictly after the basmala's last voiced frame.
+
+### Read-pinned placements
+
+| ayah | start | reason |
+|---|---|---|
+| 48:29 | 21.030 | فقرة head; استعاذة 0.69-4.95 and بسملة 11.94-16.41 both excluded; envelope silence to 22.06, true onset 22.03 after the 0.77 lead was measured |
+| 49:0 | 220.910 | الحجرات basmala |
+| 49:1 | 238.830 | after the basmala |
+| 50:0 | 1451.930 | ق basmala |
+| 50:1 | 1466.020 | after the basmala |
+| 50:13 | 1795.450 | zero-length without it |
+| 50:14 | 1814.520 | zero-length without it |
+| 50:26 | 2101.420 | zero-length without it |
+| 50:27 | 2125.550 | resolver REFUSED; envelope silence 2120.60-2126.55 |
+| 50:28 | 2153.130 | zero-length without it |
+| 50:31 | 2220.620 | zero-length without it |
+| 50:32 | 2239.620 | resolver REFUSED; envelope silence 2234.11-2240.62 |
+| 50:33 | 2259.960 | zero-length without it |
+
+### Gates measured on the written files
+
+- minimum-duration assertion: median 28.08 s, minimum 13.13 s (050025). Nothing at or under 2.0 s, nothing under a quarter of the median
+- seam gaps: 0.000 s on 57 of 57 seams
+- frames 128: 98146 = master span 98146, exact
+- head measured on the written bytes: 0.97-1.01 s
+- whole-file reads: 58 of 58, small model, beam 5, local. 56 PASS plus the الحجرات and ق basmalas. One adjudicated: 050011 scored close 0.10 because its closing words were recognised as كذلك الخروج, which is 50:11's canon ending word for word, so it passes on the position test
+- 64k vs 128k: durations 0.011 s apart at most, inside one 22050 frame; every 64k file is a real transcode. 64k profile mp3 22050 Hz mono 64000; 128k mp3 48000 Hz stereo 128000
+
+### Tail
+
+50:37 is the last ayah of this فقرة and of this lane. Its last voiced frame is at 2375.65. The gap immediately before the formula was measured, not the first gap after the ayah: silence 2375.65-2377.40, then صدق الله العظيم voiced 2377.40-2382.51 (read صدق الله العظيم 2375.6-2379.0). Tail cut at the MIDPOINT 2376.525: 0.875 s past the ayah's last voiced frame and 0.875 s before the formula. The written file's final words were read back as ألقى السمع وهو شهيد, whose last word شهيد is ق 37's canon ending, and the formula is excluded.
