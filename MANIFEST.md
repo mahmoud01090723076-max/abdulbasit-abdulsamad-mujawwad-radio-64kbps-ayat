@@ -974,3 +974,18 @@ rule: every file starts 1.000 s before its ayah's first speech frame; the rest o
 - structural rate for this فقرة: 9 bad seams of 39 measured = 23.1%.
 - 18 rejected mid-ayah pauses, listed below.
 
+## فقرة 63 - الفرقان 1-60 (both editions)
+- Files: 61. 025000 carries the بسملة alone (8.520-19.540); 025001-025060 are the ayat.
+- Master: 2215.597 s (ref 11149303). Files span 8.520-2207.910. Excluded prelude 0.000-8.520 (استعاذة 0.00-5.42 and its silence), excluded tail 2207.910-2215.597 (صدق الله العظيم). Sum of files 2199.390 s.
+- Surah head asserted: basmala voiced 9.52-14.54, 025000 spans 8.520-19.540, and 25:1's cut at 19.540 sits 5.00 s after the basmala's last voiced frame. The 000 file contains the basmala and nothing else.
+- Boundaries: 1.000 s before each ayah's first sustained speech frame; the rest of the pause is the previous file's tail. Each seam is one number and the previous file's end equals the next file's start exactly at all 60 seams.
+- Seam 6|7 was first placed on an 8.41 s run at 281.46-289.87, the longest run in its bracket. The both-sides read showed 25:6's own ending (إنه كان غفورا رحيما) arriving AFTER that run, so it was a mid-ayah pause; the seam moved to the real run 298.49-304.26. No structural check could have seen this.
+- Seams 2|3, 20|21 and 23|24 were moved earlier (103.580 -> 102.780, 915.310 -> 915.000, 1033.250 -> 1032.800) after those files measured 0.22, 0.71 and 0.57 s of head; each moved cut sits inside the same pause.
+- Seams read: 36 of 59 read on both sides at beam 5 and confirmed; 23 exempted by the edge test (both edge words matched exactly, chosen run longest in its bracket, no other run of 3 s or more in it).
+- Heads: measured on the written mp3 against a fixed threshold taken from the master (-52.54 dB). 1.00 s or more on all 61 files in both editions after the three moves.
+- Duration check: decoded mp3 duration equals the declared span within one frame on all 61 files in both editions (0.0261 s at 44.1 kHz, 0.0261 s at 22.05 kHz). No holes, no overlaps.
+- Profiles: 128 kbps is mp3 44100 Hz stereo 128000. 64 kbps is mp3 22050 Hz mono 64000, the repo standard, encoded with -ar 22050 -ac 1; decoded sample counts match the 128 kbps files of the same spans.
+- Read gate: all 61 files read at head and tail in both editions (local faster-whisper small, beam 5, tails anchored on the file's last speech frame, 4-7 s windows). Empty first-pass windows (025009, 025023, 025045 heads, 025004/025007/025015 tails) each resolved on a widened re-read and none was taken as a verdict.
+- Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
+- Pipeline property: no path is both an input and an output of a step. Maps live in /tmp/f63_cutmap.json and /tmp/f63_map.json, cutmap.py writes only mp3s, heads and gate results go to separate files, so the pins are never overwritten by a cut.
+- Pushed: 128 kbps audio f7b15d1bcad0d148d888fc010b7751f2e98bea3c, 64 kbps audio 7b48e212815a0e2831798012999892abafd54e26.
