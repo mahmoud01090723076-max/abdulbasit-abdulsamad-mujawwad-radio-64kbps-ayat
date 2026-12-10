@@ -928,3 +928,46 @@ Boundary rule: every file starts 1.000 s before its ayah's first speech frame; t
 | 016078.mp3 | 016:078 | 2089.320 | 2136.840 | 47.520 |  |
 | 016079.mp3 | 016:079 | 2136.840 | 2193.888 | 57.048 |  |
 | 016080.mp3 | 016:080 | 2193.888 | 2292.480 | 98.592 |  |
+
+## 030 Ar-Rum 36-60 + 031 Luqman 1-28 — فقرة 72 (2026-12-10)
+
+Files: 54. 030036-030060 (30:36-60), 031000 (the basmala of Luqman), 031001-031028 (31:1-28).
+
+Frames: 99090 = 2378.160 s against a declared span of 2378.160 s (first shipped start 23.264,
+last shipped end 2401.416), delta 0.000. Tiling: 53 seams, every next start equals the previous
+end exactly. Every shipped start and end is a frame boundary on the 1152-sample grid.
+
+Placement: 22 bracket (longest pause run between the left ayah's last word and the right ayah's
+first), 29 fallback (run ending within 2 s of the alignment boundary), 1 first-file, 1
+basmala-split, 0 refused, 0 sub-second spans.
+
+Surah head (031), as numbers:
+- pause before the basmala ends 1197.16; basmala voiced 1203.36-1209.60 (6.24 s); pause after it
+  1209.60-1215.18 (5.58 s); الم first voiced 1215.18.
+- 030051 shipped end 1202.36: it carries 4.58 s of the pause before the basmala.
+- 031000 shipped 1202.36-1214.18 (11.82 s): the basmala and no other speech.
+- 031001 shipped start 1214.18: strictly after the basmala's last voiced frame 1209.60, by 4.58 s.
+
+Boundaries moved by a read: 31:1 1202.20 -> 1215.18 (the read showed the ayah opening on the
+basmala); 31:4 1254.67 -> 1260.66.
+
+Calibration: first pass heads median 1.040, the cutter's fixed +0.04 s delay; every boundary
+shifted by (measured - 1.000) and re-cut. Heads now min 0.980, median 1.000, max 1.000 (one frame
+= 0.024 s). 0 of 54 files fail decoded duration == declared span.
+
+Whole-file gate: 54 of 54 read, head 12 s from each file's first above-threshold frame and tail
+14 s ending at its last, beam 5, local faster-whisper, per file. No defect: every file opens on
+its own ayah's first words and closes on its own last words, allowing mangled consonants.
+
+Fallback seams: all 29 read on the master, a 20 s window centred on the published seam. 26
+cleared directly, the left ayah's last word ending before the seam and the right ayah's first
+word beginning after it. 3 (30:43 at 354.960, 31:27 at 2307.048, 31:28 at 2364.528) returned no
+words from the window read; each sits inside a measured pause (envelope -60 dB) with speech
+resuming 1.000 s after the seam, and both own-file reads are correct.
+
+Tail: 31:28 runs to about 2393.5; صدق الله العظيم voiced 2393.94-2397.5; the file ends 2401.416
+with room tone after the formula. The formula is present although Luqman continues at 29 in
+فقرة 73: it closes the radio segment, not the surah, so nothing is missing and nothing was removed.
+
+Scope: Ar-Rum is 36-60 here only (1-35 is فقرة 71) and Luqman is 1-28 here only (29-34 is
+فقرة 73), so neither surah is complete.
