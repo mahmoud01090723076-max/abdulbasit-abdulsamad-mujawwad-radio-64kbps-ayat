@@ -1737,3 +1737,107 @@ One number per seam, 118 seams, same definition as the 92 column: seam position 
 - مدة كل ملف = فرق حدوده، بفارق أقل من إطار واحد (0.0261 ث)، 146/146 في النسختين، مقيسة على العينات المفكوكة.
 - 128k: mp3 48 kHz stereo 128 kbps. 64k: mp3 22050 Hz mono 64 kbps، تحويل حقيقي من نفس المقطع.
 - الفقرة 100 تُكمل القلم وتُكمل الحاقة والمعارج وتُكمل نوح.
+
+## فقرة 35 — التوبة 100-129 + يونس 1-5 (ref 11149298, master 2243.30 s, used 20.663-2224.200)
+
+Files: 36 in each edition, flat `{surah:03d}{ayah:03d}.mp3` at the repo root.
+
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. One number per seam: each file's end equals the next file's start exactly.
+
+### Boundaries
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 009100.mp3 | 9:100 | 20.651 | 108.035 | 87.384 | 5.35 |
+| 009101.mp3 | 9:101 | 108.035 | 180.875 | 72.840 | 9.06 |
+| 009102.mp3 | 9:102 | 180.875 | 232.499 | 51.624 | 7.97 |
+| 009103.mp3 | 9:103 | 232.499 | 281.291 | 48.792 | 12.29 |
+| 009104.mp3 | 9:104 | 281.291 | 321.683 | 40.392 | 11.47 |
+| 009105.mp3 | 9:105 | 321.683 | 387.779 | 66.096 | 11.64 |
+| 009106.mp3 | 9:106 | 387.779 | 434.411 | 46.632 | 10.25 |
+| 009107.mp3 | 9:107 | 434.411 | 529.787 | 95.376 | 9.80 |
+| 009108.mp3 | 9:108 | 529.787 | 599.363 | 69.576 | 12.65 |
+| 009109.mp3 | 9:109 | 599.363 | 669.467 | 70.104 | 8.34 |
+| 009110.mp3 | 9:110 | 669.467 | 718.115 | 48.648 | 8.59 |
+| 009111.mp3 | 9:111 | 718.115 | 846.131 | 128.016 | 9.63 |
+| 009112.mp3 | 9:112 | 846.131 | 916.595 | 70.464 | 11.48 |
+| 009113.mp3 | 9:113 | 916.595 | 961.019 | 44.424 | 6.90 |
+| 009114.mp3 | 9:114 | 961.019 | 1030.283 | 69.264 | 4.70 |
+| 009115.mp3 | 9:115 | 1030.283 | 1074.539 | 44.256 | 4.57 |
+| 009116.mp3 | 9:116 | 1074.539 | 1118.411 | 43.872 | 12.33 |
+| 009117.mp3 | 9:117 | 1118.411 | 1194.995 | 76.584 | 6.71 |
+| 009118.mp3 | 9:118 | 1194.995 | 1290.155 | 95.160 | 7.66 |
+| 009119.mp3 | 9:119 | 1290.155 | 1313.003 | 22.848 | 10.05 |
+| 009120.mp3 | 9:120 | 1313.003 | 1445.963 | 132.960 | 11.16 |
+| 009121.mp3 | 9:121 | 1445.963 | 1503.851 | 57.888 | 12.39 |
+| 009122.mp3 | 9:122 | 1503.851 | 1565.747 | 61.896 | 7.86 |
+| 009123.mp3 | 9:123 | 1565.747 | 1613.123 | 47.376 | 10.81 |
+| 009124.mp3 | 9:124 | 1613.123 | 1668.827 | 55.704 | 3.92 |
+| 009125.mp3 | 9:125 | 1668.827 | 1703.411 | 34.584 | 9.78 |
+| 009126.mp3 | 9:126 | 1703.411 | 1738.595 | 35.184 | 9.79 |
+| 009127.mp3 | 9:127 | 1738.595 | 1797.179 | 58.584 | 5.13 |
+| 009128.mp3 | 9:128 | 1797.179 | 1839.659 | 42.480 | 9.48 |
+| 009129.mp3 | 9:129 | 1839.659 | 1883.603 | 43.944 | 12.29 |
+| 010000.mp3 | بسملة | 1883.603 | 1896.419 | 12.816 | 7.72 |
+| 010001.mp3 | 10:1 | 1896.419 | 1924.979 | 28.560 | 6.41 |
+| 010002.mp3 | 10:2 | 1924.979 | 1994.459 | 69.480 | 6.88 |
+| 010003.mp3 | 10:3 | 1994.459 | 2078.219 | 83.760 | 10.43 |
+| 010004.mp3 | 10:4 | 2078.219 | 2162.963 | 84.744 | 8.18 |
+| 010005.mp3 | 10:5 | 2162.963 | 2224.211 | 61.248 | 8.66 |
+
+### Excluded spans
+- prelude up to 20.663 s (استعاذة) — not recitation files.
+- بسملة يونس 1884.600-1891.010 kept inside 010000.mp3 and nothing else: 010000's only speech run is the basmala.
+- صدق الله العظيم from 2224.20 s to the end of the master — dropped from every file of this فقرة.
+- no 000 file for سورة التوبة.
+
+### Pinned read-corrected seams
+`start` is the shipped file start (what the cut used), frame-aligned to the 24 ms grid. The master onset is in its own column. Do not mix the two.
+
+| ayah | start (shipped) | master onset | evidence heard after the pause |
+|---|---|---|---|
+| 9:101 | 108.035 | 109.043 | read: ومن حولكم من الأعراب |
+| 9:102 | 180.875 | 181.873 | read: وآخرون اعترفوا |
+| 9:103 | 232.499 | 233.503 | read: خذ من أموالهم |
+| 9:104 | 281.291 | 282.283 | read: ألم يعلموا |
+| 9:105 | 321.683 | 322.683 | read: وقل اعملوا |
+| 9:106 | 387.779 | 388.783 | read: وآخرون مرجون |
+| 9:107 | 434.411 | 435.423 | read: والذين اتخذوا |
+| 9:108 | 529.787 | 530.783 | read: لا تقم فيه أبدا |
+| 9:109 | 599.363 | 600.373 | read: أفمن أسس |
+| 9:110 | 669.467 | 670.473 | read: لا يزال بنيانهم |
+| 9:111 | 718.115 | 719.113 | read: إن الله اشترى |
+| 9:112 | 846.131 | 847.133 | read: التائبون العابدون |
+| 9:113 | 916.595 | 917.593 | read: ما كان للنبي |
+| 9:114 | 961.019 | 962.013 | read: وما كان استغفار |
+| 9:115 | 1030.283 | 1031.293 | read: وما كان الله ليضل |
+| 9:116 | 1074.539 | 1075.543 | read: إن الله له ملك |
+| 9:117 | 1118.411 | 1119.413 | read: لقد تاب الله |
+| 9:118 | 1194.995 | 1195.993 | read: وعلى الثلاثة الذين خلفوا |
+| 9:119 | 1290.155 | 1291.153 | read: يا أيها الذين آمنوا اتقوا |
+| 9:120 | 1313.003 | 1314.003 | read: ما كان لأهل المدينة |
+| 9:121 | 1445.963 | 1446.963 | read: ولا ينفقون |
+| 9:122 | 1503.851 | 1504.853 | read: وما كان المؤمنون |
+| 9:123 | 1565.747 | 1566.743 | read: يا أيها الذين آمنوا قاتلوا |
+| 9:124 | 1613.123 | 1614.113 | read: وإذا ما أنزلت |
+| 9:125 | 1668.827 | 1669.833 | read: وأما الذين في قلوبهم |
+| 9:126 | 1703.411 | 1704.403 | read: أولم يروا |
+| 9:127 | 1738.595 | 1739.603 | read: وإذا ما أنزلت سورة نظر |
+| 9:128 | 1797.179 | 1798.173 | read: لقد جاءكم رسول |
+| 9:129 | 1839.659 | 1840.653 | read: فإن تولوا |
+| 10:1 | 1896.419 | 1897.430 | read: الر تلك آيات |
+| 10:2 | 1924.979 | 1925.983 | read: أكان للناس |
+| 10:3 | 1994.459 | 1995.463 | read: إن ربكم الله |
+| 10:4 | 2078.219 | 2079.223 | read: إليه مرجعكم |
+| 10:5 | 2162.963 | 2163.963 | read: هو الذي جعل الشمس |
+
+### Gates measured on the written files
+- declared sum 2203.5600 s equals the master span 2203.5600 s, difference 0.000000.
+- seams: 0 mismatches across 35 seams; each seam stored once, prev end == next start.
+- duration versus declared: every one of the 36 rows in each edition matches its declared span; 128k decoded frame count x 0.024 equals the declared span.
+- 64k edition: profile mp3 22050 Hz mono 64000 bps on all 36 files, duration within one 22050 frame (0.0261 s) of its 128k original, worst difference 0.0255 s.
+- content gate carried by the 128k edition, beam 5: the 18 files whose boundaries moved were re-read whole after the re-cut and each reads as its own ayah; the other 18 kept their verified content, only head silence and the tail pause moved, tail slack min 8.78 s so no closing is clipped.
+- 010000's tail is flagged by the file-global envelope because a soft run at 1894.3 s crosses its end; the local 10 ms envelope puts the basmala's last voiced frame at 1891.010 and the next speech at 1897.430, and both 010000 and 010001 read as their own content, so it is a threshold artifact.
+- repeats kept inside their ayah's file: 9:117 and 9:118 each carry a repeated clause, and 9:121 and 9:129 repeat inside.
+- before this re-cut 18 of 36 files were wrong, every one from a boundary placed on a mid-ayah pause of 5-13 s; after it, 0 known wrong.
+- التوبة is complete at 9:129 after this push; يونس is partial at 10:1-5.
