@@ -95,3 +95,13 @@
 - Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
 - Read gate: all 41 ayat read at beam 5 with windows anchored on each file's first and last speech frame. Every opening beats the previous ayah's ending in the comparison and every flagged closing was settled by reading the words.
 - This فقرة completes no surah: الأنعام 1-41 sits in فقرة 22 and 83 onward continues in فقرة 24.
+
+## فقرة 24 — الأنعام 83 -> الأنعام 124 (ref 11149389, master 2347.36 s, used 22.20-2347.36)
+- Ref 11149389, 42 files, ayat 6:83-6:124. Both editions cut from the same master: 128 kbps byte-exact frame splice, 64 kbps re-encode from the same spans.
+- Boundaries: 1.000 s of head before each ayah's first speech frame; the rest of the pause stays as the previous file's tail. Heads on the written files: min 1.00 except the two genuine short seams at 6:89 (0.14 s pause) and 6:90 (0.10 s pause), where the next file takes the whole pause and the previous file ends at speech. Median 1.00, max 1.09.
+- Excluded with spans recorded: isti'adha 0.00-5.44, basmala of the فقرة 10.50-16.00 (mid-surah opening, no 000 file), 6:83's first speech 23.20, tail from صدق الله العظيم 2347.48.
+- Every seam was read on both sides before it was accepted. Two of them were originally unresolved by the map (6:107, 6:113) and were placed from the reads: 6:107's cut at 1405.84 sits in a 4.67 s pause, 1.000 s before "ولو شاء الله ما أشركوا"; 6:113 at 1752.01 in a 4.95 s pause before "ولتصغى إليه أفئدة".
+- Tiling: 96,882 frames in both editions against a 98,037-frame source, dropped head 925 frames and tail 230. One start per file, each end the next start, asserted contiguous before the cut.
+- Decoded-duration check on the written files: decoded frame count equals the declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
+- Read gate: all 42 ayat read at beam 5 with windows anchored on the first and last speech frame. Four rows flagged and each was settled by reading the words: 6:88 and 6:89 tails returned empty windows because their tails carry long pauses, and the wide seam reads show their own endings; 6:107's closing reads "أنت عليهم بوكيل" at the end of its ayah; 6:120's opening reads "وذروا ظاهر الإثم وباطنه" and wins its comparison.
+- This فقرة completes no surah: الأنعام 1-82 sits in فقرات 22 and 23, and 125 onward continues in فقرة 25.
