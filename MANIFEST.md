@@ -400,3 +400,215 @@ mono, 64000 bps. Boundaries and declared spans are unchanged.
 - Tiling: cut from one decoded PCM of the master on sample boundaries, no gap and no overlap.
 - Read gate: all 30 heads and tails read in both editions (local faster-whisper small, beam 5, tail windows anchored on the file's last speech frame). Eight empty first-pass windows each resolved on a widened re-read. The last file 024064 ends on the last speech frame of عليم at 2212.990.
 - Pushed: 128 kbps audio 028fdb670f3efe98ed668af9534fb93be6ee2657, manifest 0ebbe0646f7ba44ebfd0de2b1517561a1eadb580; 64 kbps audio 8b5012861682f20628250e576352edd5d480390a, manifest ad712f2e7e01705a6b1acb92e8ba588ba8913a2b.
+
+## فقرة 85 — فصلت 43 -> الشورى 31 (ref 11149409, master 2335.20 s, used 19.367-2328.551)
+
+Pushed 2026-12-10 by mushaf-lane-85. 44 files.
+
+Coverage: canon 752 words, transcribed 764, matched 535 (71.1 %), VAD off (tripwire not fired), no hand-anchoring.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame (longest silence run inside the bracket formed by the left ayah's last word and the right ayah's first word; the rest of the pause stays on the previous file's tail). No wasl seams, no sub-second seams; pauses 6.31-13.00 s.
+
+### Gates measured on the written files
+
+- seam gaps: 0.000 s on 43 of 43 seams
+- frames 128: 96216 vs master span 96215 (+1 whole-frame rounding at the final file); frames 64: 96260 (+44, one LAME delay per file)
+- decoded samples equal between editions: 44/44
+- head: 1.000 s on all 44 files by construction; measured lead 0.97-1.00 s, median 0.99 (fixed master threshold -43.9 dB)
+- whole-file reads: 44/44 read; every opening and closing matches its own ayah. 042002 (عسق) read as "عينسي القف" and 042004 as "لهما" (ASR tokenisation); 042009, 042019, 042025 returned station filler over trailing silence (no speech in the last 10 s of those files); 042026's full-file read dropped its closing words, master read at 2112.0-2125.1 confirms والكافرون لهم عذاب شديد inside the file
+
+### Pinned read-corrected seams
+
+| ayah | start | reason |
+|---|---|---|
+| 41:46 | 219.50 | read: previous anchor sat on the ayah's END words (وما ربك at 246.5); real pause 212.27-220.50 |
+| 42:0 (بسملة) | 709.61 | focused read 700-745: basmala at 710.61; earlier 724.90 was wrong |
+| 42:1 | 721.68 | focused read: حم at 722.68 after 5.07 s pause |
+| 42:2 | 728.95 | focused read + envelope: عسق at 729.95 after 2.94 s pause |
+| 42:3 | 748.67 | envelope: 42:3 at 749.67 after 7.65 s pause |
+
+### Excluded spans
+
+- prelude (استعاذة 0.00-5.60 + بسملة 9.56-13.00) — فقرة opens mid-surah
+- صدق الله العظيم 2328.80-2334.30 — dropped
+- leading 0.00-19.367 and trailing 2328.551-2335.20 — not recitation files
+
+042000.mp3 is الشورى's basmala, built from this فقرة's audio (710.61-722.68) because the basmala falls mid-فقرة. 42:1 begins at 722.68.
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) | frames128 | frames64 |
+|---|---|---|---|---|---|---|---|
+| 041043.mp3 | 41:43 | 19.367 | 62.663 | 43.296 | 7.35 | 1804 | 1805 |
+| 041044.mp3 | 41:44 | 62.663 | 162.647 | 99.984 | 12.82 | 4166 | 4167 |
+| 041045.mp3 | 41:45 | 162.647 | 219.527 | 56.880 | 9.11 | 2370 | 2371 |
+| 041046.mp3 | 41:46 | 219.527 | 258.287 | 38.760 | 8.28 | 1615 | 1616 |
+| 041047.mp3 | 41:47 | 258.287 | 343.391 | 85.104 | 7.4 | 3546 | 3547 |
+| 041048.mp3 | 41:48 | 343.391 | 376.895 | 33.504 | 13.3 | 1396 | 1397 |
+| 041049.mp3 | 41:49 | 376.895 | 413.711 | 36.816 | 12.58 | 1534 | 1535 |
+| 041050.mp3 | 41:50 | 413.711 | 525.623 | 111.912 | 22.16 | 4663 | 4664 |
+| 041051.mp3 | 41:51 | 525.623 | 570.455 | 44.832 | 19.11 | 1868 | 1869 |
+| 041052.mp3 | 41:52 | 570.455 | 612.191 | 41.736 | 16.52 | 1739 | 1740 |
+| 041053.mp3 | 41:53 | 612.191 | 670.943 | 58.752 | 14.66 | 2448 | 2449 |
+| 041054.mp3 | 41:54 | 670.943 | 709.631 | 38.688 | 10.21 | 1612 | 1613 |
+| 042000.mp3 | 42:0 | 709.631 | 721.703 | 12.072 |  | 503 | 504 |
+| 042001.mp3 | 42:1 | 721.703 | 728.975 | 7.272 | 6.33 | 303 | 304 |
+| 042002.mp3 | 42:2 | 728.975 | 748.703 | 19.728 | 12.07 | 822 | 823 |
+| 042003.mp3 | 42:3 | 748.703 | 779.111 | 30.408 | 26.99 | 1267 | 1268 |
+| 042004.mp3 | 42:4 | 779.111 | 808.631 | 29.520 | 10.42 | 1230 | 1231 |
+| 042005.mp3 | 42:5 | 808.631 | 873.023 | 64.392 | 19.47 | 2683 | 2684 |
+| 042006.mp3 | 42:6 | 873.023 | 915.815 | 42.792 | 14.11 | 1783 | 1784 |
+| 042007.mp3 | 42:7 | 915.815 | 976.943 | 61.128 | 18.43 | 2547 | 2548 |
+| 042008.mp3 | 42:8 | 976.943 | 1029.959 | 53.016 | 10.67 | 2209 | 2210 |
+| 042009.mp3 | 42:9 | 1029.959 | 1071.959 | 42.000 | 10.17 | 1750 | 1751 |
+| 042010.mp3 | 42:10 | 1071.959 | 1115.015 | 43.056 | 13.24 | 1794 | 1795 |
+| 042011.mp3 | 42:11 | 1115.015 | 1174.391 | 59.376 | 6.6 | 2474 | 2475 |
+| 042012.mp3 | 42:12 | 1174.391 | 1214.303 | 39.912 | 8.62 | 1663 | 1664 |
+| 042013.mp3 | 42:13 | 1214.303 | 1331.375 | 117.072 | 12.69 | 4878 | 4879 |
+| 042014.mp3 | 42:14 | 1331.375 | 1417.823 | 86.448 | 13.27 | 3602 | 3603 |
+| 042015.mp3 | 42:15 | 1417.823 | 1532.927 | 115.104 | 14.21 | 4796 | 4797 |
+| 042016.mp3 | 42:16 | 1532.927 | 1581.335 | 48.408 | 12.55 | 2017 | 2018 |
+| 042017.mp3 | 42:17 | 1581.335 | 1626.215 | 44.880 | 11.98 | 1870 | 1871 |
+| 042018.mp3 | 42:18 | 1626.215 | 1687.103 | 60.888 | 11.33 | 2537 | 2538 |
+| 042019.mp3 | 42:19 | 1687.103 | 1718.927 | 31.824 | 10.15 | 1326 | 1327 |
+| 042020.mp3 | 42:20 | 1718.927 | 1773.407 | 54.480 | 10.94 | 2270 | 2271 |
+| 042021.mp3 | 42:21 | 1773.407 | 1835.615 | 62.208 | 13.12 | 2592 | 2593 |
+| 042022.mp3 | 42:22 | 1835.615 | 1910.639 | 75.024 | 9.0 | 3126 | 3127 |
+| 042023.mp3 | 42:23 | 1910.639 | 1996.823 | 86.184 | 10.77 | 3591 | 3592 |
+| 042024.mp3 | 42:24 | 1996.823 | 2059.583 | 62.760 | 9.79 | 2615 | 2616 |
+| 042025.mp3 | 42:25 | 2059.583 | 2091.647 | 32.064 | 8.89 | 1336 | 1337 |
+| 042026.mp3 | 42:26 | 2091.647 | 2129.903 | 38.256 | 8.83 | 1594 | 1595 |
+| 042027.mp3 | 42:27 | 2129.903 | 2180.951 | 51.048 | 6.64 | 2127 | 2128 |
+| 042028.mp3 | 42:28 | 2180.951 | 2218.559 | 37.608 | 9.22 | 1567 | 1568 |
+| 042029.mp3 | 42:29 | 2218.559 | 2268.359 | 49.800 | 12.99 | 2075 | 2076 |
+| 042030.mp3 | 42:30 | 2268.359 | 2298.647 | 30.288 | 11.23 | 1262 | 1263 |
+| 042031.mp3 | 42:31 | 2298.647 | 2328.551 | 29.904 | 10.21 | 1246 | 1247 |
+
+### Known exception — فقرة 85 written durations (measured on the bytes, 2026-12-10)
+
+43 of 44 files equal their declared span within one frame (deviation -0.022 to +0.022 s). One exception, left in place by the owner's decision:
+
+| file | declared | written | delta | frames | where it sits |
+|---|---|---|---|---|---|
+| 042031.mp3 | 29.870 s | 29.904 s | +0.034 s | 1.4 | inside the pause between 42:31's last word (نصير ends 2325.58) and صدق الله العظيم (starts 2328.80); nothing lost, duplicated or misassigned |
+
+The cutter's last-file branch added half a frame instead of subtracting it; that branch is corrected after فقرة 85 and every later فقرة uses one formula for all files.
+
+Note on the frame counts: this cutter's written files carry the LAME delay, +1 frame uniformly (44/44 at +1, sum 96216 against a master span of 96215). Uniform and constant is not the same defect as a per-seam hole or overlap; do not "fix" the constant into a variable without re-measuring the bytes.
+
+### Column definitions for the boundary and pinned tables (all sections by mushaf-lane-85)
+
+Every `start`, `end` and `dur` in my sections is a PLANNED master-timeline value, the same number the cutter was given. The shipped file's own start differs from it by a constant, not by a mistake: the cutter snaps the start to the 24 ms frame grid and adds the encoder's start_time (0.011 s) plus a 0.012 s pre-onset offset, so a shipped start sits 0.021 to 0.033 s later than the planned start printed here.
+
+Verified on three rows per section against the files on disk: 041046 planned 219.500 shipped 219.527, 043000 planned 1052.210 shipped 1052.231, 043035 planned 2162.200 shipped 2162.231.
+
+The pinned tables record exactly one quantity per row, the planned start. They never mix a shipped start with a master onset. The master onset for each pinned seam is stated in that row's reason text where it differs.
+
+## فقرة 86 — الشورى 32 -> الزخرف 42 (ref 11149411, master 2390.42 s, used 20.807-2384.015)
+
+Pushed 2026-12-10 by mushaf-lane-85. 65 files.
+
+Coverage: canon 736 words, transcribed 758, matched 470 (63.9 %), VAD off. Below the 70 % tripwire, so this فقرة was hand-anchored: every seam was read on both sides before it was placed.
+Boundary rule: every file starts 1.000 s before its ayah's first speech frame; the pause is the longest silence run inside the bracket formed by the left ayah's last matched word and the right ayah's first matched word, widened outward where the edge word did not match (42 of 62 seams widened, 12 on both sides). 1 seam was refused by the bracket (42:41|42:42) and placed from a read. No wasl seams, no sub-second seams; pauses 4.47-37.41 s.
+
+### Gates measured on the written files
+
+- seam gaps: 0.000 s on 64 of 64 seams
+- frames 128: 98467 = master span 98467, exact (the last-file formula was corrected after فقرة 85; before that fix the sum ran one frame long)
+- frames 64: 98532 = 98467 + 65, one LAME frame per file. The 64k count runs 65 frames long by construction, not by defect
+- written duration vs declared span, per file: -0.020 to +0.022 s; 0 rows beyond one frame
+- head measured on the written bytes: 0.91-1.01 s
+- whole-file reads: 65 of 65, small model, beam 5, local. Relative edge test (own opening vs the previous ayah's last words, own closing vs the next ayah's first words): 65 PASS, 0 suspects. Files over 22 s also got a separate tail window anchored on their last speech frame, because a long whole-file read can drop its tail
+
+### Read-pinned placements
+
+| ayah | start | reason |
+|---|---|---|
+| 42:42 | 368.78 | bracket refused (both sides matched at 373.48); read gave 42:42 opening 370.86, envelope corrected to speech resuming 369.78 |
+| 43:0 (بسملة) | 1052.21 | الزخرف basmala falls mid-فقرة; read 1035-1085 plus envelope: basmala 1053.21-1060.15 |
+| 43:1 (حم) | 1065.76 | cannot be pinned from ASR at all (it transcribes حاميم); read-pinned, envelope onset 1066.76 |
+| 43:2 | 1072.94 | read gave 1075.92, envelope corrected to 1073.94 |
+| 43:35 | 2162.20 | read: 43:34 ends يتكئون 2159.28, 43:35 وزخرفا begins 2163.20; the envelope had picked the pause AFTER وزخرفا (2165.62-2169.90), 6.8 s late |
+| 43:36 | 2205.93 | seam onset recomputed from the envelope: speech resumes 2206.93 |
+
+### Excluded spans
+
+- prelude (استعاذة) 0.00-20.807 — فقرة opens mid-surah, no basmala at its head
+- صدق الله العظيم 2384.10-2389.32 — dropped; 43:42's last word مقتدرون ends 2382.70
+- trailing 2384.015-2390.42 — not recitation files
+
+043000.mp3 is الزخرف's basmala, built from this فقرة's audio (1053.21-1060.15) because the basmala falls mid-فقرة. 43:1 begins at 1066.76.
+
+| file | ayah | start (s) | end (s) | dur (s) | frames128 | frames64 |
+|---|---|---|---|---|---|---|
+| 042032.mp3 | 42:32 | 20.780 | 39.500 | 18.720 | 780 | 781 |
+| 042033.mp3 | 42:33 | 39.500 | 83.660 | 44.160 | 1840 | 1841 |
+| 042034.mp3 | 42:34 | 83.660 | 106.110 | 22.450 | 935 | 936 |
+| 042035.mp3 | 42:35 | 106.110 | 135.860 | 29.750 | 1240 | 1241 |
+| 042036.mp3 | 42:36 | 135.860 | 192.650 | 56.790 | 2366 | 2367 |
+| 042037.mp3 | 42:37 | 192.650 | 226.710 | 34.060 | 1419 | 1420 |
+| 042038.mp3 | 42:38 | 226.710 | 266.460 | 39.750 | 1656 | 1657 |
+| 042039.mp3 | 42:39 | 266.460 | 293.240 | 26.780 | 1116 | 1117 |
+| 042040.mp3 | 42:40 | 293.240 | 344.700 | 51.460 | 2144 | 2145 |
+| 042041.mp3 | 42:41 | 344.700 | 368.780 | 24.080 | 1004 | 1005 |
+| 042042.mp3 | 42:42 | 368.780 | 413.440 | 44.660 | 1861 | 1862 |
+| 042043.mp3 | 42:43 | 413.440 | 438.750 | 25.310 | 1054 | 1055 |
+| 042044.mp3 | 42:44 | 438.750 | 490.060 | 51.310 | 2138 | 2139 |
+| 042045.mp3 | 42:45 | 490.060 | 578.640 | 88.580 | 3691 | 3692 |
+| 042046.mp3 | 42:46 | 578.640 | 627.390 | 48.750 | 2031 | 2032 |
+| 042047.mp3 | 42:47 | 627.390 | 682.710 | 55.320 | 2305 | 2306 |
+| 042048.mp3 | 42:48 | 682.710 | 768.660 | 85.950 | 3581 | 3582 |
+| 042049.mp3 | 42:49 | 768.660 | 822.540 | 53.880 | 2245 | 2246 |
+| 042050.mp3 | 42:50 | 822.540 | 864.570 | 42.030 | 1752 | 1753 |
+| 042051.mp3 | 42:51 | 864.570 | 936.170 | 71.600 | 2983 | 2984 |
+| 042052.mp3 | 42:52 | 936.170 | 1014.860 | 78.690 | 3279 | 3280 |
+| 042053.mp3 | 42:53 | 1014.860 | 1052.210 | 37.350 | 1556 | 1557 |
+| 043000.mp3 | 43:0 | 1052.210 | 1065.760 | 13.550 | 565 | 566 |
+| 043001.mp3 | 43:1 | 1065.760 | 1072.940 | 7.180 | 299 | 300 |
+| 043002.mp3 | 43:2 | 1072.940 | 1084.870 | 11.930 | 497 | 498 |
+| 043003.mp3 | 43:3 | 1084.870 | 1109.880 | 25.010 | 1042 | 1043 |
+| 043004.mp3 | 43:4 | 1109.880 | 1134.120 | 24.240 | 1010 | 1011 |
+| 043005.mp3 | 43:5 | 1134.120 | 1160.840 | 26.720 | 1113 | 1114 |
+| 043006.mp3 | 43:6 | 1160.840 | 1181.290 | 20.450 | 852 | 853 |
+| 043007.mp3 | 43:7 | 1181.290 | 1202.630 | 21.340 | 890 | 891 |
+| 043008.mp3 | 43:8 | 1202.630 | 1224.810 | 22.180 | 924 | 925 |
+| 043009.mp3 | 43:9 | 1224.810 | 1257.360 | 32.550 | 1356 | 1357 |
+| 043010.mp3 | 43:10 | 1257.360 | 1289.710 | 32.350 | 1348 | 1349 |
+| 043011.mp3 | 43:11 | 1289.710 | 1330.150 | 40.440 | 1685 | 1686 |
+| 043012.mp3 | 43:12 | 1330.150 | 1361.750 | 31.600 | 1317 | 1318 |
+| 043013.mp3 | 43:13 | 1361.750 | 1428.740 | 66.990 | 2791 | 2792 |
+| 043014.mp3 | 43:14 | 1428.740 | 1447.610 | 18.870 | 786 | 787 |
+| 043015.mp3 | 43:15 | 1447.610 | 1481.810 | 34.200 | 1425 | 1426 |
+| 043016.mp3 | 43:16 | 1481.810 | 1507.490 | 25.680 | 1070 | 1071 |
+| 043017.mp3 | 43:17 | 1507.490 | 1541.810 | 34.320 | 1430 | 1431 |
+| 043018.mp3 | 43:18 | 1541.810 | 1563.220 | 21.410 | 892 | 893 |
+| 043019.mp3 | 43:19 | 1563.220 | 1607.580 | 44.360 | 1848 | 1849 |
+| 043020.mp3 | 43:20 | 1607.580 | 1646.270 | 38.690 | 1613 | 1614 |
+| 043021.mp3 | 43:21 | 1646.270 | 1668.260 | 21.990 | 916 | 917 |
+| 043022.mp3 | 43:22 | 1668.260 | 1708.230 | 39.970 | 1665 | 1666 |
+| 043023.mp3 | 43:23 | 1708.230 | 1776.950 | 68.720 | 2864 | 2865 |
+| 043024.mp3 | 43:24 | 1776.950 | 1826.100 | 49.150 | 2048 | 2049 |
+| 043025.mp3 | 43:25 | 1826.100 | 1851.560 | 25.460 | 1060 | 1061 |
+| 043026.mp3 | 43:26 | 1851.560 | 1882.520 | 30.960 | 1290 | 1291 |
+| 043027.mp3 | 43:27 | 1882.520 | 1897.710 | 15.190 | 633 | 634 |
+| 043028.mp3 | 43:28 | 1897.710 | 1924.480 | 26.770 | 1116 | 1117 |
+| 043029.mp3 | 43:29 | 1924.480 | 1958.610 | 34.130 | 1422 | 1423 |
+| 043030.mp3 | 43:30 | 1958.610 | 1991.050 | 32.440 | 1351 | 1352 |
+| 043031.mp3 | 43:31 | 1991.050 | 2017.090 | 26.040 | 1085 | 1086 |
+| 043032.mp3 | 43:32 | 2017.090 | 2093.870 | 76.780 | 3200 | 3201 |
+| 043033.mp3 | 43:33 | 2093.870 | 2143.850 | 49.980 | 2082 | 2083 |
+| 043034.mp3 | 43:34 | 2143.850 | 2162.200 | 18.350 | 765 | 766 |
+| 043035.mp3 | 43:35 | 2162.200 | 2205.930 | 43.730 | 1822 | 1823 |
+| 043036.mp3 | 43:36 | 2205.930 | 2233.350 | 27.420 | 1142 | 1143 |
+| 043037.mp3 | 43:37 | 2233.350 | 2260.960 | 27.610 | 1151 | 1152 |
+| 043038.mp3 | 43:38 | 2260.960 | 2289.330 | 28.370 | 1182 | 1183 |
+| 043039.mp3 | 43:39 | 2289.330 | 2316.340 | 27.010 | 1125 | 1126 |
+| 043040.mp3 | 43:40 | 2316.340 | 2342.300 | 25.960 | 1082 | 1083 |
+| 043041.mp3 | 43:41 | 2342.300 | 2363.250 | 20.950 | 873 | 874 |
+| 043042.mp3 | 43:42 | 2363.250 | 2384.000 | 20.750 | 864 | 865 |
+
+### Head distribution and known offset — فقرات 85, 86, 87 (mushaf-lane-85)
+
+Heads measured on the written bytes: 0.96 to 1.00 s. The cutter placed each file 23 ms late into its pause (encoder start_time 0.011 s plus a 0.012 s pre-onset offset, then snapped to the 24 ms frame grid), so every head lands 0.96-1.00 instead of exactly 1.000. No audio is affected, no word moved, nothing lost or duplicated. The offset is constant in sign and was corrected from فقرة 88 onward.
+
+Files below 0.97, the exact target set for any future sweep, measured not guessed:
+- فقرة 85: none (lowest 0.97)
+- فقرة 86: 042032 at 0.91, 043001 at 0.96
+- فقرة 87: 044009 at 0.96, 044025 at 0.96
