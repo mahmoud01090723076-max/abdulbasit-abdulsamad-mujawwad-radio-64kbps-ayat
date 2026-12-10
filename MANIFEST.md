@@ -2894,3 +2894,11 @@ The tail of فقرة 42 was set before this rule existed, so its numbers were ne
 ### Tail convention (06:50) — intentional, do not "correct"
 
 In this lane the last file of a فقرة ends at the midpoint of the silence after the last ayah's own last voiced frame, so it carries 0.3 to 0.9 s of trailing silence. That is deliberate: the boundary is placed by the same 24 ms envelope rule as every seam, no word is moved, and the file never contains any part of صدق الله العظيم, which is recorded as an excluded span in each section. Do not re-cut a last file to move it onto the voiced frame.
+
+### Correction (06:55) — فقرة 42's 64k edition rebuilt at the tree profile
+
+All 48 files of فقرة 42's 64k edition were off-profile: mp3 / 48000 Hz / 2 ch / 64000 bps. The bitrate looked right, so only sample rate and channel count showed it. Cause: the older cut script hardcoded -ar 48000 -ac 2 on the 64k encode.
+
+Fixed by re-cutting from source at the same spans: all 48 re-encoded from their own 128k cuts, which carry the same seams, to mp3 / 22050 Hz / 1 ch / 64000 bps. Nothing was re-encoded in place and nothing was spliced.
+
+Checks on all 48: profile correct 48/48; every duration within one 22050 frame (0.0261 s) of its 128k counterpart; none byte-identical to it; the durations still tile, declared sum equals the span (2224.037 s), 64k total 2223.510 s. Spot reads of the first, a middle and the last file return the same ayah text as before.
