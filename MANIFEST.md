@@ -105,3 +105,82 @@
 - Decoded-duration check on the written files: decoded frame count equals the declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
 - Read gate: all 42 ayat read at beam 5 with windows anchored on the first and last speech frame. Four rows flagged and each was settled by reading the words: 6:88 and 6:89 tails returned empty windows because their tails carry long pauses, and the wide seam reads show their own endings; 6:107's closing reads "أنت عليهم بوكيل" at the end of its ayah; 6:120's opening reads "وذروا ظاهر الإثم وباطنه" and wins its comparison.
 - This فقرة completes no surah: الأنعام 1-82 sits in فقرات 22 and 23, and 125 onward continues in فقرة 25.
+
+## فقرة 42 — يوسف 68 -> الرعد 3 (ref 11149383, master 2254.68 s, used 19.85-2263.06)
+
+## Boundaries
+rule: every file starts 1.000 s before its ayah's first speech frame; the rest of the pause stays on the previous file's tail. Sub-second pauses would be labelled; none remain.
+
+| file | ayah | start (s) | end (s) | dur (s) | pause before (s) |
+|---|---|---|---|---|---|
+| 012068.mp3 | 12:68 | 19.848 | 95.376 | 75.528 | 5.95 |
+| 012069.mp3 | 12:69 | 95.376 | 145.368 | 49.992 | 3.90 |
+| 012070.mp3 | 12:70 | 145.368 | 198.792 | 53.424 | 9.65 |
+| 012071.mp3 | 12:71 | 198.792 | 223.320 | 24.528 | 7.68 |
+| 012072.mp3 | 12:72 | 223.320 | 254.424 | 31.104 | 11.04 |
+| 012073.mp3 | 12:73 | 254.424 | 281.640 | 27.216 | 9.08 |
+| 012074.mp3 | 12:74 | 281.640 | 304.656 | 23.016 | 4.63 |
+| 012075.mp3 | 12:75 | 304.656 | 340.848 | 36.192 | 7.68 |
+| 012076.mp3 | 12:76 | 340.848 | 449.928 | 109.080 | 7.64 |
+| 012077.mp3 | 12:77 | 449.928 | 515.064 | 65.136 | 10.71 |
+| 012078.mp3 | 12:78 | 515.064 | 558.792 | 43.728 | 9.73 |
+| 012079.mp3 | 12:79 | 558.792 | 595.752 | 36.960 | 9.75 |
+| 012080.mp3 | 12:80 | 595.752 | 681.360 | 85.608 | 8.59 |
+| 012081.mp3 | 12:81 | 681.360 | 728.496 | 47.136 | 4.63 |
+| 012082.mp3 | 12:82 | 728.496 | 762.120 | 33.624 | 10.60 |
+| 012083.mp3 | 12:83 | 762.120 | 826.608 | 64.488 | 8.89 |
+| 012084.mp3 | 12:84 | 826.608 | 859.128 | 32.520 | 7.66 |
+| 012085.mp3 | 12:85 | 859.128 | 888.408 | 29.280 | 7.35 |
+| 012086.mp3 | 12:86 | 888.408 | 921.360 | 32.952 | 7.00 |
+| 012087.mp3 | 12:87 | 921.360 | 975.624 | 54.264 | 8.24 |
+| 012088.mp3 | 12:88 | 975.624 | 1039.536 | 63.912 | 9.57 |
+| 012089.mp3 | 12:89 | 1039.536 | 1068.168 | 28.632 | 7.59 |
+| 012090.mp3 | 12:90 | 1068.168 | 1131.792 | 63.624 | 8.05 |
+| 012091.mp3 | 12:91 | 1131.792 | 1162.392 | 30.600 | 9.50 |
+| 012092.mp3 | 12:92 | 1162.392 | 1189.488 | 27.096 | 11.21 |
+| 012093.mp3 | 12:93 | 1189.488 | 1221.744 | 32.256 | 6.62 |
+| 012094.mp3 | 12:94 | 1221.744 | 1255.632 | 33.888 | 6.28 |
+| 012095.mp3 | 12:95 | 1255.632 | 1272.912 | 17.280 | 7.79 |
+| 012096.mp3 | 12:96 | 1272.912 | 1327.464 | 54.552 | 4.21 |
+| 012097.mp3 | 12:97 | 1327.464 | 1358.304 | 30.840 | 8.67 |
+| 012098.mp3 | 12:98 | 1358.304 | 1388.544 | 30.240 | 9.24 |
+| 012099.mp3 | 12:99 | 1388.544 | 1425.048 | 36.504 | 11.23 |
+| 012100.mp3 | 12:100 | 1425.048 | 1542.384 | 117.336 | 8.25 |
+| 012101.mp3 | 12:101 | 1542.384 | 1607.232 | 64.848 | 6.14 |
+| 012102.mp3 | 12:102 | 1607.232 | 1640.592 | 33.360 | 8.09 |
+| 012103.mp3 | 12:103 | 1640.592 | 1659.432 | 18.840 | 4.15 |
+| 012104.mp3 | 12:104 | 1659.432 | 1684.656 | 25.224 | 5.08 |
+| 012105.mp3 | 12:105 | 1684.656 | 1717.152 | 32.496 | 4.90 |
+| 012106.mp3 | 12:106 | 1717.152 | 1740.120 | 22.968 | 8.87 |
+| 012107.mp3 | 12:107 | 1740.120 | 1776.696 | 36.576 | 7.02 |
+| 012108.mp3 | 12:108 | 1776.696 | 1825.920 | 49.224 | 7.46 |
+| 012109.mp3 | 12:109 | 1825.920 | 1906.896 | 80.976 | 10.70 |
+| 012110.mp3 | 12:110 | 1906.896 | 1965.576 | 58.680 | 7.67 |
+| 012111.mp3 | 12:111 | 1965.576 | 2040.048 | 74.472 | 10.25 |
+| 013000.mp3 | 13:0 | 2040.048 | 2050.992 | 10.944 | 8.07 |
+| 013001.mp3 | 13:1 | 2050.992 | 2109.768 | 58.776 | 4.42 |
+| 013002.mp3 | 13:2 | 2109.768 | 2190.432 | 80.664 | 7.57 |
+| 013003.mp3 | 13:3 | 2190.432 | 2243.885 | 53.453 | 7.26 |
+
+## Excluded spans
+- prelude (استعاذة + بسملة) 0.40-14.90 — dropped; فقرة opens mid-surah
+- صدق الله العظيم 2244.26-2254.00 — dropped
+- leading 0.00-19.85 and trailing 2243.885-2254.68 — not recitation files
+
+## Pinned read-corrected seams
+`start` is the shipped file start (what the cut used). The measured master onset is recorded separately; do not mix the two columns.
+
+| ayah | start (shipped) | master onset | reason |
+|---|---|---|---|
+| 12:101 | 1542.384 | 1543.390 | read: ayah 100 tail was on the wrong side at 1528.08 |
+| 12:85 | 859.128 | 860.120 | read: 842.66 was a mid-ayah waqf; real pause 852.77-860.12 |
+| 12:106 | 1717.152 | 1718.150 | read: 1705.38 was mid-ayah-105; real pause 1709.28-1718.15 |
+
+## Gates measured on the written files (re-cut 2026-12-10 04:54, beam 5)
+- Duration fix applied: every file cut with `-t (declared - 0.024)` because a `-c copy` cut out of the master gains one encoder frame. Before the fix all 48 files measured +24 ms, a duplicated frame at every seam; after it 47 of 48 rows equal their declared span to within 1 ms.
+- Named exception: 013003.mp3, declared span 53.453 s = 2227.21 frames. Its end came from the tail cut, not the seam grid, so it cannot be a whole number of frames and measures 5 ms short. Not a defect.
+- head: first speech frame 1.00 s in all 48 files (fixed master threshold -53.3 dB, 100 ms frames); no file opens on speech.
+- seams: 0.000 s gaps, each seam stored once, prev end == next start.
+- both editions decode to identical sample counts, 48/48 files. Decoded sample count is authoritative; the 64k container duration reads ~16 ms short per file and that is metadata only.
+- edge reads: 48/48 openings and 48/48 closings read on their own ayah at beam 5, small int8, windows anchored on each file's first and last speech frame. 012080 and 013001 are below a strict similarity threshold but are legible reads of the right words ("فلما استيأسوا منه خلصوا" and "المر").
+- transcript word times are for content and ayah identity only, never a cut point. A read's word times ran 0.9 s early on another فقرة.
