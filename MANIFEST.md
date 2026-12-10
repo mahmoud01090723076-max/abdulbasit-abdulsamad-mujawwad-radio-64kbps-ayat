@@ -376,7 +376,7 @@ Note on the frame counts: this cutter's written files carry the LAME delay, +1 f
 - Excluded with spans recorded: head 0.00-24.02, tail from 2296.90.
 - Tiling: 94,703 frames in both editions against a 95,971-frame source, dropped head 1,001 frames and tail 267. Every seam is one number: the bounds carry one start per file and each file's end is the next file's start, asserted contiguous before the cut, so no seam is stored twice.
 - Decoded-duration check on the written files: each file's decoded frame count equals its declared span exactly, max |difference| 0.000 frames, 0 failing rows in both editions.
-- Read gate: all 46 ayat read at beam 5 with windows anchored on the file's first and last speech frame. Every file's opening scores higher against its own ayah's first words than against the previous ayah's last, and every closing higher against its own last words than the next ayah's first. Three files (6:9, 6:11, 6:30) fall under an absolute similarity ratio and win that comparison, i.e. mangled transcripts on correct cuts.
+- Read gate: all 46 ayat read at beam 5 with windows anchored on the file's first and last speech frame. Every file's opening scores higher against its own ayah's first words than against the previous ayah's last words (lowest own score 0.50 against 0.23 for the neighbour, 6:30). Three files fell under an absolute similarity ratio, 6:9 and 6:11 on the closing and 6:30 on the opening; each was settled by reading the words on both sides of its seam and each read shows its own ayah's words, so all three are mangled transcripts on correct cuts, not defects.
 - This فقرة completes no surah on its own: المائدة 1-81 sits in another lane and الأنعام 42-165 continues in فقرات 23-26.
 
 ## فقرة 62 - النور 35-64 (both editions)
